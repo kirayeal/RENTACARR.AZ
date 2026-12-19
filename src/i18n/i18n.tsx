@@ -34,6 +34,7 @@ export function useLanguage(): Lang {
       return () => listeners.delete(listener);
     },
     () => language,
+    () => language,
   );
 }
 
