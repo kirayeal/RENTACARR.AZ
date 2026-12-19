@@ -1,0 +1,124 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--rc-space-2);
+  min-height: var(--rc-control);
+  padding: 0 var(--rc-space-4);
+  border: 1px solid transparent;
+  border-radius: var(--rc-radius);
+  font-size: var(--rc-size-base);
+  font-weight: var(--rc-weight-medium);
+  line-height: 1.2;
+  white-space: nowrap;
+  text-align: center;
+  transition: background-color var(--rc-ease), border-color var(--rc-ease), color var(--rc-ease);
+}
+
+.button:disabled {
+  opacity: 0.55;
+}
+
+.button svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+.small {
+  min-height: var(--rc-control-sm);
+  padding: 0 var(--rc-space-3);
+  font-size: var(--rc-size-sm);
+}
+
+.small svg {
+  width: 16px;
+  height: 16px;
+}
+
+.wide {
+  width: 100%;
+}
+
+.iconOnly {
+  padding: 0;
+  width: var(--rc-control);
+}
+
+.small.iconOnly {
+  width: var(--rc-control-sm);
+}
+
+.primary {
+  background: var(--rc-red);
+  color: var(--rc-on-dark);
+}
+
+.primary:hover:not(:disabled) {
+  background: var(--rc-red-dark);
+}
+
+.secondary {
+  background: var(--rc-bg);
+  border-color: var(--rc-line-strong);
+  color: var(--rc-ink);
+}
+
+.secondary:hover:not(:disabled) {
+  border-color: var(--rc-ink);
+}
+
+.ghost {
+  color: var(--rc-ink);
+}
+
+.ghost:hover:not(:disabled) {
+  background: var(--rc-soft);
+}
+
+.danger {
+  background: var(--rc-bg);
+  border-color: var(--rc-line-strong);
+  color: var(--rc-danger);
+}
+
+.danger:hover:not(:disabled) {
+  border-color: var(--rc-danger);
+  background: var(--rc-red-soft);
+}
+
+.whatsapp {
+  background: var(--rc-whatsapp);
+  color: var(--rc-on-dark);
+}
+
+.whatsapp:hover:not(:disabled) {
+  filter: brightness(0.94);
+}
+
+.dark {
+  background: var(--rc-ink);
+  color: var(--rc-on-dark);
+}
+
+.dark:hover:not(:disabled) {
+  background: var(--rc-text);
+}
+
+.call {
+  background: var(--rc-green);
+  color: var(--rc-on-dark);
+}
+
+.call:hover:not(:disabled) {
+  background: var(--rc-green-dark);
+}
+
+.message {
+  background: var(--rc-blue);
+  color: var(--rc-on-dark);
+}
+
+.message:hover:not(:disabled) {
+  background: var(--rc-blue-dark);
+}

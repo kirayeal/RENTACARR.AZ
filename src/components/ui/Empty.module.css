@@ -1,0 +1,38 @@
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--rc-space-2);
+  padding: var(--rc-space-10) var(--rc-space-4);
+  border: 1px dashed var(--rc-line-strong);
+  border-radius: var(--rc-radius);
+  text-align: center;
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: var(--rc-space-1);
+  border-radius: var(--rc-radius-round);
+  background: var(--rc-soft);
+  color: var(--rc-muted);
+}
+
+.title {
+  color: var(--rc-ink);
+  font-size: var(--rc-size-base);
+  font-weight: var(--rc-weight-bold);
+}
+
+.text {
+  max-width: 420px;
+  color: var(--rc-muted);
+  font-size: var(--rc-size-md);
+}
+
+.action {
+  margin-top: var(--rc-space-2);
+}

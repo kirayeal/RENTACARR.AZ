@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { Readable } from "node:stream";
 import { PGlite } from "@electric-sql/pglite";
 import { prepareSchema } from "../server/db.js";
-import { sign, verify, session, isAdminEmail } from "../server/auth.js";
+import { sign, verify, readSession as session, isAdminEmail } from "../server/session.js";
 import { createHandler as createAuth } from "../api/auth.js";
 import { createHandler as createListings } from "../api/listings.js";
 import { createHandler as createWorkspace } from "../api/workspace.js";

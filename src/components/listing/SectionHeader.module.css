@@ -1,0 +1,39 @@
+/* A list's title in Turbo.az style: bold capitals ("PREMİUM ELANLAR"), tools on the right. */
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--rc-space-2) var(--rc-space-4);
+  min-height: 56px;
+}
+
+.title {
+  display: flex;
+  align-items: baseline;
+  gap: var(--rc-space-2);
+  color: var(--rc-ink);
+  font-size: var(--rc-size-lg);
+  font-weight: var(--rc-weight-bold);
+  text-transform: uppercase;
+}
+
+.count {
+  color: var(--rc-muted);
+  font-size: var(--rc-size-md);
+  font-weight: var(--rc-weight-regular);
+  text-transform: none;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--rc-space-2);
+}
+
+@media (max-width: 559px) {
+  .title {
+    font-size: var(--rc-size-base);
+  }
+}

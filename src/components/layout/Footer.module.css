@@ -1,0 +1,123 @@
+.footer {
+  margin-top: var(--rc-space-10);
+  padding: var(--rc-space-8) 0 var(--rc-space-6);
+  background: var(--rc-bg);
+  border-top: 1px solid var(--rc-line);
+}
+
+.brands {
+  padding-bottom: var(--rc-space-6);
+  margin-bottom: var(--rc-space-6);
+  border-bottom: 1px solid var(--rc-line);
+}
+
+.heading {
+  margin-bottom: var(--rc-space-3);
+  color: var(--rc-ink);
+  font-size: var(--rc-size-md);
+  font-weight: var(--rc-weight-bold);
+}
+
+.brandList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: var(--rc-space-1) var(--rc-space-6);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--rc-space-2);
+  min-height: 32px;
+  color: var(--rc-text);
+  font-size: var(--rc-size-md);
+}
+
+.brand:hover {
+  color: var(--rc-red);
+}
+
+.brandCount {
+  color: var(--rc-hint);
+  font-size: var(--rc-size-sm);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.6fr repeat(3, 1fr);
+  gap: var(--rc-space-8);
+}
+
+.about {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--rc-space-3);
+}
+
+.text {
+  max-width: 340px;
+  color: var(--rc-muted);
+  font-size: var(--rc-size-md);
+}
+
+.mail {
+  color: var(--rc-ink);
+  font-size: var(--rc-size-md);
+  font-weight: var(--rc-weight-medium);
+}
+
+.mail:hover {
+  color: var(--rc-red);
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: var(--rc-text);
+  font-size: var(--rc-size-md);
+}
+
+.link:hover {
+  color: var(--rc-red);
+}
+
+.legal {
+  margin-top: var(--rc-space-8);
+  padding-top: var(--rc-space-4);
+  border-top: 1px solid var(--rc-line);
+  color: var(--rc-hint);
+  font-size: var(--rc-size-xs);
+}
+
+@media (max-width: 899px) {
+  .footer {
+    padding-bottom: calc(var(--rc-tabbar) + var(--rc-space-6) + env(safe-area-inset-bottom));
+  }
+
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--rc-space-6);
+  }
+
+  .about {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 559px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .brandList {
+    grid-template-columns: 1fr 1fr;
+  }
+}

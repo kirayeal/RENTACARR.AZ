@@ -1,0 +1,90 @@
+/* Light utility strip above the red header (Turbo.az layout): grey text, links on the right. */
+.bar {
+  background: var(--rc-top);
+  color: var(--rc-top-text);
+  font-size: var(--rc-size-base);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--rc-space-4);
+  min-height: var(--rc-topbar);
+}
+
+.tagline {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: var(--rc-space-6);
+}
+
+.langs {
+  display: flex;
+  gap: var(--rc-space-2);
+}
+
+.lang {
+  min-width: 28px;
+  height: 28px;
+  padding: 0 var(--rc-space-1);
+  border-radius: var(--rc-radius-sm);
+  color: var(--rc-top-text);
+  font-size: var(--rc-size-base);
+}
+
+.lang:hover {
+  color: var(--rc-text);
+}
+
+.langActive {
+  color: var(--rc-text);
+  font-weight: var(--rc-weight-medium);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--rc-space-2);
+  min-height: var(--rc-topbar);
+  color: var(--rc-top-text);
+}
+
+.link:hover {
+  color: var(--rc-text);
+}
+
+.count {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: var(--rc-radius-round);
+  background: var(--rc-red);
+  color: var(--rc-on-dark);
+  font-size: var(--rc-size-xs);
+  font-weight: var(--rc-weight-bold);
+  line-height: 18px;
+  text-align: center;
+}
+
+/* Phones: the bottom tab bar has favourites and the account, so only the language stays. */
+@media (max-width: 899px) {
+  .bar {
+    font-size: var(--rc-size-sm);
+  }
+
+  .tagline {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .link {
+    display: none;
+  }
+}

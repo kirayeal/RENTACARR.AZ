@@ -14,6 +14,7 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-echo Open the Local address shown below in your browser. Keep this window open.
-call npm run dev -- --port 3000
+echo Open http://localhost:3000 in your browser. Keep this window open.
+echo This uses a local test database in the .local-db folder, not the live site's data.
+call npm run dev -- --local-db --port 3000
 pause

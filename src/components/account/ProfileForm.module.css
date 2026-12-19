@@ -1,0 +1,14 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rc-space-4);
+  max-width: 480px;
+}
+
+.error {
+  padding: var(--rc-space-3);
+  border-radius: var(--rc-radius-sm);
+  background: var(--rc-red-soft);
+  color: var(--rc-danger);
+  font-size: var(--rc-size-md);
+}

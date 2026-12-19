@@ -1,0 +1,174 @@
+/* Form controls, Turbo.az style: white box, faint border, 48px tall, blue border on focus. */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rc-space-1);
+  min-width: 0;
+}
+
+.label {
+  color: var(--rc-muted);
+  font-size: var(--rc-size-sm);
+}
+
+.hiddenLabel {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.box {
+  position: relative;
+}
+
+.control {
+  width: 100%;
+  min-height: var(--rc-control);
+  padding: 0 var(--rc-space-3);
+  background: var(--rc-bg);
+  border: 1px solid var(--rc-line);
+  border-radius: var(--rc-radius);
+  color: var(--rc-text);
+  font-size: var(--rc-size-base);
+  transition: border-color var(--rc-ease);
+}
+
+.control::placeholder {
+  color: var(--rc-muted);
+}
+
+.control:hover {
+  border-color: var(--rc-line-strong);
+}
+
+.control:focus {
+  outline: none;
+  border-color: var(--rc-blue);
+}
+
+.control:disabled {
+  background: var(--rc-page);
+  color: var(--rc-muted);
+}
+
+.withSuffix {
+  padding-right: 40px;
+}
+
+.suffix {
+  position: absolute;
+  top: 50%;
+  right: var(--rc-space-3);
+  transform: translateY(-50%);
+  color: var(--rc-muted);
+  font-size: var(--rc-size-md);
+  pointer-events: none;
+}
+
+.select {
+  appearance: none;
+  padding-right: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%238d93a5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-position: calc(100% - 12px) 50%;
+  background-size: 20px 20px;
+  background-repeat: no-repeat;
+  text-overflow: ellipsis;
+}
+
+.textarea {
+  min-height: 132px;
+  padding: var(--rc-space-3);
+  resize: vertical;
+  line-height: var(--rc-leading);
+}
+
+.invalid {
+  border-color: var(--rc-danger);
+}
+
+.hint {
+  color: var(--rc-muted);
+  font-size: var(--rc-size-sm);
+}
+
+.error {
+  color: var(--rc-danger);
+  font-size: var(--rc-size-sm);
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--rc-space-2);
+  min-height: var(--rc-control);
+  color: var(--rc-text);
+  font-size: var(--rc-size-base);
+  cursor: pointer;
+}
+
+.checkInput {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--rc-red);
+}
+
+.segmented {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--rc-space-1);
+}
+
+.segments {
+  display: flex;
+  background: var(--rc-bg);
+  border: 1px solid var(--rc-line);
+  border-radius: var(--rc-radius);
+  overflow: hidden;
+}
+
+.segment {
+  flex: 1;
+  position: relative;
+}
+
+.segment + .segment {
+  border-left: 1px solid var(--rc-line);
+}
+
+.segmentInput {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.segmentText {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(var(--rc-control) - 2px);
+  padding: 0 var(--rc-space-3);
+  color: var(--rc-muted);
+  font-size: var(--rc-size-base);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.segmentInput:checked + .segmentText {
+  background: var(--rc-red);
+  color: var(--rc-on-dark);
+}
+
+.segmentInput:focus-visible + .segmentText {
+  box-shadow: inset var(--rc-focus);
+}

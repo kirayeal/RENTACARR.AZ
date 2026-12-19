@@ -1,0 +1,187 @@
+/* Turbo.az-style card: white, rounded, photo on top, then bold price, name, specs and grey place. */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--rc-bg);
+  border-radius: var(--rc-radius);
+  box-shadow: var(--rc-shadow);
+  transition: box-shadow var(--rc-ease);
+}
+
+.card:hover {
+  box-shadow: var(--rc-shadow-strong);
+}
+
+.photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--rc-soft-2);
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.flags {
+  position: absolute;
+  bottom: var(--rc-space-2);
+  left: var(--rc-space-2);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rc-space-1);
+  pointer-events: none;
+}
+
+.marks {
+  position: absolute;
+  right: var(--rc-space-2);
+  bottom: var(--rc-space-2);
+  display: flex;
+  gap: 2px;
+  padding: 3px 4px;
+  background: var(--rc-bg);
+  border-radius: var(--rc-radius-sm);
+  pointer-events: none;
+}
+
+.crown,
+.gem {
+  display: flex;
+}
+
+.crown svg,
+.gem svg {
+  width: 16px;
+  height: 16px;
+}
+
+.crown {
+  color: var(--rc-gold);
+}
+
+.gem {
+  color: var(--rc-red);
+}
+
+.favorite {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--rc-control);
+  height: var(--rc-control);
+  color: var(--rc-on-dark);
+  filter: drop-shadow(0 1px 2px var(--rc-photo-shade));
+}
+
+.favorite svg {
+  width: 26px;
+  height: 26px;
+  stroke-width: 1.6;
+}
+
+.favoriteOn,
+.favoriteOn:hover {
+  color: var(--rc-red);
+}
+
+.favoriteOn svg {
+  fill: currentColor;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  padding: var(--rc-space-2) var(--rc-space-3) var(--rc-space-3);
+}
+
+.price {
+  color: var(--rc-ink);
+  font-size: var(--rc-size-xl);
+  font-weight: var(--rc-weight-bold);
+  line-height: 1.3;
+}
+
+.per {
+  color: var(--rc-muted);
+  font-size: var(--rc-size-md);
+  font-weight: var(--rc-weight-regular);
+}
+
+.title {
+  font-size: var(--rc-size-lg);
+  font-weight: var(--rc-weight-medium);
+  line-height: 1.3;
+}
+
+.link {
+  display: block;
+  overflow: hidden;
+  color: var(--rc-ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The whole card opens the listing; the heart stays its own button above this layer. */
+.link::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+}
+
+.link:focus-visible {
+  outline: none;
+}
+
+.link:focus-visible::after {
+  border-radius: var(--rc-radius);
+  box-shadow: inset var(--rc-focus);
+}
+
+.specs,
+.place {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.specs {
+  margin-top: 2px;
+  color: var(--rc-text);
+  font-size: var(--rc-size-base);
+}
+
+.place {
+  margin-top: 2px;
+  color: var(--rc-muted);
+  font-size: var(--rc-size-md);
+}
+
+@media (max-width: 559px) {
+  .body {
+    padding: var(--rc-space-2);
+  }
+
+  .price {
+    font-size: var(--rc-size-lg);
+  }
+
+  .title,
+  .specs {
+    font-size: var(--rc-size-md);
+  }
+
+  .place {
+    font-size: var(--rc-size-sm);
+  }
+}

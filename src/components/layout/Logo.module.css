@@ -1,0 +1,62 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--rc-space-2);
+  min-height: var(--rc-control);
+  color: var(--rc-ink);
+}
+
+.mark {
+  flex: none;
+  width: 32px;
+  height: 32px;
+}
+
+.tile {
+  fill: var(--rc-red);
+}
+
+.car {
+  fill: var(--rc-on-dark);
+}
+
+.lamp {
+  fill: var(--rc-red);
+}
+
+.word {
+  font-size: var(--rc-size-lg);
+  font-weight: var(--rc-weight-heavy);
+  letter-spacing: 0.01em;
+  line-height: 1;
+}
+
+.tld {
+  color: var(--rc-red);
+}
+
+@media (max-width: 374px) {
+  .word {
+    font-size: var(--rc-size-base);
+  }
+}
+
+.onRed {
+  color: var(--rc-on-dark);
+}
+
+.onRed .tile {
+  fill: var(--rc-on-dark);
+}
+
+.onRed .car {
+  fill: var(--rc-red);
+}
+
+.onRed .lamp {
+  fill: var(--rc-on-dark);
+}
+
+.onRed .tld {
+  color: var(--rc-on-dark);
+}
