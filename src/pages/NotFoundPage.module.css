@@ -1,0 +1,4 @@
+.page {
+  padding-top: var(--rc-space-10);
+  min-height: 50vh;
+}

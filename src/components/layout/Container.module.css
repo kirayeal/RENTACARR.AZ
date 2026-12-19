@@ -1,0 +1,6 @@
+.container {
+  width: 100%;
+  max-width: calc(var(--rc-width) + 2 * var(--rc-gutter));
+  margin: 0 auto;
+  padding: 0 var(--rc-gutter);
+}

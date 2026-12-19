@@ -1,0 +1,207 @@
+.page {
+  min-height: 60vh;
+  padding: var(--rc-space-4) 0 var(--rc-space-10);
+  background: var(--rc-bg);
+}
+
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--rc-space-1);
+  margin-bottom: var(--rc-space-3);
+  color: var(--rc-hint);
+  font-size: var(--rc-size-sm);
+}
+
+.crumb {
+  color: var(--rc-muted);
+}
+
+.crumb:hover {
+  color: var(--rc-red);
+}
+
+.crumbCurrent {
+  color: var(--rc-ink);
+}
+
+.state {
+  margin-bottom: var(--rc-space-4);
+  padding: var(--rc-space-3) var(--rc-space-4);
+  border-radius: var(--rc-radius);
+  background: var(--rc-amber-soft);
+  color: var(--rc-amber);
+  font-size: var(--rc-size-md);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  grid-template-areas:
+    "head head"
+    "photos side"
+    "main side";
+  grid-template-rows: auto auto 1fr;
+  column-gap: var(--rc-space-8);
+  row-gap: var(--rc-space-4);
+}
+
+.head {
+  grid-area: head;
+}
+
+.title {
+  color: var(--rc-ink);
+  font-size: var(--rc-size-2xl);
+  font-weight: var(--rc-weight-bold);
+  line-height: 1.25;
+}
+
+.sub {
+  margin-top: var(--rc-space-1);
+  color: var(--rc-muted);
+  font-size: var(--rc-size-md);
+}
+
+.photos {
+  grid-area: photos;
+  min-width: 0;
+}
+
+.main {
+  grid-area: main;
+  display: flex;
+  flex-direction: column;
+  gap: var(--rc-space-8);
+  min-width: 0;
+}
+
+.side {
+  grid-area: side;
+  display: flex;
+  flex-direction: column;
+  gap: var(--rc-space-4);
+  align-self: start;
+  position: sticky;
+  top: calc(var(--rc-header) + var(--rc-space-4));
+}
+
+.priceCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rc-space-3);
+  padding: var(--rc-space-5);
+  border: 1px solid var(--rc-line);
+  border-radius: var(--rc-radius-lg);
+  background: var(--rc-page);
+}
+
+.price {
+  color: var(--rc-ink);
+  font-size: var(--rc-size-3xl);
+  font-weight: var(--rc-weight-bold);
+  line-height: 1.1;
+}
+
+.per {
+  color: var(--rc-muted);
+  font-size: var(--rc-size-base);
+  font-weight: var(--rc-weight-regular);
+}
+
+.rates {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--rc-space-2);
+}
+
+.rate {
+  padding: var(--rc-space-2) var(--rc-space-3);
+  border: 1px solid var(--rc-line);
+  border-radius: var(--rc-radius);
+  background: var(--rc-bg);
+}
+
+.rate dt {
+  color: var(--rc-muted);
+  font-size: var(--rc-size-xs);
+}
+
+.rate dd {
+  color: var(--rc-ink);
+  font-size: var(--rc-size-md);
+  font-weight: var(--rc-weight-bold);
+}
+
+.specLine {
+  color: var(--rc-text);
+  font-size: var(--rc-size-md);
+}
+
+.tools {
+  display: flex;
+  gap: var(--rc-space-2);
+}
+
+.tools > :not(:last-child) {
+  flex: 1;
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rc-space-3);
+}
+
+.blockTitle {
+  color: var(--rc-ink);
+  font-size: var(--rc-size-lg);
+  font-weight: var(--rc-weight-bold);
+}
+
+.text {
+  color: var(--rc-text);
+  font-size: var(--rc-size-base);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.related {
+  margin-top: var(--rc-space-10);
+}
+
+/* Tablets and phones: one column, price and contact right under the photos. */
+@media (max-width: 999px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "head"
+      "photos"
+      "side"
+      "main";
+    grid-template-rows: none;
+  }
+
+  .side {
+    position: static;
+  }
+
+  .title {
+    font-size: var(--rc-size-xl);
+  }
+}
+
+@media (max-width: 559px) {
+  .title {
+    font-size: var(--rc-size-lg);
+  }
+
+  .price {
+    font-size: var(--rc-size-2xl);
+  }
+
+  .main {
+    gap: var(--rc-space-6);
+  }
+}

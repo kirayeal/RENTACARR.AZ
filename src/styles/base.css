@@ -1,0 +1,220 @@
+/*
+  The site's only global stylesheet.
+  1. :root holds every design token (colour, size, space, radius). Components use only var(--rc-…).
+  2. Below that: plain element rules (body, a, button, input …). No class rules here:
+     each component styles its own elements in its own Component.module.css.
+*/
+
+:root {
+  /*
+    Colour. Measured from Turbo.az's rendered pages (Dec 2026) so the site reads the same way:
+    red header, light grey-blue page, white cards, dark slate text, lime "new listing" button.
+  */
+  --rc-red: #ca0f16;
+  --rc-red-dark: #a80c12;
+  --rc-red-soft: #fdeced;
+  --rc-ink: #1d2630;
+  --rc-text: #212c3a;
+  --rc-muted: #8d93a5;
+  --rc-hint: #a9aec0;
+  --rc-line: #e2e3e7;
+  --rc-line-strong: #d3d5dc;
+  --rc-bg: #ffffff;
+  --rc-page: #f6f7fb;
+  --rc-soft: #f2f3f7;
+  --rc-soft-2: #ecedf2;
+  --rc-top: #f6f7fb;
+  --rc-top-text: #8d93a5;
+  --rc-on-dark: #ffffff;
+  --rc-on-red-muted: rgba(255, 255, 255, 0.78);
+  --rc-lime: #7bd424;
+  --rc-lime-dark: #69b81c;
+  --rc-gold: #f5a524;
+  --rc-gold-ink: #3d2b00;
+  --rc-blue: #4c88fa;
+  --rc-blue-dark: #3a74e2;
+  --rc-link: #3c74d8;
+  --rc-blue-soft: #eaf1fe;
+  --rc-green: #3db460;
+  --rc-green-dark: #33a053;
+  --rc-green-soft: #e7f6ec;
+  --rc-amber: #b26a00;
+  --rc-amber-soft: #fff4e0;
+  --rc-danger: #d32f2f;
+  --rc-whatsapp: #1fa855;
+  --rc-overlay: rgba(29, 38, 48, 0.45);
+  --rc-photo-shade: rgba(0, 0, 0, 0.45);
+  --rc-shadow: 0 1px 3px rgba(29, 38, 48, 0.08);
+  --rc-shadow-strong: 0 12px 40px rgba(29, 38, 48, 0.18);
+  --rc-focus: 0 0 0 3px rgba(76, 136, 250, 0.3);
+
+  /*
+    Type. Turbo.az uses a Helvetica-style sans. Where Helvetica Neue is on the device it is used;
+    everywhere else the bundled open font Arimo (SIL OFL, Helvetica/Arial metrics) takes its place.
+  */
+  --rc-font: "Helvetica Neue", Helvetica, "Arimo Variable", Arimo, Arial, sans-serif;
+  --rc-size-2xs: 11px;
+  --rc-size-xs: 12px;
+  --rc-size-sm: 13px;
+  --rc-size-md: 14px;
+  --rc-size-base: 15px;
+  --rc-size-lg: 16px;
+  --rc-size-xl: 18px;
+  --rc-size-2xl: 22px;
+  --rc-size-3xl: 26px;
+  --rc-weight-regular: 400;
+  --rc-weight-medium: 500;
+  --rc-weight-bold: 700;
+  --rc-weight-heavy: 700;
+  --rc-leading: 1.4;
+
+  /* Space (4px grid) */
+  --rc-space-1: 4px;
+  --rc-space-2: 8px;
+  --rc-space-3: 12px;
+  --rc-space-4: 16px;
+  --rc-space-5: 20px;
+  --rc-space-6: 24px;
+  --rc-space-8: 32px;
+  --rc-space-10: 40px;
+
+  /* Shape and layout */
+  --rc-radius-sm: 4px;
+  --rc-radius: 7px;
+  --rc-radius-lg: 12px;
+  --rc-radius-xl: 20px;
+  --rc-radius-round: 999px;
+  --rc-control: 48px;
+  --rc-control-sm: 36px;
+  --rc-width: 970px;
+  --rc-gutter: 16px;
+  --rc-topbar: 40px;
+  --rc-header: 60px;
+  --rc-tabbar: 60px;
+  --rc-ease: 160ms ease;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--rc-page);
+  color: var(--rc-text);
+  font-family: var(--rc-font);
+  font-size: var(--rc-size-md);
+  line-height: var(--rc-leading);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--rc-ink);
+  font-weight: var(--rc-weight-bold);
+  line-height: 1.25;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 2px solid var(--rc-red);
+  outline-offset: 2px;
+}
+
+/* Phones zoom into fields smaller than 16px. */
+@media (max-width: 767px) {
+  input,
+  select,
+  textarea {
+    font-size: var(--rc-size-base);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms;
+    animation-duration: 0ms;
+  }
+}
+
+/* "Skip to content" for keyboard users: hidden until focused. */
+.skip-link {
+  position: absolute;
+  z-index: 100;
+  top: var(--rc-space-2);
+  left: var(--rc-space-2);
+  padding: var(--rc-space-2) var(--rc-space-4);
+  border-radius: var(--rc-radius);
+  background: var(--rc-ink);
+  color: var(--rc-on-dark);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+main {
+  display: block;
+  min-height: 60vh;
+}

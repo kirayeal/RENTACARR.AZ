@@ -1,0 +1,117 @@
+/* The red header bar (Turbo.az layout): white logo and sections, lime "Yeni elan" button on the right. */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--rc-red);
+  color: var(--rc-on-dark);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  gap: var(--rc-space-8);
+  min-height: var(--rc-header);
+}
+
+.nav {
+  display: flex;
+  align-items: stretch;
+  gap: var(--rc-space-5);
+  align-self: stretch;
+  flex: 1;
+  min-width: 0;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  color: var(--rc-on-dark);
+  font-size: var(--rc-size-base);
+  white-space: nowrap;
+}
+
+.link:hover {
+  color: var(--rc-on-red-muted);
+}
+
+.active {
+  font-weight: var(--rc-weight-bold);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--rc-space-3);
+  margin-left: auto;
+}
+
+.compare {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--rc-space-2);
+  min-height: var(--rc-control-sm);
+  color: var(--rc-on-dark);
+  font-size: var(--rc-size-base);
+}
+
+.compare:hover {
+  color: var(--rc-on-red-muted);
+}
+
+.count {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--rc-radius-round);
+  background: var(--rc-on-dark);
+  color: var(--rc-red);
+  font-size: var(--rc-size-xs);
+  font-weight: var(--rc-weight-bold);
+  line-height: 20px;
+  text-align: center;
+}
+
+.newListing {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--rc-space-2);
+  min-height: 40px;
+  padding: 0 var(--rc-space-3);
+  border-radius: var(--rc-radius);
+  background: var(--rc-lime);
+  color: var(--rc-on-dark);
+  font-size: var(--rc-size-lg);
+  white-space: nowrap;
+  transition: background var(--rc-ease);
+}
+
+.newListing:hover {
+  background: var(--rc-lime-dark);
+}
+
+.newListing svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Tablets and phones: the sections move to the bottom tab bar. */
+@media (max-width: 899px) {
+  .inner {
+    min-height: 52px;
+    gap: var(--rc-space-3);
+  }
+
+  .nav {
+    display: none;
+  }
+
+  .compareText {
+    display: none;
+  }
+
+  .newListing {
+    min-height: 36px;
+    font-size: var(--rc-size-base);
+  }
+}

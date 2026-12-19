@@ -1,0 +1,37 @@
+.page {
+  padding-top: var(--rc-space-6);
+  padding-bottom: var(--rc-space-10);
+  min-height: 60vh;
+}
+
+.narrow {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.wide {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.title {
+  margin-bottom: var(--rc-space-5);
+  font-size: var(--rc-size-2xl);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rc-space-3);
+  padding: var(--rc-space-5);
+  border: 1px solid var(--rc-line);
+  border-radius: var(--rc-radius);
+}
+
+.cardTitle {
+  font-size: var(--rc-size-lg);
+}
+
+.lead {
+  color: var(--rc-muted);
+}
