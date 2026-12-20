@@ -11,7 +11,14 @@ export function useServiceText() {
     vip: t("Elan ana səhifədəki VIP bölməsində və axtarışda adi elanlardan yuxarıda göstərilir, kartında almaz nişanı olur."),
     premium: t("Elan ana səhifənin ən yuxarısındakı Premium bölməsində göstərilir, kartında tac nişanı olur. Bütün elanlardan öndə durur."),
   };
+  const short: Record<ServiceId, string> = {
+    bump: t("Elanı siyahının başına qaldırın"),
+    vip: t("Elan VIP bölməsində göstərilsin"),
+    premium: t("Elan ana səhifədə ən öndə dursun"),
+  };
   return {
+    /** One line for the sidebar rows on a listing page. */
+    short: (id: ServiceId) => short[id],
     name: (id: ServiceId) => names[id],
     title: (id: ServiceId) => titles[id],
     about: (id: ServiceId) => about[id],

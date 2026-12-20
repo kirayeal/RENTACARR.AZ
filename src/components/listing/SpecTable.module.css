@@ -1,33 +1,23 @@
+/* Turbo.az properties: a 140px label column, 15px/18px, rows 10px apart. */
 .table {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: var(--rc-space-8);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .row {
   display: grid;
-  grid-template-columns: minmax(0, 46%) minmax(0, 1fr);
-  gap: var(--rc-space-3);
-  padding: 7px 0;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: 10px;
+  font-size: var(--rc-size-base);
+  line-height: 18px;
 }
 
 .label {
   color: var(--rc-muted);
-  font-size: var(--rc-size-base);
 }
 
 .value {
-  color: var(--rc-text);
-  font-size: var(--rc-size-base);
+  color: var(--rc-ink);
   overflow-wrap: anywhere;
-}
-
-@media (max-width: 639px) {
-  .table {
-    grid-template-columns: 1fr;
-  }
-
-  .row {
-    border-bottom: 1px solid var(--rc-line);
-  }
 }

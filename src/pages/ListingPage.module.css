@@ -1,17 +1,22 @@
+/* Turbo.az listing page: main column and a 310px sidebar of grey boxes, 20px apart; one column below 1024px. */
 .page {
   min-height: 60vh;
-  padding: var(--rc-space-4) 0 var(--rc-space-10);
   background: var(--rc-bg);
+}
+
+.inner {
+  padding-top: 15px;
+  padding-bottom: 40px;
 }
 
 .crumbs {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--rc-space-1);
-  margin-bottom: var(--rc-space-3);
+  gap: 4px;
+  margin-bottom: 15px;
   color: var(--rc-hint);
-  font-size: var(--rc-size-sm);
+  font-size: var(--rc-size-md);
 }
 
 .crumb {
@@ -19,7 +24,7 @@
 }
 
 .crumb:hover {
-  color: var(--rc-red);
+  color: var(--rc-blue);
 }
 
 .crumbCurrent {
@@ -27,8 +32,8 @@
 }
 
 .state {
-  margin-bottom: var(--rc-space-4);
-  padding: var(--rc-space-3) var(--rc-space-4);
+  margin-bottom: 15px;
+  padding: 12px 15px;
   border-radius: var(--rc-radius);
   background: var(--rc-amber-soft);
   color: var(--rc-amber);
@@ -37,31 +42,22 @@
 
 .layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 360px;
+  grid-template-columns: minmax(0, 1fr) 310px;
   grid-template-areas:
-    "head head"
+    "title title"
     "photos side"
     "main side";
   grid-template-rows: auto auto 1fr;
-  column-gap: var(--rc-space-8);
-  row-gap: var(--rc-space-4);
-}
-
-.head {
-  grid-area: head;
+  column-gap: 20px;
+  row-gap: 20px;
 }
 
 .title {
+  grid-area: title;
   color: var(--rc-ink);
   font-size: var(--rc-size-2xl);
   font-weight: var(--rc-weight-medium);
-  line-height: 1.25;
-}
-
-.sub {
-  margin-top: var(--rc-space-1);
-  color: var(--rc-muted);
-  font-size: var(--rc-size-md);
+  line-height: 27px;
 }
 
 .photos {
@@ -69,119 +65,188 @@
   min-width: 0;
 }
 
-.main {
-  grid-area: main;
-  display: flex;
-  flex-direction: column;
-  gap: var(--rc-space-8);
-  min-width: 0;
-}
-
 .side {
   grid-area: side;
   display: flex;
   flex-direction: column;
-  gap: var(--rc-space-4);
-  align-self: start;
-  position: sticky;
-  top: calc(var(--rc-header) + var(--rc-space-4));
+  gap: 10px;
+  min-width: 0;
 }
 
-.priceCard {
-  display: flex;
-  flex-direction: column;
-  gap: var(--rc-space-3);
-  padding: var(--rc-space-5);
-  border: 1px solid var(--rc-line);
-  border-radius: var(--rc-radius-lg);
-  background: var(--rc-page);
+.priceBox {
+  padding: 20px;
+  border-radius: var(--rc-radius);
+  background: var(--rc-soft);
 }
 
 .price {
   color: var(--rc-ink);
-  font-size: var(--rc-size-3xl);
+  font-size: var(--rc-size-2xl);
   font-weight: var(--rc-weight-bold);
-  line-height: 1.1;
+  line-height: 27px;
 }
 
 .per {
-  color: var(--rc-muted);
-  font-size: var(--rc-size-base);
-  font-weight: var(--rc-weight-regular);
+  margin-top: 2px;
+  color: var(--rc-ink);
+  font-size: var(--rc-size-lg);
+  font-weight: var(--rc-weight-medium);
+  line-height: 20px;
 }
 
-
-
-
-
 .specLine {
-  color: var(--rc-text);
+  margin-top: 10px;
+  color: var(--rc-muted);
   font-size: var(--rc-size-md);
 }
 
-.tools {
+/* The admin's actions on someone's listing: 150px outlined buttons. */
+.ownerActions {
   display: flex;
-  gap: var(--rc-space-2);
+  gap: 10px;
 }
 
-.tools > :not(:last-child) {
-  flex: 1;
+.edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 150px;
+  padding: 15px 0;
+  border: 1px solid var(--rc-blue);
+  border-radius: var(--rc-radius);
+  color: var(--rc-blue);
+  font-size: var(--rc-size-base);
+}
+
+.edit:hover {
+  background: var(--rc-blue-soft);
+}
+
+.textActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  padding-top: 10px;
+}
+
+.textAction {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+  color: var(--rc-ink);
+  font-size: var(--rc-size-base);
+}
+
+.textAction:hover {
+  color: var(--rc-blue);
+}
+
+.saved {
+  color: var(--rc-red);
+  fill: var(--rc-red);
+}
+
+.number {
+  width: 100%;
+  color: var(--rc-muted);
+  font-size: var(--rc-size-md);
+}
+
+.main {
+  grid-area: main;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  min-width: 0;
 }
 
 .block {
   display: flex;
   flex-direction: column;
-  gap: var(--rc-space-3);
+  gap: 20px;
 }
 
 .blockTitle {
   color: var(--rc-ink);
   font-size: var(--rc-size-lg);
   font-weight: var(--rc-weight-medium);
+  line-height: 20px;
+}
+
+.specLink:hover {
+  color: var(--rc-blue);
 }
 
 .text {
-  color: var(--rc-text);
+  color: var(--rc-ink);
   font-size: var(--rc-size-base);
+  line-height: 22px;
   white-space: pre-line;
   overflow-wrap: anywhere;
 }
 
 .related {
-  margin-top: var(--rc-space-10);
+  margin-top: 40px;
 }
 
-/* Tablets and phones: one column, price and contact right under the photos. */
+/* Phones and tablets: photo edge to edge first, then title, price and owner, then the properties. */
 @media (max-width: 1023px) {
+  .inner {
+    padding-top: 0;
+  }
+
+  .crumbs {
+    display: none;
+  }
+
+  .state {
+    margin-top: 15px;
+  }
+
   .layout {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
-      "head"
       "photos"
+      "title"
       "side"
       "main";
     grid-template-rows: none;
+    row-gap: 15px;
   }
 
-  .side {
-    position: static;
-  }
-
-  .title {
-    font-size: var(--rc-size-xl);
-  }
-}
-
-@media (max-width: 559px) {
   .title {
     font-size: var(--rc-size-lg);
+    line-height: 20px;
+  }
+
+  .priceBox {
+    padding: 0;
+    background: transparent;
   }
 
   .price {
-    font-size: var(--rc-size-2xl);
+    font-size: 24px;
+    font-weight: var(--rc-weight-medium);
+    line-height: 29px;
   }
 
-  .main {
-    gap: var(--rc-space-6);
+  .per {
+    color: var(--rc-muted);
+    font-size: var(--rc-size-base);
+    font-weight: var(--rc-weight-regular);
+    line-height: 18px;
+  }
+
+  .ownerActions {
+    gap: 15px;
+  }
+
+  .edit {
+    flex: 1;
+    width: auto;
+    height: 50px;
+    padding: 0;
   }
 }

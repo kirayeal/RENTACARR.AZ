@@ -87,42 +87,6 @@
   background: var(--rc-red-soft);
 }
 
-.whatsapp {
-  background: var(--rc-whatsapp);
-  color: var(--rc-on-dark);
-}
-
-.whatsapp:hover:not(:disabled) {
-  filter: brightness(0.94);
-}
-
-.dark {
-  background: var(--rc-ink);
-  color: var(--rc-on-dark);
-}
-
-.dark:hover:not(:disabled) {
-  background: var(--rc-text);
-}
-
-.call {
-  background: var(--rc-green);
-  color: var(--rc-on-dark);
-}
-
-.call:hover:not(:disabled) {
-  background: var(--rc-green-dark);
-}
-
-.message {
-  background: var(--rc-blue);
-  color: var(--rc-on-dark);
-}
-
-.message:hover:not(:disabled) {
-  background: var(--rc-blue-dark);
-}
-
 /* Pay button of the payment windows (Turbo.az: 50px, 16px 500, blue). */
 .pay {
   min-height: 50px;

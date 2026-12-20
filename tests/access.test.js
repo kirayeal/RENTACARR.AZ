@@ -10,6 +10,7 @@ import { createHandler as createWorkspace } from "../api/workspace.js";
 import { createHandler as createOwners } from "../api/owners.js";
 import { createHandler as createAccount } from "../api/account.js";
 import { createHandler as createProfile } from "../api/profile.js";
+import { createHandler as createPayments } from "../api/payments.js";
 process.env.AUTH_SECRET = "test-only-secret-for-isolated-tests-1234567890";
 process.env.GOOGLE_LOGIN_ENABLED = "true";
 process.env.GOOGLE_CLIENT_ID = "test-only-google-client";
@@ -593,4 +594,20 @@ test('submitted listings stay private until an admin approves; pause and rejecti
   assert.equal(another.status,201);
   assert.equal((await call(listings,{method:'DELETE',user:moderator,input:{id:another.data.id}})).status,200);
   assert(!(await call(workspace,{user:member})).data.pending.some(car=>car.id===another.data.id));
+});
+
+test("payments need a session, check the order and always fail without moving money", async () => {
+  const payments = createPayments({ getDb: async () => sql });
+  const topUp = { kind: "topUp", amount: 10, method: "card" };
+  assert.equal((await call(payments, { method: "POST", input: topUp })).status, 401);
+  assert.equal((await call(payments, { method: "POST", user: alice, input: topUp, origin: "https://evil.test" })).status, 403);
+  assert.equal((await call(payments, { method: "POST", user: alice, input: { ...topUp, amount: 0 } })).status, 400);
+  assert.equal((await call(payments, { method: "POST", user: alice, input: { ...topUp, method: "balance" } })).status, 400);
+  const service = { kind: "service", serviceId: "vip", option: 1, listingId: "missing", method: "card" };
+  assert.equal((await call(payments, { method: "POST", user: alice, input: { ...service, serviceId: "gold" } })).status, 400);
+  assert.equal((await call(payments, { method: "POST", user: alice, input: { ...service, option: 9 } })).status, 400);
+  assert.equal((await call(payments, { method: "POST", user: alice, input: service })).status, 404);
+  const failed = await call(payments, { method: "POST", user: alice, input: topUp });
+  assert.equal(failed.status, 402);
+  assert.equal(failed.data.code, "payment_unavailable");
 });

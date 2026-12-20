@@ -2,7 +2,7 @@ import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { Link } from "../../lib/router";
 import styles from "./Button.module.css";
 
-type Variant = "primary" | "secondary" | "ghost" | "danger" | "whatsapp" | "dark" | "call" | "message" | "pay";
+type Variant = "primary" | "secondary" | "ghost" | "danger" | "pay";
 type Size = "md" | "sm";
 
 interface Common {

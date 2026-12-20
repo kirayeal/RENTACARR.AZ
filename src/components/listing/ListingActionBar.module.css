@@ -1,0 +1,39 @@
+.bar {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .bar {
+    position: fixed;
+    z-index: 50;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    height: calc(var(--rc-action-bar) + env(safe-area-inset-bottom));
+    padding: 15px 15px calc(20px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--rc-line);
+    background: var(--rc-bg);
+  }
+
+  .call,
+  .message {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: var(--rc-radius);
+    color: var(--rc-on-dark);
+    font-size: var(--rc-size-base);
+  }
+
+  .call {
+    background: var(--rc-green);
+  }
+
+  .message {
+    background: var(--rc-whatsapp);
+  }
+}

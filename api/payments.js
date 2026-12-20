@@ -1,6 +1,7 @@
 // @ts-check
 // POST /api/payments  { kind: "service", serviceId, option, listingId, method } or { kind: "topUp", amount, method }
-// Checks the order (signed in, own listing, known service and price) and hands it to server/payments.js.
+// Checks the order (signed in, an active listing, known service and price) and hands it to server/payments.js.
+// As on Turbo.az, anyone may promote any active listing; an owner or the admin may also promote one that is paused or waiting.
 // With no payment provider connected the answer is always 402 "Ödəniş alınmadı" and nothing is charged.
 import { db } from "../server/db.js";
 import { endpoint, json, readBody, assertOrigin, httpError } from "../server/http.js";
@@ -35,9 +36,10 @@ export function createHandler({ getDb = db } = {}) {
       const option = service?.options[Number(input.option)];
       if (!service || !option) throw httpError(400, "Xidməti və müddətini seçin.");
       const listingId = String(input.listingId || "");
-      const rows = await sql`SELECT o.account_user_id FROM rc_listings l JOIN rc_owners o ON o.id=l.owner_id
+      const rows = await sql`SELECT l.status, o.account_user_id FROM rc_listings l JOIN rc_owners o ON o.id=l.owner_id
         WHERE l.id=${listingId}`;
-      if (!rows[0] || (!user.isAdmin && rows[0].account_user_id !== user.id)) throw httpError(404, "Elan tapılmadı.");
+      const own = rows[0] && (user.isAdmin || rows[0].account_user_id === user.id);
+      if (!rows[0] || (rows[0].status !== "active" && !own)) throw httpError(404, "Elan tapılmadı.");
       order = { kind: "service", amount: option.price, method, userId: user.id, listingId, serviceId: service.id };
     } else {
       throw httpError(400, "Ödəniş növü düzgün deyil.");

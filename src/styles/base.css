@@ -23,7 +23,8 @@
   --rc-field-border: var(--rc-line-strong); /* every input, select and toggle box; a list can set it to transparent */
   --rc-field-border-hover: var(--rc-hint);
   --rc-bg: #ffffff;
-  --rc-page: #f1f3f7; /* desktop page and section bars */
+  --rc-page: #f1f3f7; /* desktop page, section bars and footer */
+  --rc-footer-line: #eceff6; /* mobile footer dividers */
   --rc-search: #ebedf3; /* desktop search panel */
   --rc-soft: #f6f7fa; /* hover rows, chips, mobile sections and footer */
   --rc-soft-2: #f8f9fd; /* mobile pickers and phone list boxes */
@@ -58,6 +59,14 @@
   --rc-error: #c51e2b;
   --rc-whatsapp: #1fa855;
   --rc-gallery: #121212; /* phone full-screen gallery */
+  --rc-gallery-desktop: #000000; /* computer full-screen gallery */
+  --rc-gallery-ink: #f9f9f9; /* text in the phone full-screen gallery */
+  --rc-gallery-bar: rgba(255, 255, 255, 0.1); /* top bar of the computer full-screen gallery */
+  --rc-gallery-hover: rgba(255, 255, 255, 0.15);
+  --rc-gallery-veil: rgba(255, 255, 255, 0.25); /* over thumbnails that are not the current photo */
+  --rc-gallery-count: rgba(0, 0, 0, 0.25); /* counter pill in the full-screen gallery */
+  --rc-photo-more: rgba(0, 0, 0, 0.51); /* "+N" over the last thumbnail */
+  --rc-avatar: #d8d8d8;
   --rc-overlay: rgba(0, 0, 0, 0.4);
   --rc-photo-shade: rgba(0, 0, 0, 0.4);
   --rc-photo-frame: rgba(0, 0, 0, 0.9);
@@ -111,6 +120,8 @@
   --rc-header: 60px;
   --rc-header-mobile: 57.6px;
   --rc-tabbar: 60px;
+  --rc-action-bar: 85px; /* phone call / message bar on a listing page, in place of the tab bar */
+  --rc-bottom-bar: var(--rc-tabbar); /* whatever bar is fixed to the bottom of phone screens */
   --rc-ease: 160ms ease;
 }
 
@@ -248,7 +259,7 @@ main {
   min-height: 60vh;
 }
 
-/* While a full-screen layer (menu, gallery, payment) is open the page behind it does not scroll. */
-body[data-lock] {
-  overflow: hidden;
+/* A listing page swaps the tab bar for its taller call / message bar (set by ListingActionBar). */
+body[data-bottom-bar="listing"] {
+  --rc-bottom-bar: var(--rc-action-bar);
 }

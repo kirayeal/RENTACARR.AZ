@@ -68,20 +68,23 @@ test("sample listings are marked, complete and have no real contact", () => {
 
 const listing = { brand: "Toyota", model: "Camry", year: 2023, price: 50, city: "Bakı", type: "Sedan", fuel: "Benzin", transmission: "Avtomat", seats: 5 };
 
-test("weekly and monthly prices are optional and never guessed from the daily price", () => {
-  const result = cleanListing({ ...listing, weeklyPrice: "", monthlyPrice: "" });
-  assert.equal(result.weeklyPrice, null);
-  assert.equal(result.monthlyPrice, null);
-  const priced = cleanListing({ ...listing, weeklyPrice: "300", monthlyPrice: "1200", deposit: "200", experience: "2", terms: "Təhvil yeri razılaşdırılır." });
-  assert.equal(priced.weeklyPrice, 300);
-  assert.equal(priced.monthlyPrice, 1200);
-  assert.equal(priced.deposit, 200);
-  assert.equal(priced.experience, 2);
-  assert.equal(priced.terms, "Təhvil yeri razılaşdırılır.");
+test("a listing has one price, per day or per month, and never a weekly price", () => {
+  const daily = cleanListing({ ...listing, weeklyPrice: "300", monthlyPrice: "1200" });
+  assert.equal(daily.period, "day");
+  assert.equal(daily.price, 50);
+  assert.equal(daily.weeklyPrice, null);
+  assert.equal(daily.monthlyPrice, null);
+  const monthly = cleanListing({ ...listing, period: "month", price: "", monthlyPrice: "1800", deposit: "200", experience: "2", terms: "Təhvil yeri razılaşdırılır." });
+  assert.equal(monthly.period, "month");
+  assert.equal(monthly.monthlyPrice, 1800);
+  assert.equal(monthly.price, 60, "the daily share keeps sorting and the price filter fair");
+  assert.equal(monthly.deposit, 200);
+  assert.equal(monthly.experience, 2);
+  assert.equal(monthly.terms, "Təhvil yeri razılaşdırılır.");
 });
 
 test("invalid prices, requirements and photo addresses are rejected", () => {
-  for (const invalid of [{ weeklyPrice: -1 }, { monthlyPrice: 0 }, { monthlyPrice: "NaN" }, { weeklyPrice: 70001 }, { deposit: -1 }, { mileage: 0 }, { minAge: 17 }, { experience: -1 }, { images: ["javascript:alert(1)"] }]) {
+  for (const invalid of [{ price: 0 }, { price: 10001 }, { period: "month", monthlyPrice: 0 }, { period: "month", monthlyPrice: "NaN" }, { period: "month", monthlyPrice: 300001 }, { deposit: -1 }, { mileage: 0 }, { minAge: 17 }, { experience: -1 }, { images: ["javascript:alert(1)"] }]) {
     assert.throws(() => cleanListing({ ...listing, ...invalid }), JSON.stringify(invalid));
   }
 });

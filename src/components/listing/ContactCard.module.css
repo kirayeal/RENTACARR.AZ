@@ -1,17 +1,17 @@
+/* Turbo.az sidebar box: 20px padding on the soft grey, 50px avatar, green phone button. */
 .card {
   display: flex;
   flex-direction: column;
-  gap: var(--rc-space-3);
-  padding: var(--rc-space-5);
-  border: 1px solid var(--rc-line);
-  border-radius: var(--rc-radius-lg);
-  background: var(--rc-page);
+  gap: 15px;
+  padding: 20px;
+  border-radius: var(--rc-radius);
+  background: var(--rc-soft);
 }
 
 .owner {
   display: flex;
   align-items: center;
-  gap: var(--rc-space-3);
+  gap: 15px;
 }
 
 .avatar {
@@ -19,11 +19,11 @@
   align-items: center;
   justify-content: center;
   flex: none;
-  width: 44px;
-  height: 44px;
+  width: 50px;
+  height: 50px;
   border-radius: var(--rc-radius-round);
-  background: var(--rc-bg);
-  color: var(--rc-muted);
+  background: var(--rc-avatar);
+  color: var(--rc-on-dark);
 }
 
 .who {
@@ -32,19 +32,23 @@
 
 .name {
   overflow: hidden;
-  font-size: var(--rc-size-base);
+  color: var(--rc-ink);
+  font-size: var(--rc-size-lg);
+  font-weight: var(--rc-weight-regular);
+  line-height: 19px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .kind {
+  margin-top: 2px;
   color: var(--rc-muted);
-  font-size: var(--rc-size-sm);
+  font-size: var(--rc-size-md);
 }
 
 .more {
   color: var(--rc-link);
-  font-size: var(--rc-size-md);
+  font-size: var(--rc-size-base);
 }
 
 .more:hover {
@@ -54,22 +58,101 @@
 .actions {
   display: flex;
   flex-direction: column;
-  gap: var(--rc-space-2);
+  gap: 10px;
 }
 
-.phoneHint {
+.show {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 0;
+  border-radius: var(--rc-radius);
+  background: var(--rc-green);
+  color: var(--rc-on-dark);
+}
+
+.show:hover {
+  background: var(--rc-green-dark);
+}
+
+.showIcon,
+.numberIcon {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  padding: 5px;
+}
+
+.showText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.showTitle {
+  font-size: var(--rc-size-base);
+  line-height: 18px;
+}
+
+.showNumber {
+  font-size: var(--rc-size-xl);
   font-weight: var(--rc-weight-medium);
+  line-height: 22px;
+}
+
+.number {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--rc-ink);
+  font-size: var(--rc-size-2xl);
+  font-weight: var(--rc-weight-bold);
+  line-height: 27px;
+}
+
+.number:hover {
+  color: var(--rc-red);
+}
+
+.numberIcon {
+  color: var(--rc-green);
+}
+
+.whatsapp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  border: 1px solid var(--rc-whatsapp);
+  border-radius: var(--rc-radius);
+  color: var(--rc-whatsapp);
+  font-size: var(--rc-size-base);
+}
+
+.whatsapp:hover {
+  background: var(--rc-bg);
 }
 
 .note {
-  padding: var(--rc-space-3);
+  padding: 12px;
   border-radius: var(--rc-radius-sm);
-  background: var(--rc-soft);
+  background: var(--rc-bg);
   color: var(--rc-muted);
   font-size: var(--rc-size-sm);
 }
 
 .safety {
-  color: var(--rc-hint);
+  color: var(--rc-muted);
   font-size: var(--rc-size-xs);
+  line-height: 1.35;
+}
+
+/* Phones and tablets: the call and message buttons live in the fixed bottom bar. */
+@media (max-width: 1023px) {
+  .actions {
+    display: none;
+  }
 }

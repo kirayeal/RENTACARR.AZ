@@ -1,8 +1,9 @@
 // Phones and tablets: the menu that slides in from the left when the header's menu button is pressed.
 // It holds what the desktop header and the thin top bar show: sections, account links and the language.
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { Heart, LayoutGrid, Plus, Scale, Shield, User, Wallet, X } from "lucide-react";
 import { Link, useLocation } from "../../lib/router";
+import { useModal } from "../../lib/useModal";
 import { setLanguage, useLanguage, useT } from "../../i18n/i18n";
 import { LANGS } from "../../i18n/dictionary";
 import { useSession } from "../../state/session";
@@ -12,31 +13,25 @@ import { useMainNav } from "./useMainNav";
 import styles from "./MobileMenu.module.css";
 
 export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const { pathname } = useLocation();
+  // Close after moving to another page.
+  useEffect(() => onClose(), [pathname]); // eslint-disable-line react-hooks/exhaustive-deps
+  return open ? <MenuPanel onClose={onClose} /> : null;
+}
+
+function MenuPanel({ onClose }: { onClose: () => void }) {
   const t = useT();
   const lang = useLanguage();
-  const { pathname } = useLocation();
   const { user } = useSession();
   const { favorites, compare } = usePrefs();
   const nav = useMainNav();
+  const panel = useRef<HTMLDivElement>(null);
+  useModal(panel, onClose);
 
-  // Close after moving to another page, and on Escape.
-  useEffect(() => onClose(), [pathname]); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (event: KeyboardEvent) => event.key === "Escape" && onClose();
-    document.addEventListener("keydown", onKey);
-    document.body.dataset.lock = "true";
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      delete document.body.dataset.lock;
-    };
-  }, [open, onClose]);
-
-  if (!open) return null;
   return (
     <div className={styles.layer}>
       <button type="button" className={styles.shade} aria-label={t("Bağla")} onClick={onClose} />
-      <div className={styles.panel} role="dialog" aria-modal="true" aria-label={t("Menyu")}>
+      <div className={styles.panel} role="dialog" aria-modal="true" aria-label={t("Menyu")} ref={panel}>
         <div className={styles.head}>
           <Logo tone="compact" />
           <button type="button" className={styles.close} aria-label={t("Bağla")} onClick={onClose}>

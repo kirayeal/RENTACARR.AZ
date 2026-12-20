@@ -1,0 +1,96 @@
+/* Turbo.az sidebar service rows: soft grey, 1px border, radius 7, padding 10 15, blue border on hover. */
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 70px;
+  overflow: hidden;
+  padding: 10px 15px;
+  border: 1px solid var(--rc-line);
+  border-radius: var(--rc-radius);
+  background: var(--rc-soft);
+  text-align: left;
+}
+
+.row:hover {
+  border-color: var(--rc-blue);
+}
+
+.words {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+  padding-bottom: 8px;
+}
+
+.title {
+  color: var(--rc-ink);
+  font-size: var(--rc-size-base);
+  font-weight: var(--rc-weight-bold);
+  line-height: 18px;
+}
+
+.text {
+  color: var(--rc-text);
+  font-size: var(--rc-size-xs);
+  line-height: 14px;
+}
+
+.price {
+  display: flex;
+  align-items: center;
+  flex: none;
+  height: 40px;
+  padding: 0 15px;
+  border-radius: 20px;
+  background: var(--rc-blue);
+  color: var(--rc-on-dark);
+  font-size: var(--rc-size-base);
+  white-space: nowrap;
+}
+
+/* Corner tag at the bottom left of VIP and Premium rows. */
+.tag {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  padding: 2px 10px;
+  border-radius: 0 var(--rc-radius);
+  color: var(--rc-on-dark);
+  font-size: var(--rc-size-2xs);
+  font-weight: var(--rc-weight-medium);
+  letter-spacing: 0.55px;
+  text-transform: uppercase;
+}
+
+.vip {
+  background: var(--rc-vip);
+}
+
+.premium {
+  background: var(--rc-gold);
+}
+
+@media (max-width: 1023px) {
+  .rows {
+    gap: 5px;
+  }
+
+  .row {
+    padding: 10px;
+  }
+
+  .tag {
+    padding: 5px 10px;
+  }
+}

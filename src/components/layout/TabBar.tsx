@@ -9,6 +9,8 @@ export function TabBar() {
   const t = useT();
   const route = useRoute();
   const { user } = useSession();
+  // A listing page shows its own call / message bar here instead (ListingActionBar).
+  if (route.page === "listing") return null;
   const items = [
     { to: "/", icon: Home, label: t("Əsas"), active: route.page === "home" },
     { to: "/sirketler", icon: Search, label: t("Şirkətlər"), active: route.page === "companies" || route.page === "company" },

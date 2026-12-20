@@ -1,11 +1,14 @@
-// One car: photos, price, the owner's contact, every property, description, rental terms and a calculator.
+// One car, laid out like a Turbo.az listing: photos (480px, full-screen viewer), a 310px sidebar with the price,
+// the owner and their number, a rental calculator, the paid-service rows and the share / report actions,
+// then every property, the description and rental terms. On phones a call / message bar sits at the bottom.
 import { useEffect, useMemo, useState } from "react";
-import { ChevronRight, Heart, Pencil, Scale, Share2 } from "lucide-react";
+import { ChevronRight, Flag, Heart, Pencil, Scale, Share2 } from "lucide-react";
 import { api } from "../lib/api";
 import { fullDate, manat, number } from "../lib/format";
 import { Link } from "../lib/router";
 import type { Listing } from "../lib/types";
 import { filtersToQuery } from "../../shared/search.js";
+import { CONTACT_EMAIL } from "../../shared/site.js";
 import { useCatalog } from "../state/catalog";
 import { usePrefs } from "../state/prefs";
 import { useSession } from "../state/session";
@@ -15,12 +18,14 @@ import { Gallery } from "../components/listing/Gallery";
 import { ContactCard } from "../components/listing/ContactCard";
 import { SpecTable } from "../components/listing/SpecTable";
 import { RentalCalculator, defaultDates } from "../components/listing/RentalCalculator";
+import { ListingActionBar } from "../components/listing/ListingActionBar";
 import { ListingGrid } from "../components/listing/ListingGrid";
+import { PromoRows } from "../components/listing/PromoRows";
 import { SectionHeader } from "../components/listing/SectionHeader";
+import { useContact } from "../components/listing/useContact";
 import { useListingText } from "../components/listing/useListingText";
-import { Badge } from "../components/ui/Badge";
-import { Button, ButtonLink } from "../components/ui/Button";
 import { Empty } from "../components/ui/Empty";
+import { PremiumIcon, VipIcon } from "../components/ui/PromoIcons";
 import { NotFoundPage } from "./NotFoundPage";
 import styles from "./ListingPage.module.css";
 
@@ -48,19 +53,18 @@ export function ListingPage({ id }: { id: string }) {
 }
 
 function ListingView({ listing, all }: { listing: Listing; all: Listing[] }) {
-  const { t, specs, place, promotion, price } = useListingText();
+  const { t, specs, price } = useListingText();
   const prefs = usePrefs();
   const toast = useToast();
   const { user } = useSession();
   const [dates, setDates] = useState(defaultDates);
+  const shown = price(listing);
+  const priceText = `${manat(shown.amount)} / ${shown.per}`;
 
   useEffect(() => {
     prefs.remember(listing.id);
-    document.title = `${listing.name}, ${listing.year} — ${manat(listing.price)} / ${t("gün")} | RENTACARR.AZ`;
-    return () => {
-      document.title = "RENTACARR.AZ — Avtomobil kirayəsi";
-    };
-  }, [listing.id]);
+    document.title = `${listing.name}, ${listing.year} — ${priceText} | RENTACARR.AZ`;
+  }, [listing.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const sameOwner = useMemo(() => all.filter((item) => item.ownerId === listing.ownerId && item.id !== listing.id && !item.paused), [all, listing]);
   const similar = useMemo(
@@ -77,15 +81,15 @@ function ListingView({ listing, all }: { listing: Listing; all: Listing[] }) {
     [all, listing],
   );
 
-  const shown = price(listing);
   const message = `${t("Salam! RENTACARR.AZ-dakı elanınızla maraqlanıram")}: ${listing.name}, ${listing.year}.` + (shown.monthly ? "" : ` ${t("Tarixlər")}: ${dates.from} — ${dates.to}.`);
+  const contact = useContact(listing, message);
   const favorite = prefs.isFavorite(listing.id);
   const compared = prefs.inCompare(listing.id);
   // Owners edit from their cabinet; the admin can edit any listing from here.
   const canEdit = Boolean(user?.isAdmin && !listing.demo);
-  const label = promotion(listing);
   const dash = "—";
   const km = (value: number | null) => (value ? `${number(value)} ${t("km")}` : t("Limitsiz"));
+  const reportMail = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`${t("Şikayət")}: № ${listing.id.slice(0, 8)}`)}`;
 
   const share = async () => {
     const url = window.location.href;
@@ -107,7 +111,7 @@ function ListingView({ listing, all }: { listing: Listing; all: Listing[] }) {
 
   return (
     <div className={styles.page}>
-    <Container>
+    <Container className={styles.inner}>
       <nav className={styles.crumbs} aria-label={t("Səhifənin yeri")}>
         <Link to="/" className={styles.crumb}>{t("Bütün elanlar")}</Link>
         <ChevronRight size={14} aria-hidden="true" />
@@ -116,29 +120,79 @@ function ListingView({ listing, all }: { listing: Listing; all: Listing[] }) {
         <span className={styles.crumbCurrent}>{listing.model}</span>
       </nav>
 
-      {listing.status !== "active" && (
+      {(listing.status !== "active" || listing.demo) && (
         <p className={styles.state} role="status">
-          {listing.status === "pending" ? t("Bu elan yoxlanışdadır və hələ kataloqda görünmür.") : t("Bu elan dayandırılıb və kataloqda görünmür.")}
+          {listing.demo
+            ? t("Bu nümunə elandır: saytın necə göründüyünü göstərir, avtomobil kirayəyə verilmir.")
+            : listing.status === "pending"
+              ? t("Bu elan yoxlanışdadır və hələ kataloqda görünmür.")
+              : t("Bu elan dayandırılıb və kataloqda görünmür.")}
         </p>
       )}
 
       <div className={styles.layout}>
-        <header className={styles.head}>
-          <h1 className={styles.title}>
-            {listing.name}, {listing.year}
-          </h1>
-          <p className={styles.sub}>
-            {place(listing)} · № {listing.id.slice(0, 8)}
-            {listing.createdAt && <> · {t("Yerləşdirilib")}: {fullDate(listing.createdAt)}</>}
-          </p>
-        </header>
+        <h1 className={styles.title}>
+          {listing.name}, {listing.year}
+        </h1>
 
         <div className={styles.photos}>
-          <Gallery images={listing.images?.length ? listing.images : [listing.image]} name={listing.name}>
-            {label && <Badge tone={listing.promotion === "premium" ? "premium" : "vip"}>{label}</Badge>}
-            {listing.demo && <Badge tone="dark">{t("Nümunə")}</Badge>}
-          </Gallery>
+          <Gallery
+            images={listing.images?.length ? listing.images : [listing.image]}
+            name={`${listing.name}, ${listing.year}`}
+            info={{ name: `${listing.name}, ${listing.year}`, price: priceText, call: contact.tel }}
+            marks={
+              listing.promotion !== "standard" && (
+                <>
+                  {listing.promotion === "premium" && <PremiumIcon />}
+                  <VipIcon />
+                </>
+              )
+            }
+          />
         </div>
+
+        <aside className={styles.side}>
+          <section className={styles.priceBox} aria-label={t("Qiymət")}>
+            <p className={styles.price}>{manat(shown.amount)}</p>
+            <p className={styles.per}>
+              {shown.monthly ? t("ayda, ≈ {daily} gündə", { daily: manat(listing.price) }) : t("gündə")}
+            </p>
+            <p className={styles.specLine}>{specs(listing)}</p>
+          </section>
+          <ContactCard listing={listing} message={message} otherCount={sameOwner.length} />
+          {!shown.monthly && <RentalCalculator price={listing.price} dates={dates} onChange={setDates} />}
+          {listing.status === "active" && !listing.demo && <PromoRows listing={listing} />}
+          {canEdit && (
+            <div className={styles.ownerActions}>
+              <Link to={`/elan/${encodeURIComponent(listing.id)}/redakte`} className={styles.edit}>
+                <Pencil size={16} aria-hidden="true" />
+                {t("Düzəliş et")}
+              </Link>
+            </div>
+          )}
+          <div className={styles.textActions}>
+            <button type="button" className={styles.textAction} aria-pressed={favorite} onClick={() => toast(prefs.toggleFavorite(listing.id) ? t("Seçilmişlərə əlavə edildi.") : t("Seçilmişlərdən çıxarıldı."))}>
+              <Heart className={favorite ? styles.saved : undefined} size={18} aria-hidden="true" />
+              {favorite ? t("Seçilib") : t("Seçilmişlərə əlavə et")}
+            </button>
+            <button type="button" className={styles.textAction} aria-pressed={compared} onClick={compare}>
+              <Scale size={18} aria-hidden="true" />
+              {t("Müqayisə")}
+            </button>
+            <button type="button" className={styles.textAction} onClick={share}>
+              <Share2 size={18} aria-hidden="true" />
+              {t("Paylaş")}
+            </button>
+            <a className={styles.textAction} href={reportMail}>
+              <Flag size={18} aria-hidden="true" />
+              {t("Şikayət et")}
+            </a>
+            <span className={styles.number}>
+              № {listing.id.slice(0, 8)}
+              {listing.createdAt && <> · {t("Yerləşdirilib")}: {fullDate(listing.createdAt)}</>}
+            </span>
+          </div>
+        </aside>
 
         <div className={styles.main}>
           <section className={styles.block} aria-labelledby="specs-title">
@@ -146,7 +200,7 @@ function ListingView({ listing, all }: { listing: Listing; all: Listing[] }) {
             <SpecTable
               rows={[
                 [t("Şəhər"), t(listing.city)],
-                [t("Marka"), listing.brand],
+                [t("Marka"), <Link key="brand" to={`/?${filtersToQuery({ brand: listing.brand })}`} className={styles.specLink}>{listing.brand}</Link>],
                 [t("Model"), listing.model],
                 [t("Buraxılış ili"), listing.year],
                 [t("Kateqoriya"), t(listing.type)],
@@ -172,34 +226,7 @@ function ListingView({ listing, all }: { listing: Listing; all: Listing[] }) {
             <h2 className={styles.blockTitle} id="terms-title">{t("Kirayə şərtləri")}</h2>
             <p className={styles.text}>{listing.terms || t("Sahib əlavə şərt yazmayıb. Sığorta, təhvil yeri və ödəniş qaydasını sahibi ilə dəqiqləşdirin.")}</p>
           </section>
-
         </div>
-
-        <aside className={styles.side}>
-          <section className={styles.priceCard} aria-label={t("Qiymət")}>
-            <p className={styles.price}>
-              {manat(shown.amount)} <span className={styles.per}>/ {shown.per}</span>
-            </p>
-            <p className={styles.specLine}>{specs(listing)}</p>
-            <div className={styles.tools}>
-              <Button size="sm" variant={favorite ? "primary" : "secondary"} aria-pressed={favorite} icon={<Heart aria-hidden="true" />} onClick={() => toast(prefs.toggleFavorite(listing.id) ? t("Seçilmişlərə əlavə edildi.") : t("Seçilmişlərdən çıxarıldı."))}>
-                {favorite ? t("Seçilib") : t("Seç")}
-              </Button>
-              <Button size="sm" variant={compared ? "dark" : "secondary"} aria-pressed={compared} icon={<Scale aria-hidden="true" />} onClick={compare}>
-                {t("Müqayisə")}
-              </Button>
-              <Button size="sm" variant="secondary" icon={<Share2 aria-hidden="true" />} onClick={share} aria-label={t("Paylaş")} />
-            </div>
-          </section>
-
-          <ContactCard listing={listing} message={message} otherCount={sameOwner.length} />
-          {!shown.monthly && <RentalCalculator price={listing.price} dates={dates} onChange={setDates} />}
-          {canEdit && (
-            <ButtonLink to={`/elan/${encodeURIComponent(listing.id)}/redakte`} variant="secondary" wide icon={<Pencil aria-hidden="true" />}>
-              {t("Elanı redaktə et")}
-            </ButtonLink>
-          )}
-        </aside>
       </div>
 
       {sameOwner.length > 0 && (
@@ -212,6 +239,7 @@ function ListingView({ listing, all }: { listing: Listing; all: Listing[] }) {
         <SectionHeader id="similar-title" title={t("Oxşar elanlar")} />
         {similar.length ? <ListingGrid listings={similar} /> : <Empty title={t("Hələ oxşar elan yoxdur.")} />}
       </section>
+      <ListingActionBar listing={listing} message={message} />
     </Container>
     </div>
   );
