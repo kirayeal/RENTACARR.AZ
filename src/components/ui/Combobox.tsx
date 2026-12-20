@@ -1,7 +1,9 @@
 // A select you can type into: used for the long brand and city lists.
+// Inside <FieldRows> it takes the listing form's row look (see FieldRows.tsx).
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { ChevronDown } from "lucide-react";
 import { optionMatches } from "../../../shared/search.js";
+import { useFieldRows } from "./FieldRows";
 import styles from "./Combobox.module.css";
 
 interface Props {
@@ -23,6 +25,7 @@ interface Props {
 
 export function Combobox({ label, value, options, onChange, allLabel, placeholder, display = (x) => x, error, required, noMatch, hideLabel }: Props) {
   const id = useId();
+  const inRows = useFieldRows();
   const [open, setOpen] = useState(false);
   const [text, setText] = useState("");
   const [active, setActive] = useState(0);
@@ -70,9 +73,14 @@ export function Combobox({ label, value, options, onChange, allLabel, placeholde
   const shown = open ? text : value ? display(value) : "";
 
   return (
-    <div className={styles.wrap} ref={wrap}>
-      <label className={hideLabel ? styles.hiddenLabel : styles.label} htmlFor={id}>
+    <div className={inRows ? styles.row : styles.wrap} ref={wrap}>
+      <label className={hideLabel ? styles.hiddenLabel : inRows ? styles.rowLabel : styles.label} htmlFor={id}>
         {label}
+        {required && (
+          <span className={styles.required} aria-hidden="true">
+            {" *"}
+          </span>
+        )}
       </label>
       <div className={styles.box}>
         <input
@@ -85,7 +93,7 @@ export function Combobox({ label, value, options, onChange, allLabel, placeholde
           aria-activedescendant={open && rows.length ? `${id}-${active}` : undefined}
           autoComplete="off"
           required={required && !value}
-          className={[styles.input, error && styles.invalid].filter(Boolean).join(" ")}
+          className={[inRows ? styles.rowInput : styles.input, error && styles.invalid].filter(Boolean).join(" ")}
           placeholder={open && value ? display(value) : placeholder ?? allLabel}
           value={shown}
           onFocus={() => {

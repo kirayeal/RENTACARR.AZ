@@ -31,8 +31,9 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     api
       .session()
       .then(async ({ user }) => {
-        setUser(user);
+        // Profile first, so no page ever sees a signed-in user without their contact details.
         if (user) await loadProfile();
+        setUser(user);
       })
       .catch(() => setUser(null))
       .finally(() => setReady(true));
@@ -40,8 +41,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
 
   const setSignedIn = useCallback(
     async (next: User) => {
-      setUser(next);
       await loadProfile();
+      setUser(next);
     },
     [loadProfile],
   );

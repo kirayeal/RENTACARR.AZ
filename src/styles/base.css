@@ -64,7 +64,9 @@
   --rc-amber-soft: #fff4e0;
   --rc-warning: #ffb900;
   --rc-danger: #ff586d;
-  --rc-error: #c51e2b;
+  --rc-error: #c51e2b; /* computer form errors */
+  --rc-form-note: #888888; /* computer form hints */
+  --rc-photo-rule: #9b9b9b; /* photo rules beside the listing form */
   --rc-whatsapp: #1fa855;
   --rc-gallery: #121212; /* phone full-screen gallery */
   --rc-gallery-desktop: #000000; /* computer full-screen gallery */
@@ -124,6 +126,9 @@
   --rc-radius-round: 999px;
   --rc-control: 48px;
   --rc-control-sm: 36px;
+  --rc-form-label: 175px; /* label column of a computer form row */
+  --rc-form-field: 300px; /* box of a computer form row */
+  --rc-form-row: 54px; /* phone form row */
   --rc-width: 970px; /* desktop content width */
   --rc-gutter: 20px; /* desktop side padding */
   --rc-gutter-mobile: 15px; /* phone and tablet side padding */

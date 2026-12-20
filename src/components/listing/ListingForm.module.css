@@ -1,50 +1,47 @@
+/* Listing form, Turbo.az form layout.
+   Phone and tablet: each section is a full-width white group of 54px rows under a small grey title.
+   Computer: two columns (48% / 48%, 4% gap): the form rows on the left, photos and their rules on the right. */
 .form {
   display: flex;
   flex-direction: column;
-  gap: var(--rc-space-4);
 }
 
 .section {
   display: flex;
   flex-direction: column;
-  gap: var(--rc-space-4);
-  padding: var(--rc-space-5);
-  border: 1px solid var(--rc-line);
-  border-radius: var(--rc-radius);
+  margin: 0 calc(-1 * var(--rc-gutter-mobile));
   background: var(--rc-bg);
 }
 
 .sectionTitle {
-  font-size: var(--rc-size-lg);
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--rc-space-4);
-}
-
-.full {
-  grid-column: 1 / -1;
-}
-
-.help {
+  padding: 30px var(--rc-gutter-mobile) 10px;
   color: var(--rc-muted);
-  font-size: var(--rc-size-sm);
+  font-size: var(--rc-size-md);
+  font-weight: var(--rc-weight-regular);
+  line-height: 17px;
+}
+
+.note {
+  padding: 10px var(--rc-gutter-mobile);
+  color: var(--rc-muted);
+  font-size: var(--rc-size-md);
+  line-height: 1.3;
 }
 
 .photoAdd {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: start;
-  gap: var(--rc-space-2);
+  display: flex;
+  flex-direction: column;
+}
+
+.photoButton {
+  padding: 10px var(--rc-gutter-mobile) 0;
 }
 
 .photos {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--rc-space-2);
-  padding: 0;
+  padding: 15px var(--rc-gutter-mobile) 0;
   list-style: none;
 }
 
@@ -89,6 +86,18 @@
   cursor: pointer;
 }
 
+.rules {
+  padding: 15px var(--rc-gutter-mobile) 0;
+  list-style: none;
+}
+
+.rule {
+  margin-bottom: 10px;
+  color: var(--rc-photo-rule);
+  font-size: var(--rc-size-base);
+  line-height: 24px;
+}
+
 .error {
   padding: var(--rc-space-3);
   border-radius: var(--rc-radius-sm);
@@ -100,27 +109,84 @@
 .submit {
   display: flex;
   flex-direction: column;
-  gap: var(--rc-space-2);
+  gap: var(--rc-space-3);
+  padding-top: 30px;
+}
+
+.submit .note {
+  padding: 0;
 }
 
 @media (min-width: 640px) {
-  .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .photos {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .submit {
-    flex-direction: row;
-    align-items: center;
-    gap: var(--rc-space-4);
   }
 }
 
 @media (min-width: 1024px) {
-  .grid {
+  .form {
+    display: grid;
+    grid-template-columns: 48% 48%;
+    column-gap: 4%;
+    align-items: start;
+    padding: 25px;
+    border: 1px solid var(--rc-line);
+    border-radius: var(--rc-radius-sm);
+    background: var(--rc-bg);
+  }
+
+  .section {
+    grid-column: 1;
+    gap: 20px;
+    margin: 0 0 30px;
+  }
+
+  .photoSection {
+    grid-column: 2;
+    grid-row: 1 / span 6;
+  }
+
+  .sectionTitle {
+    padding: 0;
+    color: var(--rc-ink);
+    font-size: var(--rc-size-xl);
+    font-weight: var(--rc-weight-medium);
+    line-height: 22px;
+  }
+
+  .note {
+    padding: 0 0 0 var(--rc-form-label);
+  }
+
+  .photoButton,
+  .photos {
+    padding: 0 0 0 var(--rc-form-label);
+  }
+
+  .photoAdd {
+    gap: 10px;
+  }
+
+  .photos {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .rules {
+    display: grid;
+    grid-template-columns: 50% 50%;
+    padding: 0;
+  }
+
+  .rule {
+    padding-right: 15px;
+  }
+
+  .submit {
+    grid-column: 1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--rc-space-4);
+    padding: 0 0 0 var(--rc-form-label);
   }
 }
