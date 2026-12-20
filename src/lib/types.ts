@@ -14,7 +14,6 @@ export interface ListingDetails {
   /** "month": the listing is priced per month (monthlyPrice). Old listings have no period: per day. */
   period?: "day" | "month";
   /** Not offered any more; old listings may still carry it. */
-  weeklyPrice?: number | null;
   monthlyPrice: number | null;
   city: string;
   type: string;

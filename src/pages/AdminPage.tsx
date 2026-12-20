@@ -20,6 +20,7 @@ import { Dialog } from "../components/ui/Dialog";
 import { Empty } from "../components/ui/Empty";
 import { SelectField, TextField } from "../components/ui/Field";
 import styles from "./AdminPage.module.css";
+import { usePageMeta } from "../lib/meta";
 
 export function AdminPage({ section }: { section: AdminSection }) {
   const t = useT();
@@ -31,9 +32,7 @@ export function AdminPage({ section }: { section: AdminSection }) {
   const [busy, setBusy] = useState("");
   const [deleting, setDeleting] = useState<Listing | null>(null);
 
-  useEffect(() => {
-    document.title = `${t("İdarəetmə paneli")} | RENTACARR.AZ`;
-  }, [t]);
+  usePageMeta({ title: t("İdarəetmə paneli"), noindex: true });
 
   useEffect(() => {
     if (ready && !user) navigate(`/giris?next=${encodeURIComponent(`/admin/${section}`)}`, { replace: true });

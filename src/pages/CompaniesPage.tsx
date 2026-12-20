@@ -1,5 +1,5 @@
 // Rental companies on the site: how many cars each has, from what price, in which cities.
-import { useEffect, useMemo } from "react";
+import { useMemo } from "react";
 import { Building2, ChevronRight } from "lucide-react";
 import { manat } from "../lib/format";
 import { Link } from "../lib/router";
@@ -10,6 +10,8 @@ import { Container } from "../components/layout/Container";
 import { Empty } from "../components/ui/Empty";
 import { Skeleton } from "../components/ui/Skeleton";
 import styles from "./CompaniesPage.module.css";
+import { usePageMeta } from "../lib/meta";
+import { PAGES } from "../../shared/seo.js";
 
 export interface OwnerSummary {
   id: string;
@@ -39,9 +41,7 @@ export function CompaniesPage() {
   const { listings, loading } = useCatalog();
   const companies = useMemo(() => summarizeOwners(listings).filter((owner) => owner.company), [listings]);
 
-  useEffect(() => {
-    document.title = `${t("Rentakar şirkətləri")} | RENTACARR.AZ`;
-  }, [t]);
+  usePageMeta({ title: t("Rentakar şirkətləri"), description: PAGES["/sirketler"].description });
 
   return (
     <div className={styles.page}>

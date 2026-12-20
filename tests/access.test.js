@@ -197,7 +197,6 @@ test("private workspaces are isolated and public catalog excludes private emails
   assert.equal(catalog.data.listings[0].period, "month");
   assert.equal(catalog.data.listings[0].monthlyPrice, 1800);
   assert.equal(catalog.data.listings[0].price, 60);
-  assert.equal(catalog.data.listings[0].weeklyPrice, null);
   assert.equal(catalog.data.listings[0].deposit, 200);
   assert.equal(catalog.data.listings[0].experience, 2);
   const attack = await call(listings, {

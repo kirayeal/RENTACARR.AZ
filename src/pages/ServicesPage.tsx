@@ -1,6 +1,6 @@
 // /xidmetler: the paid services (İrəli çək, VIP, Premium) with their price lists and how to buy them.
 // Prices come from shared/services.js; buying happens from the cabinet or the listing page.
-import { useEffect, type ReactNode } from "react";
+import { type ReactNode } from "react";
 import { ArrowUp } from "lucide-react";
 import { SERVICES, type ServiceId } from "../../shared/services.js";
 import { useT } from "../i18n/i18n";
@@ -9,6 +9,8 @@ import { useServiceText } from "../components/payment/serviceText";
 import { ButtonLink } from "../components/ui/Button";
 import { PremiumIcon, VipIcon } from "../components/ui/PromoIcons";
 import styles from "./ServicesPage.module.css";
+import { usePageMeta } from "../lib/meta";
+import { PAGES } from "../../shared/seo.js";
 
 const ICONS: Record<ServiceId, ReactNode> = {
   bump: <ArrowUp size={18} aria-hidden="true" />,
@@ -20,9 +22,7 @@ export function ServicesPage() {
   const t = useT();
   const text = useServiceText();
 
-  useEffect(() => {
-    document.title = `${t("Ödənişli xidmətlər")} | RENTACARR.AZ`;
-  }, [t]);
+  usePageMeta({ title: t("Ödənişli xidmətlər"), description: PAGES["/xidmetler"].description });
 
   return (
     <Container className={styles.page}>

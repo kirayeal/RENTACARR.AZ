@@ -23,15 +23,14 @@ import { Button, ButtonLink } from "../components/ui/Button";
 import { Confirm } from "../components/ui/Confirm";
 import { Empty } from "../components/ui/Empty";
 import styles from "./CabinetPage.module.css";
+import { usePageMeta } from "../lib/meta";
 
 export function CabinetPage({ tab }: { tab: CabinetTab }) {
   const t = useT();
   const { user, ready, logout } = useSession();
   const prefs = usePrefs();
 
-  useEffect(() => {
-    document.title = `${t("Kabinet")} | RENTACARR.AZ`;
-  }, [t]);
+  usePageMeta({ title: t("Kabinet"), noindex: true });
 
   useEffect(() => {
     // Favourites, searches and recently viewed work without an account; listings and profile need one.

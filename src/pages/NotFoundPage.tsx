@@ -4,9 +4,11 @@ import { Container } from "../components/layout/Container";
 import { ButtonLink } from "../components/ui/Button";
 import { Empty } from "../components/ui/Empty";
 import styles from "./NotFoundPage.module.css";
+import { usePageMeta } from "../lib/meta";
 
 export function NotFoundPage({ what = "page" }: { what?: "page" | "listing" }) {
   const t = useT();
+  usePageMeta({ title: what === "listing" ? t("Elan tapılmadı") : t("Səhifə tapılmadı"), noindex: true });
   return (
     <Container className={styles.page}>
       <Empty

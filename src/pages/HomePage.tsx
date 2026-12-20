@@ -18,11 +18,13 @@ import { Button, ButtonLink } from "../components/ui/Button";
 import { Empty } from "../components/ui/Empty";
 import { Skeleton } from "../components/ui/Skeleton";
 import styles from "./HomePage.module.css";
+import { usePageMeta } from "../lib/meta";
 
 const PAGE = 24;
 
 export function HomePage() {
   const t = useT();
+  usePageMeta({});
   const { search } = useLocation();
   const { listings, demo, loading, error } = useCatalog();
   const prefs = usePrefs();

@@ -1,6 +1,5 @@
 // The whole site: shared state, the frame (top bar, header, footer, phone tab bar) and the page for the current address.
-import { useEffect } from "react";
-import { RouterProvider, useLocation, useRoute, type Route } from "./lib/router";
+import { RouterProvider, useRoute, type Route } from "./lib/router";
 import { SessionProvider } from "./state/session";
 import { PrefsProvider } from "./state/prefs";
 import { CatalogProvider } from "./state/catalog";
@@ -22,7 +21,6 @@ import { InfoPage } from "./pages/InfoPage";
 import { ServicesPage } from "./pages/ServicesPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 
-const DEFAULT_TITLE = "RENTACARR.AZ — Avtomobil kirayəsi";
 
 function Page({ route }: { route: Route }) {
   switch (route.page) {
@@ -57,12 +55,6 @@ function Page({ route }: { route: Route }) {
 
 function Frame() {
   const route = useRoute();
-  const { pathname } = useLocation();
-
-  // Pages that set their own title do so after this; every other page gets the default.
-  useEffect(() => {
-    document.title = DEFAULT_TITLE;
-  }, [pathname]);
 
   return (
     <>

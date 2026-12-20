@@ -72,7 +72,7 @@ test("a listing has one price, per day or per month, and never a weekly price", 
   const daily = cleanListing({ ...listing, weeklyPrice: "300", monthlyPrice: "1200" });
   assert.equal(daily.period, "day");
   assert.equal(daily.price, 50);
-  assert.equal(daily.weeklyPrice, null);
+  assert.equal("weeklyPrice" in daily, false);
   assert.equal(daily.monthlyPrice, null);
   const monthly = cleanListing({ ...listing, period: "month", price: "", monthlyPrice: "1800", deposit: "200", experience: "2", terms: "Təhvil yeri razılaşdırılır." });
   assert.equal(monthly.period, "month");

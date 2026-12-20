@@ -13,6 +13,7 @@ import { GoogleButton } from "../components/account/GoogleButton";
 import { Button } from "../components/ui/Button";
 import { Segmented, TextField } from "../components/ui/Field";
 import styles from "./AuthPage.module.css";
+import { usePageMeta } from "../lib/meta";
 
 type Mode = "login" | "signup" | "forgot" | "reset" | "verify";
 
@@ -39,10 +40,10 @@ export function AuthPage() {
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
 
+  usePageMeta({ title: t("Giriş"), noindex: true });
   useEffect(() => {
-    document.title = `${t("Giriş")} | RENTACARR.AZ`;
     api.accountConfig().then(setConfig).catch(() => setConfig({ enabled: false, recoveryEnabled: false }));
-  }, [t]);
+  }, []);
 
   useEffect(() => {
     if (ready && user) navigate(next, { replace: true });

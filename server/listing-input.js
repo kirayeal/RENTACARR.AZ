@@ -59,7 +59,6 @@ export function cleanListing(input) {
     year: number("year", 1980, new Date().getFullYear() + 1),
     period,
     price,
-    weeklyPrice: null,
     monthlyPrice,
     city: text("city", 60),
     type: text("type", 60),

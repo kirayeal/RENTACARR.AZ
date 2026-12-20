@@ -28,6 +28,8 @@ import { Empty } from "../components/ui/Empty";
 import { PremiumIcon, VipIcon } from "../components/ui/PromoIcons";
 import { NotFoundPage } from "./NotFoundPage";
 import styles from "./ListingPage.module.css";
+import { usePageMeta } from "../lib/meta";
+import { listingSeo } from "../../shared/seo.js";
 
 export function ListingPage({ id }: { id: string }) {
   const { find, listings, loading } = useCatalog();
@@ -60,10 +62,12 @@ function ListingView({ listing, all }: { listing: Listing; all: Listing[] }) {
   const [dates, setDates] = useState(defaultDates);
   const shown = price(listing);
   const priceText = `${manat(shown.amount)} / ${shown.per}`;
+  const seo = listingSeo(listing);
+  // Same title as the server writes (shared/seo.js), with the price in the visitor's language. Sample listings are never indexed.
+  usePageMeta({ title: `${listing.name}, ${listing.year} — ${priceText}`, description: seo.description, image: seo.image, noindex: listing.demo });
 
   useEffect(() => {
     prefs.remember(listing.id);
-    document.title = `${listing.name}, ${listing.year} — ${priceText} | RENTACARR.AZ`;
   }, [listing.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const sameOwner = useMemo(() => all.filter((item) => item.ownerId === listing.ownerId && item.id !== listing.id && !item.paused), [all, listing]);

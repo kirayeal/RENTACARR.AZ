@@ -34,7 +34,6 @@ export const DEMO_LISTINGS = ROWS.map(
       year: Number(year),
       price: Number(price),
       period: "day",
-      weeklyPrice: null,
       monthlyPrice: null,
       type: String(type),
       city: String(city),

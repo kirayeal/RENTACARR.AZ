@@ -16,6 +16,7 @@ import { ButtonLink } from "../components/ui/Button";
 import { Empty } from "../components/ui/Empty";
 import { NotFoundPage } from "./NotFoundPage";
 import styles from "./ListingFormPage.module.css";
+import { usePageMeta } from "../lib/meta";
 
 const NUMBER_KEYS = ["year", "seats", "deposit", "mileage", "minAge", "experience"] as const;
 
@@ -50,9 +51,7 @@ export function ListingFormPage({ id }: { id?: string }) {
   const [sent, setSent] = useState<null | "pending" | "active">(null);
   const editing = Boolean(id);
 
-  useEffect(() => {
-    document.title = `${editing ? t("Elanı redaktə et") : t("Yeni elan")} | RENTACARR.AZ`;
-  }, [editing, t]);
+  usePageMeta({ title: editing ? t("Elanı redaktə et") : t("Yeni elan"), noindex: true });
 
   useEffect(() => {
     if (!user) return;

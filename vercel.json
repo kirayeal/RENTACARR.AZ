@@ -1,4 +1,14 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "rewrites": [{ "source": "/((?!api/).*)", "destination": "/index.html" }]
+  "functions": {
+    "api/seo.js": { "includeFiles": "dist/index.html" }
+  },
+  "rewrites": [
+    { "source": "/robots.txt", "destination": "/api/seo?file=robots" },
+    { "source": "/sitemap.xml", "destination": "/api/seo?file=sitemap" },
+    { "source": "/elan/:id", "destination": "/api/seo?path=/elan/:id" },
+    { "source": "/sirket/:id", "destination": "/api/seo?path=/sirket/:id" },
+    { "source": "/:page(sirketler|xidmetler|qaydalar|mexfilik|haqqinda|muqayise)", "destination": "/api/seo?path=/:page" },
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
+  ]
 }
