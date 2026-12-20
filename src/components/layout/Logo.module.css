@@ -31,7 +31,6 @@
   color: var(--rc-red);
 }
 
-
 .onRed {
   color: var(--rc-on-dark);
 }
@@ -46,6 +45,11 @@
 
 .onRed .tld {
   color: var(--rc-on-dark);
+}
+
+/* Logo text on the red menu bar: 18px bold (Turbo.az). */
+.onRed .word {
+  font-size: var(--rc-size-xl);
 }
 
 .compact {

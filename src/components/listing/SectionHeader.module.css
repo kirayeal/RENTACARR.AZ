@@ -12,7 +12,7 @@
   display: flex;
   align-items: baseline;
   gap: var(--rc-space-2);
-  color: var(--rc-ink);
+  color: var(--rc-body);
   font-size: var(--rc-size-lg);
   font-weight: var(--rc-weight-regular);
   text-transform: uppercase;
@@ -39,6 +39,7 @@
   }
 
   .title {
+    color: var(--rc-ink);
     font-size: var(--rc-size-base);
   }
 }

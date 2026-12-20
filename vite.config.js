@@ -16,9 +16,11 @@ const pageMeta = {
 };
 
 // React's JSX is compiled by Vite's own esbuild, so no extra plugin is needed.
-export default defineConfig({
+export default defineConfig(({ command }) => ({
   plugins: [pageMeta],
   esbuild: { jsx: "automatic" },
-  css: { modules: { localsConvention: "camelCaseOnly" } },
+  // While developing, class names carry their file name ("Header-module__link__x1y2") so a class in the page
+  // can be traced to its CSS file; scripts/check-design.mjs finds elements by these names.
+  css: { modules: { localsConvention: "camelCaseOnly", ...(command === "serve" ? { generateScopedName: "[name]__[local]__[hash:base64:4]" } : {}) } },
   build: { target: "es2022", sourcemap: false },
-});
+}));

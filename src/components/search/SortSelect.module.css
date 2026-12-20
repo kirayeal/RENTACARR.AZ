@@ -1,32 +1,40 @@
+/* Turbo.az sort control: 16px 500 caption, then a 35px select with a 14px radius and a thin grey border. */
 .sort {
   display: inline-flex;
   align-items: center;
-  gap: var(--rc-space-1);
-  min-height: var(--rc-control);
-  color: var(--rc-muted);
-  font-size: var(--rc-size-sm);
+  gap: 10px;
 }
 
 .label {
+  color: var(--rc-sort-label);
+  font-size: var(--rc-size-lg);
+  font-weight: var(--rc-weight-medium);
   white-space: nowrap;
 }
 
 .select {
   max-width: 220px;
-  min-height: var(--rc-control);
-  padding: 0 var(--rc-space-6) 0 var(--rc-space-1);
+  height: 35px;
+  padding: 0 32px 0 12px;
   appearance: none;
-  border: 0;
-  background: transparent linear-gradient(45deg, transparent 50%, var(--rc-ink) 50%) no-repeat right 8px center / 5px 5px;
+  border: 1px solid var(--rc-sort-border);
+  border-radius: 14px;
+  background: var(--rc-bg) linear-gradient(45deg, transparent 50%, var(--rc-ink) 50%) no-repeat right 14px center / 5px 5px;
   color: var(--rc-ink);
-  font-size: var(--rc-size-sm);
+  font-size: var(--rc-size-base);
   font-weight: var(--rc-weight-regular);
   cursor: pointer;
   text-overflow: ellipsis;
 }
 
-@media (max-width: 767px) {
+.select:focus-visible {
+  outline: none;
+  border-color: var(--rc-blue);
+}
+
+/* Phones and tablets: 16px text, because iPhone zooms in on smaller text in a select. */
+@media (max-width: 1023px) {
   .select {
-    font-size: var(--rc-size-base);
+    font-size: var(--rc-size-lg);
   }
 }

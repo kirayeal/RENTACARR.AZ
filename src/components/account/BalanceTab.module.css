@@ -99,8 +99,13 @@
   color: var(--rc-red);
 }
 
-/* Phones: tiles stack full width on the soft background; 15px caption, 18px figures, full-width button. */
-@media (max-width: 767px) {
+/* Phones and tablets: tiles stack full width on the soft background; 15px caption, 18px figures, full-width button. */
+@media (max-width: 1023px) {
+  .tiles {
+    flex-direction: column;
+    gap: 15px;
+  }
+
   .tile {
     width: 100%;
     min-height: 0;

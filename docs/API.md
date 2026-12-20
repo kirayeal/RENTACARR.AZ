@@ -10,7 +10,9 @@ Sessiya `rc_session` cookie-sidir (HttpOnly, imzalı). Mobil tətbiq cookie-ni s
 interface Listing {
   id: string; ownerId: string; owner: string; phone: string; company: boolean;
   brand: string; model: string; name: string; year: number;
-  price: number; weeklyPrice: number | null; monthlyPrice: number | null;   // AZN
+  period: "day" | "month";          // qiymət ya günlük, ya aylıqdır (həftəlik yoxdur)
+  price: number;                    // günlük qiymət; aylıq elanda ayın gündəlik payı (axtarış və sıralama üçün)
+  monthlyPrice: number | null;      // yalnız aylıq elanda, AZN
   city: string; type: string; fuel: string; transmission: string; seats: number;
   deposit: number | null; mileage: number | null;  // km/gün, null = limitsiz
   minAge: number | null; experience: number | null;
@@ -32,7 +34,7 @@ interface Listing {
 | `PATCH /api/listings` | `{ id, details?, status?, promotion?, ownerId? }`. Adi hesabın dəyişikliyi yenidən yoxlanışa düşür. `promotion` və `ownerId` yalnız admin |
 | `DELETE /api/listings` | `{ id }`, sahib və ya admin |
 
-Elan sahələri (POST və `details`): `brand, model, year, price, weeklyPrice?, monthlyPrice?, city, type, fuel, transmission, seats, deposit?, mileage?, minAge?, experience?, description?, terms?, images? (https, ən çox 8)`, admin üçün əlavə `owner, ownerEmail, ownerKind, phone, promotion`.
+Elan sahələri (POST və `details`): `brand, model, year, period (day/month), price (günlük) və ya monthlyPrice (aylıq), city, type, fuel, transmission, seats, deposit?, mileage?, minAge?, experience?, description?, terms?, images? (https, ən çox 8)`, admin üçün əlavə `owner, ownerEmail, ownerKind, phone, promotion`.
 
 ## Hesab
 
@@ -53,3 +55,20 @@ Elan sahələri (POST və `details`): `brand, model, year, price, weeklyPrice?, 
 | `PATCH /api/owners` | `{ id, owner, phone, ownerKind, ownerEmail? }` | sahib profilini dəyişir |
 
 Telefon `+994XXXXXXXXX` formasında saxlanılır (operatorlar 10, 50, 51, 55, 60, 70, 77, 99). Giriş cəhdləri limitlidir (429).
+
+## Ödəniş
+
+| Sorğu | Gövdə | Cavab |
+|---|---|---|
+| `POST /api/payments` | `{ kind: "service", serviceId: "bump" \| "vip" \| "premium", option, listingId, method: "card" \| "balance" }` | ödəniş provayderi qoşulmayıb: `402 { error: "Ödəniş alınmadı…", code: "payment_unavailable" }`, pul çıxılmır |
+| `POST /api/payments` | `{ kind: "topUp", amount, method: "card" }` | eyni; məbləğ 1–1000 AZN |
+
+Qiymətlər və müddətlər `shared/services.js`-dədir. Daxil olmaq lazımdır; cəhdlər limitlidir (429).
+
+## SEO
+
+| Sorğu | Cavab |
+|---|---|
+| `GET /robots.txt` | `api/seo.js?file=robots` |
+| `GET /sitemap.xml` | sabit səhifələr və aktiv elanlar |
+| `GET /api/seo?path=/elan/ID` | `index.html` həmin səhifənin başlığı, təsviri, canonical, Open Graph və JSON-LD teqləri ilə; olmayan səhifə `404` + `noindex` |

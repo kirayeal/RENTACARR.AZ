@@ -32,7 +32,7 @@
 .link {
   display: flex;
   align-items: center;
-  padding: 0 25px 0 0;
+  padding: 21px 25px 21px 0;
   color: var(--rc-on-dark);
   font-size: var(--rc-size-base);
   line-height: 18px;

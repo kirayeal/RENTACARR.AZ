@@ -1,6 +1,6 @@
 /* Listing form, Turbo.az form layout.
    Phone and tablet: each section is a full-width white group of 54px rows under a small grey title.
-   Computer: two columns (48% / 48%, 4% gap): the form rows on the left, photos and their rules on the right. */
+   Computer: two columns: the form rows on the left (175px labels + 300px fields, as Turbo.az), then a 4% gap and the photos with their rules on the right. */
 .form {
   display: flex;
   flex-direction: column;
@@ -126,7 +126,7 @@
 @media (min-width: 1024px) {
   .form {
     display: grid;
-    grid-template-columns: 48% 48%;
+    grid-template-columns: calc(var(--rc-form-label) + var(--rc-form-field)) minmax(0, 1fr);
     column-gap: 4%;
     align-items: start;
     padding: 25px;

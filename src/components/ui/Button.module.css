@@ -105,6 +105,25 @@
   opacity: 1;
 }
 
+/* On phones and tablets Turbo.az sets the pay button 1px smaller. */
+@media (max-width: 1023px) {
+  .pay {
+    font-size: var(--rc-size-base);
+  }
+}
+
+/* Balance top-up button of the cabinet (Turbo.az: blue, 15px, padding 16px 36px, radius 7). */
+.topUp {
+  padding: 16px 36px;
+  background: var(--rc-blue);
+  color: var(--rc-on-dark);
+  font-size: var(--rc-size-base);
+}
+
+.topUp:hover:not(:disabled) {
+  background: var(--rc-blue-dark);
+}
+
 /* Sign-in / register button (Turbo.az: full width, 16px bold white on blue, radius 2, 38px; on phones the height and radius follow the screen width). */
 .session {
   min-height: 38px;

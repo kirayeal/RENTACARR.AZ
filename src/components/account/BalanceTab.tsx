@@ -27,7 +27,7 @@ export function BalanceTab() {
           <p className={styles.label}>{t("Əsas balans")}</p>
           <p className={styles.value}>0 AZN</p>
           <div className={styles.topUp}>
-            <Button variant="pay" wide onClick={() => setToppingUp(true)}>
+            <Button variant="topUp" wide onClick={() => setToppingUp(true)}>
               {t("Balansı artır")}
             </Button>
           </div>

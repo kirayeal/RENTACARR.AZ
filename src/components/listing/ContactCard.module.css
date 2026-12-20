@@ -151,8 +151,14 @@
 }
 
 /* Phones and tablets: the call and message buttons live in the fixed bottom bar. */
+/* Phones and tablets: the call and message buttons are in the bar at the bottom; the name is 15px/18px. */
 @media (max-width: 1023px) {
   .actions {
     display: none;
+  }
+
+  .name {
+    font-size: var(--rc-size-base);
+    line-height: 18px;
   }
 }

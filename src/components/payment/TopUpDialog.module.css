@@ -20,11 +20,11 @@
   text-align: center;
 }
 
-/* Turbo.az amount chips: 40px tall, fully round, grey border; the chosen one is blue. */
+/* Turbo.az's top-up amounts: square-cornered white boxes in a row; the chosen one gets a blue border, text and tint. */
 .chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
 }
 
 .chip {
@@ -41,23 +41,25 @@
 .chipText {
   display: inline-flex;
   align-items: center;
-  height: 40px;
-  padding: 0 15px;
-  border: 1px solid var(--rc-line-strong);
-  border-radius: 20px;
+  justify-content: center;
+  padding: 12px 10px;
+  border: 1px solid var(--rc-chip-line);
+  border-radius: 2px;
   background: var(--rc-bg);
-  color: var(--rc-text);
-  font-size: var(--rc-size-base);
+  color: var(--rc-chip-ink);
+  font-size: var(--rc-size-lg);
+  line-height: 1;
 }
 
+.chip:hover .chipText,
 .chipInput:checked + .chipText {
-  border-color: var(--rc-blue);
-  background: var(--rc-blue);
-  color: var(--rc-on-dark);
+  border-color: var(--rc-th);
+  background: var(--rc-blue-soft);
+  color: var(--rc-th);
 }
 
 .chipInput:focus-visible + .chipText {
-  outline: 2px solid var(--rc-blue);
+  outline: 2px solid var(--rc-th);
   outline-offset: 2px;
 }
 
@@ -75,23 +77,26 @@
   flex: 1;
 }
 
+/* Own amount: a 155px box drawn like the amount buttons (Turbo.az). */
 .ownField {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  height: 40px;
-  padding: 0 15px;
-  border: 1px solid var(--rc-line-strong);
-  border-radius: 20px;
+  width: 155px;
+  height: 42px;
+  padding: 0 10px;
+  border: 1px solid var(--rc-chip-line);
+  border-radius: 2px;
   background: var(--rc-bg);
 }
 
 .ownField:focus-within {
-  border-color: var(--rc-blue);
+  border-color: var(--rc-th);
 }
 
 .ownInput {
-  width: 56px;
+  flex: 1;
+  min-width: 0;
   border: 0;
   outline: 0;
   background: transparent;
