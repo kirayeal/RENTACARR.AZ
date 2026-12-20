@@ -1,0 +1,21 @@
+.vip,
+.premium {
+  flex: none;
+  width: 15px;
+  height: 13px;
+}
+
+.vip {
+  fill: var(--rc-vip);
+}
+
+.facet {
+  fill: none;
+  stroke: var(--rc-bg);
+  stroke-width: 0.8;
+  stroke-linejoin: round;
+}
+
+.premium {
+  fill: var(--rc-gold);
+}

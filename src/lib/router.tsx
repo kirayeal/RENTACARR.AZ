@@ -10,12 +10,13 @@ export type Route =
   | { page: "cabinet"; tab: CabinetTab }
   | { page: "compare" }
   | { page: "companies" }
+  | { page: "services" }
   | { page: "company"; id: string }
   | { page: "admin"; section: AdminSection }
   | { page: "info"; topic: InfoTopic }
   | { page: "notFound" };
 
-export const CABINET_TABS = ["elanlar", "secilmisler", "axtarislar", "baxilanlar", "profil"] as const;
+export const CABINET_TABS = ["elanlar", "secilmisler", "axtarislar", "baxilanlar", "balans", "profil"] as const;
 export type CabinetTab = (typeof CABINET_TABS)[number];
 export const ADMIN_SECTIONS = ["icmal", "yoxlanis", "elanlar", "sahibler"] as const;
 export type AdminSection = (typeof ADMIN_SECTIONS)[number];
@@ -43,6 +44,7 @@ export function matchRoute(pathname: string): Route {
   }
   if (first === "muqayise" && !second) return { page: "compare" };
   if (first === "sirketler" && !second) return { page: "companies" };
+  if (first === "xidmetler" && !second) return { page: "services" };
   if (first === "sirket" && second && !third) return { page: "company", id: second };
   const topic = oneOf(INFO_TOPICS, first, "qaydalar");
   if (topic && !second) return { page: "info", topic };

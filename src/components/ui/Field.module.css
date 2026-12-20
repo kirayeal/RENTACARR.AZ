@@ -29,7 +29,7 @@
   min-height: var(--rc-control);
   padding: 0 var(--rc-space-3);
   background: var(--rc-bg);
-  border: 1px solid var(--rc-line);
+  border: 1px solid var(--rc-field-border);
   border-radius: var(--rc-radius);
   color: var(--rc-text);
   font-size: var(--rc-size-base);
@@ -41,7 +41,7 @@
 }
 
 .control:hover {
-  border-color: var(--rc-line-strong);
+  border-color: var(--rc-field-border-hover);
 }
 
 .control:focus {
@@ -52,6 +52,52 @@
 .control:disabled {
   background: var(--rc-page);
   color: var(--rc-muted);
+}
+
+/* Label inside the box (Turbo.az form style). */
+.floating,
+.floatingFixed {
+  border-radius: var(--rc-radius-lg);
+}
+
+.floating {
+  padding-top: 18px;
+  padding-bottom: 4px;
+}
+
+.floating::placeholder {
+  color: transparent;
+}
+
+.floating:focus::placeholder {
+  color: var(--rc-hint);
+}
+
+.floatingFixed {
+  padding-top: 18px;
+}
+
+.floatLabel {
+  position: absolute;
+  top: 50%;
+  left: var(--rc-space-3);
+  right: 40px;
+  overflow: hidden;
+  transform: translateY(-50%);
+  color: var(--rc-muted);
+  font-size: var(--rc-size-base);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  transition: top var(--rc-ease), font-size var(--rc-ease), transform var(--rc-ease);
+}
+
+.floating:focus + .floatLabel,
+.floating:not(:placeholder-shown) + .floatLabel,
+.floatingFixed + .floatLabel {
+  top: 6px;
+  transform: none;
+  font-size: var(--rc-size-2xs);
 }
 
 .withSuffix {
@@ -81,6 +127,7 @@
 .textarea {
   min-height: 132px;
   padding: var(--rc-space-3);
+  padding-top: 24px;
   resize: vertical;
   line-height: var(--rc-leading);
 }
@@ -130,7 +177,7 @@
 .segments {
   display: flex;
   background: var(--rc-bg);
-  border: 1px solid var(--rc-line);
+  border: 1px solid var(--rc-field-border);
   border-radius: var(--rc-radius);
   overflow: hidden;
 }
@@ -141,7 +188,7 @@
 }
 
 .segment + .segment {
-  border-left: 1px solid var(--rc-line);
+  border-left: 1px solid var(--rc-field-border);
 }
 
 .segmentInput {
@@ -171,4 +218,69 @@
 
 .segmentInput:focus-visible + .segmentText {
   box-shadow: inset var(--rc-focus);
+}
+
+/* Round chips for one choice out of a few. */
+.chipGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rc-space-3);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.chipLegend {
+  padding: 0;
+  margin-bottom: var(--rc-space-3);
+  color: var(--rc-ink);
+  font-size: var(--rc-size-base);
+  font-weight: var(--rc-weight-regular);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rc-space-2);
+}
+
+.chip {
+  position: relative;
+}
+
+.chipInput {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.chipText {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--rc-control-sm);
+  padding: 0 var(--rc-space-3);
+  border: 1px solid var(--rc-soft);
+  border-radius: var(--rc-radius-round);
+  background: var(--rc-soft);
+  color: var(--rc-text);
+  font-size: var(--rc-size-md);
+  white-space: nowrap;
+  transition: border-color var(--rc-ease), background var(--rc-ease);
+}
+
+.chipInput:hover + .chipText {
+  background: var(--rc-soft-2);
+}
+
+.chipInput:checked + .chipText {
+  border-color: var(--rc-blue);
+  background: var(--rc-blue-soft);
+  color: var(--rc-ink);
+}
+
+.chipInput:focus-visible + .chipText {
+  box-shadow: var(--rc-focus);
 }

@@ -1,8 +1,15 @@
-/* The red header bar (Turbo.az layout): white logo and sections, lime "Yeni elan" button on the right. */
+/*
+  Header, sizes measured from Turbo.az.
+  Desktop (>= 1024px): red bar, white 15px links, green button. Phone/tablet: white 57.6px bar.
+*/
 .header {
   position: sticky;
   top: 0;
   z-index: 40;
+}
+
+/* ── Desktop ── */
+.desktop {
   background: var(--rc-red);
   color: var(--rc-on-dark);
 }
@@ -10,14 +17,13 @@
 .inner {
   display: flex;
   align-items: center;
-  gap: var(--rc-space-8);
+  gap: 25px;
   min-height: var(--rc-header);
 }
 
 .nav {
   display: flex;
   align-items: stretch;
-  gap: var(--rc-space-5);
   align-self: stretch;
   flex: 1;
   min-width: 0;
@@ -26,8 +32,10 @@
 .link {
   display: flex;
   align-items: center;
+  padding: 0 25px 0 0;
   color: var(--rc-on-dark);
   font-size: var(--rc-size-base);
+  line-height: 18px;
   white-space: nowrap;
 }
 
@@ -36,7 +44,7 @@
 }
 
 .active {
-  font-weight: var(--rc-weight-bold);
+  color: var(--rc-on-red-muted);
 }
 
 .actions {
@@ -67,7 +75,7 @@
   background: var(--rc-on-dark);
   color: var(--rc-red);
   font-size: var(--rc-size-xs);
-  font-weight: var(--rc-weight-bold);
+  font-weight: var(--rc-weight-medium);
   line-height: 20px;
   text-align: center;
 }
@@ -76,12 +84,12 @@
   display: inline-flex;
   align-items: center;
   gap: var(--rc-space-2);
-  min-height: 40px;
+  height: 40px;
   padding: 0 var(--rc-space-3);
   border-radius: var(--rc-radius);
   background: var(--rc-lime);
   color: var(--rc-on-dark);
-  font-size: var(--rc-size-lg);
+  font-size: var(--rc-size-base);
   white-space: nowrap;
   transition: background var(--rc-ease);
 }
@@ -91,27 +99,52 @@
 }
 
 .newListing svg {
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
 }
 
-/* Tablets and phones: the sections move to the bottom tab bar. */
-@media (max-width: 899px) {
-  .inner {
-    min-height: 52px;
-    gap: var(--rc-space-3);
-  }
+/* ── Phone and tablet ── */
+.mobile {
+  display: none;
+}
 
-  .nav {
+.burger,
+.iconButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: var(--rc-text);
+}
+
+.burger {
+  margin-left: -12px;
+}
+
+.iconButton {
+  margin-right: -10px;
+  margin-left: auto;
+}
+
+.burger svg,
+.iconButton svg {
+  width: 22px;
+  height: 22px;
+}
+
+@media (max-width: 1023px) {
+  .desktop {
     display: none;
   }
 
-  .compareText {
-    display: none;
-  }
-
-  .newListing {
-    min-height: 36px;
-    font-size: var(--rc-size-base);
+  .mobile {
+    display: flex;
+    align-items: center;
+    gap: var(--rc-space-1);
+    height: var(--rc-header-mobile);
+    padding: 0 var(--rc-gutter-mobile);
+    border-bottom: 1px solid var(--rc-line);
+    background: var(--rc-bg);
   }
 }

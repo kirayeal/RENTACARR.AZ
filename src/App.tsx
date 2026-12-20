@@ -19,6 +19,7 @@ import { ComparePage } from "./pages/ComparePage";
 import { CompaniesPage } from "./pages/CompaniesPage";
 import { CompanyPage } from "./pages/CompanyPage";
 import { InfoPage } from "./pages/InfoPage";
+import { ServicesPage } from "./pages/ServicesPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 
 const DEFAULT_TITLE = "RENTACARR.AZ — Avtomobil kirayəsi";
@@ -45,6 +46,8 @@ function Page({ route }: { route: Route }) {
       return <CompaniesPage />;
     case "company":
       return <CompanyPage key={route.id} id={route.id} />;
+    case "services":
+      return <ServicesPage />;
     case "info":
       return <InfoPage topic={route.topic} />;
     default:

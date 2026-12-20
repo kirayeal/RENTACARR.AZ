@@ -29,7 +29,7 @@
   min-height: var(--rc-control);
   padding: 0 40px 0 var(--rc-space-3);
   background: var(--rc-bg);
-  border: 1px solid var(--rc-line);
+  border: 1px solid var(--rc-field-border);
   border-radius: var(--rc-radius);
   color: var(--rc-text);
   font-size: var(--rc-size-base);
@@ -42,7 +42,7 @@
 }
 
 .input:hover {
-  border-color: var(--rc-line-strong);
+  border-color: var(--rc-field-border-hover);
 }
 
 .input:focus {

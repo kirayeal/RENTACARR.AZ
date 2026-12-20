@@ -9,9 +9,11 @@ interface Props {
   children: ReactNode;
   footer?: ReactNode;
   closeLabel: string;
+  /** "payment": Turbo.az's payment window, full screen on phones, 455px wide on computers. */
+  variant?: "default" | "payment";
 }
 
-export function Dialog({ title, onClose, children, footer, closeLabel }: Props) {
+export function Dialog({ title, onClose, children, footer, closeLabel, variant = "default" }: Props) {
   const id = useId();
   const panel = useRef<HTMLDivElement>(null);
 
@@ -49,7 +51,7 @@ export function Dialog({ title, onClose, children, footer, closeLabel }: Props) 
 
   return (
     <div className={styles.backdrop} onClick={(event) => event.target === event.currentTarget && onClose()}>
-      <div className={styles.panel} role="dialog" aria-modal="true" aria-labelledby={id} ref={panel}>
+      <div className={[styles.panel, variant === "payment" && styles.payment].filter(Boolean).join(" ")} role="dialog" aria-modal="true" aria-labelledby={id} ref={panel}>
         <header className={styles.head}>
           <h2 className={styles.title} id={id}>
             {title}

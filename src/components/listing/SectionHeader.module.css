@@ -5,7 +5,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--rc-space-2) var(--rc-space-4);
-  min-height: 56px;
+  min-height: 60px;
 }
 
 .title {
@@ -14,7 +14,7 @@
   gap: var(--rc-space-2);
   color: var(--rc-ink);
   font-size: var(--rc-size-lg);
-  font-weight: var(--rc-weight-bold);
+  font-weight: var(--rc-weight-regular);
   text-transform: uppercase;
 }
 
@@ -32,7 +32,12 @@
   gap: var(--rc-space-2);
 }
 
-@media (max-width: 559px) {
+/* Phones and tablets: 45px bar, 15px title (Turbo.az mobile). */
+@media (max-width: 1023px) {
+  .head {
+    min-height: 45px;
+  }
+
   .title {
     font-size: var(--rc-size-base);
   }

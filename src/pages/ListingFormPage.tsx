@@ -9,6 +9,7 @@ import { useCatalog } from "../state/catalog";
 import { useSession } from "../state/session";
 import { useToast } from "../state/toast";
 import { Container } from "../components/layout/Container";
+import { CONTACT_EMAIL } from "../../shared/site.js";
 import { ProfileForm } from "../components/account/ProfileForm";
 import { ListingForm, initialValues, type ListingFormValues } from "../components/listing/ListingForm";
 import { ButtonLink } from "../components/ui/Button";
@@ -16,7 +17,7 @@ import { Empty } from "../components/ui/Empty";
 import { NotFoundPage } from "./NotFoundPage";
 import styles from "./ListingFormPage.module.css";
 
-const NUMBER_KEYS = ["year", "seats", "price", "weeklyPrice", "monthlyPrice", "deposit", "mileage", "minAge", "experience"] as const;
+const NUMBER_KEYS = ["year", "seats", "deposit", "mileage", "minAge", "experience"] as const;
 
 function details(values: ListingFormValues) {
   const out: Record<string, unknown> = {
@@ -29,6 +30,8 @@ function details(values: ListingFormValues) {
     terms: values.terms,
     description: values.description,
     images: values.images,
+    period: values.period,
+    ...(values.period === "month" ? { monthlyPrice: Number(values.amount) } : { price: Number(values.amount) }),
   };
   for (const key of NUMBER_KEYS) out[key] = values[key] === "" ? null : Number(values[key]);
   return out;
@@ -111,7 +114,7 @@ export function ListingFormPage({ id }: { id?: string }) {
         <Empty
           icon={<Lock size={26} aria-hidden="true" />}
           title={t("Pulsuz hesab üçün 1 elan limiti var")}
-          text={t("Əlavə elan üçün bizə yazın: rentacarr.az@gmail.com. Mövcud elanınızı kabinetdən redaktə edə bilərsiniz.")}
+          text={t("Əlavə elan üçün bizə yazın: {email}. Mövcud elanınızı kabinetdən redaktə edə bilərsiniz.", { email: CONTACT_EMAIL })}
           action={<ButtonLink to="/kabinet/elanlar" variant="primary">{t("Elanlarım")}</ButtonLink>}
         />
       </Shell>

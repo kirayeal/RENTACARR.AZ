@@ -1,6 +1,13 @@
+/* Page width: 970px content with 20px sides on computers, full width with 15px sides on phones and tablets. */
 .container {
   width: 100%;
   max-width: calc(var(--rc-width) + 2 * var(--rc-gutter));
   margin: 0 auto;
   padding: 0 var(--rc-gutter);
+}
+
+@media (max-width: 1023px) {
+  .container {
+    padding: 0 var(--rc-gutter-mobile);
+  }
 }

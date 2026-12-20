@@ -1,0 +1,95 @@
+.balance {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.title {
+  color: var(--rc-ink);
+  font-size: var(--rc-size-xl);
+  font-weight: var(--rc-weight-medium);
+}
+
+/* Turbo.az balance tiles: 230 × 176, thin border, 24px figure, blue top-up button. */
+.tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  width: 230px;
+  min-height: 176px;
+  padding: 20px;
+  border: 1px solid var(--rc-line);
+  border-radius: var(--rc-radius);
+  background: var(--rc-bg);
+}
+
+.label {
+  color: var(--rc-muted);
+  font-size: var(--rc-size-base);
+}
+
+.value {
+  color: var(--rc-ink);
+  font-size: 24px;
+  font-weight: var(--rc-weight-bold);
+  line-height: 29px;
+}
+
+.hint {
+  color: var(--rc-muted);
+  font-size: var(--rc-size-md);
+}
+
+.subtitle {
+  margin-top: 10px;
+  color: var(--rc-ink);
+  font-size: var(--rc-size-lg);
+  font-weight: var(--rc-weight-medium);
+}
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.th {
+  padding: 10px 15px 10px 0;
+  border-bottom: 1px solid var(--rc-line);
+  color: var(--rc-th);
+  font-size: var(--rc-size-xs);
+  font-weight: var(--rc-weight-medium);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.td {
+  padding: 15px 15px 15px 0;
+  border-bottom: 1px solid var(--rc-line);
+  color: var(--rc-text);
+  font-size: var(--rc-size-base);
+}
+
+.failed {
+  color: var(--rc-red);
+}
+
+/* Phones: tiles stack on a grey background, full width. */
+@media (max-width: 767px) {
+  .tile {
+    width: 100%;
+    min-height: 0;
+    border: 0;
+    background: var(--rc-soft);
+  }
+}

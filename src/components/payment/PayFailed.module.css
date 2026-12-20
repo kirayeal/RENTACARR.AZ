@@ -1,0 +1,31 @@
+.box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 30px 0 10px;
+  text-align: center;
+}
+
+.icon {
+  width: 48px;
+  height: 48px;
+  color: var(--rc-red);
+}
+
+.title {
+  color: var(--rc-red);
+  font-size: var(--rc-size-xl);
+  font-weight: var(--rc-weight-medium);
+}
+
+.text {
+  color: var(--rc-text);
+  font-size: var(--rc-size-base);
+}
+
+.note {
+  max-width: 320px;
+  color: var(--rc-muted);
+  font-size: var(--rc-size-md);
+}

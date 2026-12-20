@@ -37,7 +37,7 @@
 .name {
   color: var(--rc-ink);
   font-size: var(--rc-size-2xl);
-  font-weight: var(--rc-weight-bold);
+  font-weight: var(--rc-weight-medium);
 }
 
 .kind {
@@ -66,7 +66,7 @@
 .fact dd {
   color: var(--rc-ink);
   font-size: var(--rc-size-base);
-  font-weight: var(--rc-weight-bold);
+  font-weight: var(--rc-weight-medium);
 }
 
 .list {

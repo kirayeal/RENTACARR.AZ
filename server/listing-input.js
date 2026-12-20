@@ -1,6 +1,7 @@
 // @ts-check
 // Checks and cleans what a visitor sends for a listing. Everything else in the request is ignored.
 import { httpError } from "./http.js";
+import { dailyShare } from "../shared/price.js";
 
 export const DEFAULT_PHOTO = "/photos/journey.jpg";
 const MAX_PHOTOS = 8;
@@ -38,9 +39,6 @@ export function cleanListing(input) {
       throw httpError(400, "Qiymət və şərtlər düzgün deyil.");
     return value;
   };
-  /** @param {string} key @param {number} max */
-  const optionalPrice = (key, max) =>
-    input[key] === undefined || input[key] === null || input[key] === "" ? null : number(key, 1, max);
 
   const brand = text("brand", 60);
   const model = text("model", 60);
@@ -49,14 +47,20 @@ export function cleanListing(input) {
   const images = [...new Set(list.map(photoUrl).filter(Boolean))];
   if (!images.length) images.push(DEFAULT_PHOTO);
 
+  // One price, per day or per month. A monthly listing keeps its daily share in `price` for sorting.
+  const period = input.period === "month" ? "month" : "day";
+  const monthlyPrice = period === "month" ? number("monthlyPrice", 1, 300000) : null;
+  const price = period === "month" ? dailyShare(/** @type {number} */ (monthlyPrice)) : number("price", 1, 10000);
+
   return {
     brand,
     model,
     name: `${brand} ${model}`,
     year: number("year", 1980, new Date().getFullYear() + 1),
-    price: number("price", 1, 10000),
-    weeklyPrice: optionalPrice("weeklyPrice", 70000),
-    monthlyPrice: optionalPrice("monthlyPrice", 300000),
+    period,
+    price,
+    weeklyPrice: null,
+    monthlyPrice,
     city: text("city", 60),
     type: text("type", 60),
     fuel: text("fuel", 30),

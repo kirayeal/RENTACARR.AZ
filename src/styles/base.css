@@ -7,52 +7,70 @@
 
 :root {
   /*
-    Colour. Measured from Turbo.az's rendered pages (Dec 2026) so the site reads the same way:
-    red header, light grey-blue page, white cards, dark slate text, lime "new listing" button.
+    Colour. Values measured from Turbo.az's live computed styles (Dec 2026, see docs/DIZAYN.md).
+    Change a colour here and every component follows.
   */
-  --rc-red: #ca0f16;
-  --rc-red-dark: #a80c12;
+  --rc-red: #ca1016; /* brand: primary buttons, active states, mobile logo */
+  --rc-red-dark: #b80d13; /* hover on red */
   --rc-red-soft: #fdeced;
-  --rc-ink: #1d2630;
-  --rc-text: #212c3a;
-  --rc-muted: #8d93a5;
-  --rc-hint: #a9aec0;
-  --rc-line: #e2e3e7;
-  --rc-line-strong: #d3d5dc;
+  --rc-ink: #212c3a; /* headings, prices, names */
+  --rc-text: #212c3a; /* main text */
+  --rc-body: #333333; /* desktop body copy */
+  --rc-muted: #8d94ad; /* dates, captions, placeholders */
+  --rc-hint: #b1b8c6;
+  --rc-line: #eaebf2; /* light dividers */
+  --rc-line-strong: #dfe3e9; /* control borders */
+  --rc-field-border: var(--rc-line-strong); /* every input, select and toggle box; a list can set it to transparent */
+  --rc-field-border-hover: var(--rc-hint);
   --rc-bg: #ffffff;
-  --rc-page: #f6f7fb;
-  --rc-soft: #f2f3f7;
-  --rc-soft-2: #ecedf2;
-  --rc-top: #f6f7fb;
-  --rc-top-text: #8d93a5;
+  --rc-page: #f1f3f7; /* desktop page and section bars */
+  --rc-search: #ebedf3; /* desktop search panel */
+  --rc-soft: #f6f7fa; /* hover rows, chips, mobile sections and footer */
+  --rc-soft-2: #f8f9fd; /* mobile pickers and phone list boxes */
+  --rc-pay-bg: #fbfcff; /* payment windows */
+  --rc-pay-hint: #b9bfc8; /* rules line under the pay button */
+  --rc-top: #f1f3f7; /* thin bar above the desktop header */
+  --rc-top-text: #8d94ad;
   --rc-on-dark: #ffffff;
-  --rc-on-red-muted: rgba(255, 255, 255, 0.78);
-  --rc-lime: #7bd424;
-  --rc-lime-dark: #69b81c;
-  --rc-gold: #f5a524;
+  --rc-on-red-muted: #f5cecd; /* header link hover */
+  --rc-lime: #7ed321; /* desktop "new listing" button */
+  --rc-lime-dark: #6cbf18;
+  --rc-gold: #ff9f2b; /* Premium */
   --rc-gold-ink: #3d2b00;
-  --rc-blue: #4c88fa;
-  --rc-blue-dark: #3a74e2;
-  --rc-link: #3c74d8;
-  --rc-blue-soft: #eaf1fe;
-  --rc-green: #3db460;
-  --rc-green-dark: #33a053;
+  --rc-vip: #ff3d00; /* VIP */
+  --rc-blue: #4c88f9; /* links, pay buttons, pagination */
+  --rc-blue-dark: #1a6af7;
+  --rc-blue-disabled: #a5c3fc;
+  --rc-link: #4c88f9;
+  --rc-link-mobile: #1e6e9d; /* mobile header tabs */
+  --rc-blue-soft: #eff5ff;
+  --rc-radio: #007eff; /* checked radio ring */
+  --rc-th: #4886ff; /* table column titles in the cabinet */
+  --rc-label: #4264fd; /* "Şirkət" label on cards */
+  --rc-green: #3db460; /* call button, "new" badge */
+  --rc-green-dark: #269547;
   --rc-green-soft: #e7f6ec;
+  --rc-success: #03bc59;
   --rc-amber: #b26a00;
   --rc-amber-soft: #fff4e0;
-  --rc-danger: #d32f2f;
+  --rc-warning: #ffb900;
+  --rc-danger: #ff586d;
+  --rc-error: #c51e2b;
   --rc-whatsapp: #1fa855;
-  --rc-overlay: rgba(29, 38, 48, 0.45);
-  --rc-photo-shade: rgba(0, 0, 0, 0.45);
-  --rc-shadow: 0 1px 3px rgba(29, 38, 48, 0.08);
-  --rc-shadow-strong: 0 12px 40px rgba(29, 38, 48, 0.18);
-  --rc-focus: 0 0 0 3px rgba(76, 136, 250, 0.3);
+  --rc-gallery: #121212; /* phone full-screen gallery */
+  --rc-overlay: rgba(0, 0, 0, 0.4);
+  --rc-photo-shade: rgba(0, 0, 0, 0.4);
+  --rc-photo-frame: rgba(0, 0, 0, 0.9);
+  --rc-shadow: 0 17px 34px rgba(44, 39, 56, 0.04), 0 8px 17px rgba(44, 39, 56, 0.02); /* cards */
+  --rc-shadow-strong: 0 4px 14px rgba(0, 0, 0, 0.1);
+  --rc-shadow-pill: 0 4px 21px 2px rgba(0, 0, 0, 0.04);
+  --rc-focus: 0 0 0 3px rgba(76, 136, 249, 0.3);
 
   /*
     Type. Turbo.az uses a Helvetica-style sans. Where Helvetica Neue is on the device it is used;
     everywhere else the bundled open font Arimo (SIL OFL, Helvetica/Arial metrics) takes its place.
   */
-  --rc-font: "Helvetica Neue", Helvetica, "Arimo Variable", Arimo, Arial, sans-serif;
+  --rc-font: "Helvetica Neue", Helvetica, Arial, "Arimo Variable", Arimo, sans-serif;
   --rc-size-2xs: 11px;
   --rc-size-xs: 12px;
   --rc-size-sm: 13px;
@@ -62,10 +80,10 @@
   --rc-size-xl: 18px;
   --rc-size-2xl: 22px;
   --rc-size-3xl: 26px;
+  --rc-size-logo-mobile: 17px;
   --rc-weight-regular: 400;
   --rc-weight-medium: 500;
   --rc-weight-bold: 700;
-  --rc-weight-heavy: 700;
   --rc-leading: 1.4;
 
   /* Space (4px grid) */
@@ -86,10 +104,12 @@
   --rc-radius-round: 999px;
   --rc-control: 48px;
   --rc-control-sm: 36px;
-  --rc-width: 970px;
-  --rc-gutter: 16px;
+  --rc-width: 970px; /* desktop content width */
+  --rc-gutter: 20px; /* desktop side padding */
+  --rc-gutter-mobile: 15px; /* phone and tablet side padding */
   --rc-topbar: 40px;
   --rc-header: 60px;
+  --rc-header-mobile: 57.6px;
   --rc-tabbar: 60px;
   --rc-ease: 160ms ease;
 }
@@ -108,10 +128,10 @@ html {
 body {
   margin: 0;
   min-height: 100dvh;
-  background: var(--rc-page);
-  color: var(--rc-text);
+  background: var(--rc-soft);
+  color: var(--rc-body);
   font-family: var(--rc-font);
-  font-size: var(--rc-size-md);
+  font-size: var(--rc-size-lg);
   line-height: var(--rc-leading);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
@@ -135,8 +155,13 @@ h2,
 h3,
 h4 {
   color: var(--rc-ink);
-  font-weight: var(--rc-weight-bold);
+  font-weight: var(--rc-weight-medium);
   line-height: 1.25;
+}
+
+th {
+  font-weight: inherit;
+  text-align: left;
 }
 
 ul,
@@ -179,12 +204,16 @@ button:disabled {
   outline-offset: 2px;
 }
 
-/* Phones zoom into fields smaller than 16px. */
-@media (max-width: 767px) {
+/* Phones and tablets: white page (Turbo.az mobile layout); fields at 16px so iPhone does not zoom in. */
+@media (max-width: 1023px) {
+  body {
+    background: var(--rc-bg);
+  }
+
   input,
   select,
   textarea {
-    font-size: var(--rc-size-base);
+    font-size: var(--rc-size-lg);
   }
 }
 
@@ -217,4 +246,9 @@ button:disabled {
 main {
   display: block;
   min-height: 60vh;
+}
+
+/* While a full-screen layer (menu, gallery, payment) is open the page behind it does not scroll. */
+body[data-lock] {
+  overflow: hidden;
 }

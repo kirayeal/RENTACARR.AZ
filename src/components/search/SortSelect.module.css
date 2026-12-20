@@ -20,7 +20,7 @@
   background: transparent linear-gradient(45deg, transparent 50%, var(--rc-ink) 50%) no-repeat right 8px center / 5px 5px;
   color: var(--rc-ink);
   font-size: var(--rc-size-sm);
-  font-weight: var(--rc-weight-medium);
+  font-weight: var(--rc-weight-regular);
   cursor: pointer;
   text-overflow: ellipsis;
 }

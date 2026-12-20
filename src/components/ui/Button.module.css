@@ -8,7 +8,7 @@
   border: 1px solid transparent;
   border-radius: var(--rc-radius);
   font-size: var(--rc-size-base);
-  font-weight: var(--rc-weight-medium);
+  font-weight: var(--rc-weight-regular);
   line-height: 1.2;
   white-space: nowrap;
   text-align: center;
@@ -121,4 +121,22 @@
 
 .message:hover:not(:disabled) {
   background: var(--rc-blue-dark);
+}
+
+/* Pay button of the payment windows (Turbo.az: 50px, 16px 500, blue). */
+.pay {
+  min-height: 50px;
+  background: var(--rc-blue);
+  color: var(--rc-on-dark);
+  font-size: var(--rc-size-lg);
+  font-weight: var(--rc-weight-medium);
+}
+
+.pay:hover:not(:disabled) {
+  background: var(--rc-blue-dark);
+}
+
+.pay:disabled {
+  background: var(--rc-blue-disabled);
+  opacity: 1;
 }

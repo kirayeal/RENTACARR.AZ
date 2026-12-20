@@ -20,7 +20,7 @@
 .title {
   color: var(--rc-ink);
   font-size: var(--rc-size-lg);
-  font-weight: var(--rc-weight-bold);
+  font-weight: var(--rc-weight-medium);
   text-transform: uppercase;
 }
 
@@ -78,7 +78,7 @@
   overflow: hidden;
   color: var(--rc-ink);
   font-size: var(--rc-size-lg);
-  font-weight: var(--rc-weight-bold);
+  font-weight: var(--rc-weight-medium);
   text-overflow: ellipsis;
   white-space: nowrap;
 }

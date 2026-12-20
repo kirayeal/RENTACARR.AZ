@@ -15,8 +15,15 @@
   width: min(520px, 100%);
   max-height: calc(100dvh - 32px);
   background: var(--rc-bg);
-  border-radius: var(--rc-radius-lg);
+  border-radius: var(--rc-radius);
   box-shadow: var(--rc-shadow-strong);
+}
+
+/* Payment window (Turbo.az measures): light blue-grey body, 16px title, 30px side padding. */
+.payment {
+  width: min(455px, 100%);
+  background: var(--rc-pay-bg);
+  --rc-dialog-pad: 30px;
 }
 
 .head {
@@ -24,8 +31,10 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--rc-space-3);
-  padding: var(--rc-space-3) var(--rc-space-3) var(--rc-space-3) var(--rc-space-5);
+  padding: var(--rc-space-3) var(--rc-space-3) var(--rc-space-3) var(--rc-dialog-pad, var(--rc-space-5));
   border-bottom: 1px solid var(--rc-line);
+  background: var(--rc-bg);
+  border-radius: var(--rc-radius) var(--rc-radius) 0 0;
 }
 
 .title {
@@ -49,7 +58,7 @@
 }
 
 .body {
-  padding: var(--rc-space-5);
+  padding: var(--rc-space-5) var(--rc-dialog-pad, var(--rc-space-5));
   overflow-y: auto;
 }
 
@@ -58,11 +67,11 @@
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: var(--rc-space-2);
-  padding: var(--rc-space-3) var(--rc-space-5) var(--rc-space-4);
+  padding: var(--rc-space-3) var(--rc-dialog-pad, var(--rc-space-5)) var(--rc-space-4);
   border-top: 1px solid var(--rc-line);
 }
 
-@media (max-width: 559px) {
+@media (max-width: 767px) {
   .backdrop {
     align-items: flex-end;
     padding: 0;
@@ -73,6 +82,18 @@
     max-height: 92dvh;
     border-radius: var(--rc-radius-lg) var(--rc-radius-lg) 0 0;
     padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  /* Phones: the payment window fills the screen, as on Turbo.az. */
+  .payment {
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+    --rc-dialog-pad: 15px;
+  }
+
+  .payment .head {
+    border-radius: 0;
   }
 
   .foot > * {

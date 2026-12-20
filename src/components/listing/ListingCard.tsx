@@ -1,17 +1,19 @@
 // One car in a list, laid out like a Turbo.az card: photo with the heart top-right, small badges
 // bottom-left (company, sample) and Premium/VIP marks bottom-right; then price, name, specs and place.
-import { Crown, Gem, Heart } from "lucide-react";
+import { Heart } from "lucide-react";
 import { Link } from "../../lib/router";
 import { manat } from "../../lib/format";
 import type { Listing } from "../../lib/types";
 import { usePrefs } from "../../state/prefs";
 import { useToast } from "../../state/toast";
 import { Badge } from "../ui/Badge";
+import { PremiumIcon, VipIcon } from "../ui/PromoIcons";
 import { useListingText } from "./useListingText";
 import styles from "./ListingCard.module.css";
 
 export function ListingCard({ listing, priority = false }: { listing: Listing; priority?: boolean }) {
-  const { t, specs, place } = useListingText();
+  const { t, specs, place, price } = useListingText();
+  const shown = price(listing);
   const prefs = usePrefs();
   const toast = useToast();
   const favorite = prefs.isFavorite(listing.id);
@@ -35,14 +37,8 @@ export function ListingCard({ listing, priority = false }: { listing: Listing; p
         </div>
         {listing.promotion !== "standard" && (
           <div className={styles.marks}>
-            {listing.promotion === "premium" && (
-              <span className={styles.crown} title="Premium">
-                <Crown aria-label="Premium" />
-              </span>
-            )}
-            <span className={styles.gem} title="VIP">
-              <Gem aria-label="VIP" />
-            </span>
+            {listing.promotion === "premium" && <PremiumIcon />}
+            <VipIcon />
           </div>
         )}
         <button
@@ -57,8 +53,8 @@ export function ListingCard({ listing, priority = false }: { listing: Listing; p
       </div>
       <div className={styles.body}>
         <p className={styles.price}>
-          {manat(listing.price)}
-          <span className={styles.per}> / {t("gün")}</span>
+          {manat(shown.amount)}
+          <span className={styles.per}> / {shown.per}</span>
         </p>
         <h3 className={styles.title}>
           <Link to={`/elan/${encodeURIComponent(listing.id)}`} className={styles.link}>

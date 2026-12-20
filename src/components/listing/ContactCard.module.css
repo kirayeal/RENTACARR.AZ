@@ -58,7 +58,7 @@
 }
 
 .phoneHint {
-  font-weight: var(--rc-weight-bold);
+  font-weight: var(--rc-weight-medium);
 }
 
 .note {

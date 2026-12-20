@@ -19,7 +19,7 @@ export const INFO: Record<InfoTopic, Record<Lang, InfoText>> = {
           title: "Kirayə götürən üçün",
           points: [
             "Marka, şəhər, qiymət, il və digər filtrlərlə uyğun avtomobili tapın.",
-            "Elan səhifəsində günlük, həftəlik və aylıq qiyməti, depoziti və yürüş limitini görün.",
+            "Elan səhifəsində günlük və ya aylıq qiyməti, depoziti və yürüş limitini görün.",
             "«Nömrəni göstər» və ya WhatsApp ilə sahiblə birbaşa danışın. Sayt vasitəçi deyil və komissiya almır.",
             "Bəyəndiyiniz elanları seçilmişlərə əlavə edin, 3 avtomobilə qədər müqayisə edin.",
           ],

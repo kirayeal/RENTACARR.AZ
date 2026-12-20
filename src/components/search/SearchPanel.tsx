@@ -4,6 +4,7 @@
 import { useEffect, useId, useMemo, useState, type FormEvent, type ReactNode } from "react";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { BRANDS, CATEGORIES, CITIES, FUELS, SEAT_STEPS, TRANSMISSIONS } from "../../../shared/catalog.js";
+import { modelsOf } from "../../../shared/models.js";
 import { EMPTY_FILTERS, activeFilterCount, applyFilters, type Filters } from "../../../shared/search.js";
 import { useT } from "../../i18n/i18n";
 import type { Listing } from "../../lib/types";
@@ -85,43 +86,54 @@ export function SearchPanel({ filters, listings, today, onApply }: Props) {
   return (
     <form className={styles.panel} onSubmit={submit} role="search" aria-label={t("Avtomobil axtarışı")}>
       <div className={styles.grid}>
-        <Combobox hideLabel label={t("Marka")} placeholder={t("Marka")} value={draft.brand} options={BRANDS} allLabel={t("Bütün markalar")} onChange={(value) => set("brand", value)} noMatch={t("Heç nə tapılmadı")} display={t} />
-        <div className={styles.cell}>
-          <label htmlFor="search-model" className={styles.hidden}>
-            {t("Model")}
-          </label>
-          <input id="search-model" className={styles.input} placeholder={t("Model")} value={draft.model} maxLength={60} onChange={(event) => set("model", event.target.value)} />
+        <div className={styles.duo}>
+          <Combobox hideLabel label={t("Marka")} placeholder={t("Marka")} value={draft.brand} options={BRANDS} allLabel={t("Bütün markalar")} onChange={(value) => set("brand", value)} noMatch={t("Heç nə tapılmadı")} display={t} />
+          <div className={styles.cell}>
+            <label htmlFor="search-model" className={styles.hidden}>
+              {t("Model")}
+            </label>
+            <input id="search-model" className={styles.input} placeholder={t("Model")} value={draft.model} maxLength={60} list="search-models" autoComplete="off" onChange={(event) => set("model", event.target.value)} />
+            <datalist id="search-models">
+              {modelsOf(draft.brand).map((model) => <option key={model} value={model} />)}
+            </datalist>
+          </div>
         </div>
-        <Segmented
-          name="search-owner"
-          value={draft.owner || "all"}
-          onChange={(value) => set("owner", value === "all" ? "" : value)}
-          options={[
-            { value: "all", label: t("Hamısı") },
-            { value: "company", label: t("Şirkət") },
-            { value: "person", label: t("Şəxsi") },
-          ]}
-        />
-        <Combobox hideLabel label={t("Şəhər")} placeholder={t("Şəhər")} value={draft.city} options={CITIES} allLabel={t("Bütün şəhərlər")} onChange={(value) => set("city", value)} noMatch={t("Heç nə tapılmadı")} display={t} />
-
+        {/* Phones show the short search (brand, model, city, price); these fields wait behind "Daha çox filtr". */}
+        <div className={[styles.extra, more && styles.extraOpen].filter(Boolean).join(" ")}>
+          <Segmented
+            name="search-owner"
+            value={draft.owner || "all"}
+            onChange={(value) => set("owner", value === "all" ? "" : value)}
+            options={[
+              { value: "all", label: t("Hamısı") },
+              { value: "company", label: t("Şirkət") },
+              { value: "person", label: t("Şəxsi") },
+            ]}
+          />
+        </div>
+        <div className={styles.wide}>
+          <Combobox hideLabel label={t("Şəhər")} placeholder={t("Şəhər")} value={draft.city} options={CITIES} allLabel={t("Bütün şəhərlər")} onChange={(value) => set("city", value)} noMatch={t("Heç nə tapılmadı")} display={t} />
+        </div>
         <div className={styles.pair}>
-          <NumberBox label={t("Qiymət/gün, min.")} value={draft.priceMin} onChange={(value) => set("priceMin", value)} joined="start" />
+          <NumberBox label={t("₼/gün, min.")} value={draft.priceMin} onChange={(value) => set("priceMin", value)} joined="start" />
           <NumberBox label={t("maks.")} value={draft.priceMax} onChange={(value) => set("priceMax", value)} joined="end" />
         </div>
-        <div className={styles.toggles}>
-          <Toggle label={t("Avtomat")} on={draft.transmission === "Avtomat"} onChange={(on) => set("transmission", on ? "Avtomat" : "")} />
-          <Toggle label={t("Depozitsiz")} on={draft.noDeposit} onChange={(on) => set("noDeposit", on)} />
-        </div>
-        <Select label={t("Kateqoriya")} value={draft.category} onChange={(value) => set("category", value)}>
-          {CATEGORIES.map((item) => <option key={item} value={item}>{t(item)}</option>)}
-        </Select>
-        <div className={styles.pair}>
-          <Select label={t("İl, min.")} value={draft.yearMin} onChange={(value) => set("yearMin", value)} joined="start">
-            {YEARS.map((year) => <option key={year} value={year}>{year}</option>)}
+        <div className={[styles.extra, more && styles.extraOpen].filter(Boolean).join(" ")}>
+          <div className={styles.toggles}>
+            <Toggle label={t("Avtomat")} on={draft.transmission === "Avtomat"} onChange={(on) => set("transmission", on ? "Avtomat" : "")} />
+            <Toggle label={t("Depozitsiz")} on={draft.noDeposit} onChange={(on) => set("noDeposit", on)} />
+          </div>
+          <Select label={t("Kateqoriya")} value={draft.category} onChange={(value) => set("category", value)}>
+            {CATEGORIES.map((item) => <option key={item} value={item}>{t(item)}</option>)}
           </Select>
-          <Select label={t("maks.")} value={draft.yearMax} onChange={(value) => set("yearMax", value)} joined="end">
-            {YEARS.map((year) => <option key={year} value={year}>{year}</option>)}
-          </Select>
+          <div className={styles.pair}>
+            <Select label={t("İl, min.")} value={draft.yearMin} onChange={(value) => set("yearMin", value)} joined="start">
+              {YEARS.map((year) => <option key={year} value={year}>{year}</option>)}
+            </Select>
+            <Select label={t("maks.")} value={draft.yearMax} onChange={(value) => set("yearMax", value)} joined="end">
+              {YEARS.map((year) => <option key={year} value={year}>{year}</option>)}
+            </Select>
+          </div>
         </div>
 
         {more && (

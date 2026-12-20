@@ -54,7 +54,7 @@
 .title {
   color: var(--rc-ink);
   font-size: var(--rc-size-2xl);
-  font-weight: var(--rc-weight-bold);
+  font-weight: var(--rc-weight-medium);
   line-height: 1.25;
 }
 
@@ -110,29 +110,9 @@
   font-weight: var(--rc-weight-regular);
 }
 
-.rates {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--rc-space-2);
-}
 
-.rate {
-  padding: var(--rc-space-2) var(--rc-space-3);
-  border: 1px solid var(--rc-line);
-  border-radius: var(--rc-radius);
-  background: var(--rc-bg);
-}
 
-.rate dt {
-  color: var(--rc-muted);
-  font-size: var(--rc-size-xs);
-}
 
-.rate dd {
-  color: var(--rc-ink);
-  font-size: var(--rc-size-md);
-  font-weight: var(--rc-weight-bold);
-}
 
 .specLine {
   color: var(--rc-text);
@@ -157,7 +137,7 @@
 .blockTitle {
   color: var(--rc-ink);
   font-size: var(--rc-size-lg);
-  font-weight: var(--rc-weight-bold);
+  font-weight: var(--rc-weight-medium);
 }
 
 .text {
@@ -172,7 +152,7 @@
 }
 
 /* Tablets and phones: one column, price and contact right under the photos. */
-@media (max-width: 999px) {
+@media (max-width: 1023px) {
   .layout {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:

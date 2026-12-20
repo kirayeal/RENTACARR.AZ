@@ -1,0 +1,82 @@
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.listing {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.photo {
+  flex: none;
+  width: 70px;
+  height: 70px;
+  border-radius: var(--rc-radius);
+  background: var(--rc-line);
+  object-fit: cover;
+}
+
+.listingText {
+  min-width: 0;
+}
+
+.name {
+  max-width: 265px;
+  overflow: hidden;
+  color: var(--rc-muted);
+  font-size: var(--rc-size-md);
+  line-height: 17px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.price {
+  color: var(--rc-ink);
+  font-size: var(--rc-size-base);
+  font-weight: var(--rc-weight-bold);
+}
+
+/* What the service gives: grey box with a coloured corner tag (Turbo.az bonus box). */
+.bonus {
+  position: relative;
+  overflow: hidden;
+  padding: 10px 15px;
+  background: var(--rc-soft);
+  border-radius: var(--rc-radius);
+}
+
+.tag {
+  display: inline-block;
+  margin: -10px 0 8px -15px;
+  padding: 3px 10px;
+  border-radius: 0 0 var(--rc-radius) 0;
+  color: var(--rc-on-dark);
+  font-size: var(--rc-size-2xs);
+  font-weight: var(--rc-weight-medium);
+  letter-spacing: 0.55px;
+  text-transform: uppercase;
+}
+
+.vip {
+  background: var(--rc-vip);
+}
+
+.premium {
+  background: var(--rc-gold);
+}
+
+.about {
+  color: var(--rc-text);
+  font-size: var(--rc-size-md);
+  line-height: 1.35;
+}
+
+.foot {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}

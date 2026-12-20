@@ -48,7 +48,7 @@ export function ListingPage({ id }: { id: string }) {
 }
 
 function ListingView({ listing, all }: { listing: Listing; all: Listing[] }) {
-  const { t, specs, place, promotion } = useListingText();
+  const { t, specs, place, promotion, price } = useListingText();
   const prefs = usePrefs();
   const toast = useToast();
   const { user } = useSession();
@@ -77,7 +77,8 @@ function ListingView({ listing, all }: { listing: Listing; all: Listing[] }) {
     [all, listing],
   );
 
-  const message = `${t("Salam! RENTACARR.AZ-dakı elanınızla maraqlanıram")}: ${listing.name}, ${listing.year}. ${t("Tarixlər")}: ${dates.from} — ${dates.to}.`;
+  const shown = price(listing);
+  const message = `${t("Salam! RENTACARR.AZ-dakı elanınızla maraqlanıram")}: ${listing.name}, ${listing.year}.` + (shown.monthly ? "" : ` ${t("Tarixlər")}: ${dates.from} — ${dates.to}.`);
   const favorite = prefs.isFavorite(listing.id);
   const compared = prefs.inCompare(listing.id);
   // Owners edit from their cabinet; the admin can edit any listing from here.
@@ -177,18 +178,8 @@ function ListingView({ listing, all }: { listing: Listing; all: Listing[] }) {
         <aside className={styles.side}>
           <section className={styles.priceCard} aria-label={t("Qiymət")}>
             <p className={styles.price}>
-              {manat(listing.price)} <span className={styles.per}>/ {t("gün")}</span>
+              {manat(shown.amount)} <span className={styles.per}>/ {shown.per}</span>
             </p>
-            <dl className={styles.rates}>
-              <div className={styles.rate}>
-                <dt>{t("Həftəlik")}</dt>
-                <dd>{listing.weeklyPrice ? manat(listing.weeklyPrice) : t("Razılaşma ilə")}</dd>
-              </div>
-              <div className={styles.rate}>
-                <dt>{t("Aylıq")}</dt>
-                <dd>{listing.monthlyPrice ? manat(listing.monthlyPrice) : t("Razılaşma ilə")}</dd>
-              </div>
-            </dl>
             <p className={styles.specLine}>{specs(listing)}</p>
             <div className={styles.tools}>
               <Button size="sm" variant={favorite ? "primary" : "secondary"} aria-pressed={favorite} icon={<Heart aria-hidden="true" />} onClick={() => toast(prefs.toggleFavorite(listing.id) ? t("Seçilmişlərə əlavə edildi.") : t("Seçilmişlərdən çıxarıldı."))}>
@@ -202,7 +193,7 @@ function ListingView({ listing, all }: { listing: Listing; all: Listing[] }) {
           </section>
 
           <ContactCard listing={listing} message={message} otherCount={sameOwner.length} />
-          <RentalCalculator price={listing.price} dates={dates} onChange={setDates} />
+          {!shown.monthly && <RentalCalculator price={listing.price} dates={dates} onChange={setDates} />}
           {canEdit && (
             <ButtonLink to={`/elan/${encodeURIComponent(listing.id)}/redakte`} variant="secondary" wide icon={<Pencil aria-hidden="true" />}>
               {t("Elanı redaktə et")}

@@ -15,7 +15,7 @@
 .title {
   color: var(--rc-ink);
   font-size: var(--rc-size-2xl);
-  font-weight: var(--rc-weight-bold);
+  font-weight: var(--rc-weight-medium);
 }
 
 .scroll {

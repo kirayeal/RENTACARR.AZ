@@ -1,23 +1,15 @@
-// Footer: popular brands with how many cars each has, site sections, rules and contact.
-import { useMemo } from "react";
+// Footer, Turbo.az structure: the mark and one line about the site, link columns, then a thin legal line.
+import { Mail } from "lucide-react";
 import { Link } from "../../lib/router";
 import { useT } from "../../i18n/i18n";
-import { useCatalog } from "../../state/catalog";
-import { filtersToQuery } from "../../../shared/search.js";
 import { Container } from "./Container";
 import { Logo } from "./Logo";
 import styles from "./Footer.module.css";
+import { CONTACT_EMAIL } from "../../../shared/site.js";
 
-export const CONTACT_EMAIL = "rentacarr.az@gmail.com";
 
 export function Footer() {
   const t = useT();
-  const { listings } = useCatalog();
-  const brands = useMemo(() => {
-    const counts = new Map<string, number>();
-    for (const listing of listings) if (!listing.paused) counts.set(listing.brand, (counts.get(listing.brand) ?? 0) + 1);
-    return [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 12);
-  }, [listings]);
 
   const columns = [
     {
@@ -51,35 +43,13 @@ export function Footer() {
   return (
     <footer className={styles.footer}>
       <Container>
-        {brands.length > 0 && (
-          <section className={styles.brands} aria-labelledby="footer-brands">
-            <h2 className={styles.heading} id="footer-brands">
-              {t("Markalar")}
-            </h2>
-            <ul className={styles.brandList}>
-              {brands.map(([brand, count]) => (
-                <li key={brand}>
-                  <Link to={`/?${filtersToQuery({ brand })}`} className={styles.brand}>
-                    <span>{brand}</span>
-                    <span className={styles.brandCount}>{count}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
         <div className={styles.grid}>
           <div className={styles.about}>
             <Logo />
-            <p className={styles.text}>
-              {t("Rentakar şirkətləri və şəxsi sahiblərdən günlük, həftəlik və aylıq avtomobil kirayəsi.")}
-            </p>
-            <a className={styles.mail} href={`mailto:${CONTACT_EMAIL}`}>
-              {CONTACT_EMAIL}
-            </a>
+            <p className={styles.text}>{t("Rentakar şirkətləri və şəxsi sahiblərdən günlük və aylıq avtomobil kirayəsi.")}</p>
           </div>
           {columns.map((column) => (
-            <nav key={column.title} aria-label={column.title}>
+            <nav key={column.title} className={styles.column} aria-label={column.title}>
               <h2 className={styles.heading}>{column.title}</h2>
               <ul className={styles.links}>
                 {column.links.map((link) => (
@@ -92,10 +62,18 @@ export function Footer() {
               </ul>
             </nav>
           ))}
+          <div className={styles.column}>
+            <h2 className={styles.heading}>{t("Əlaqə")}</h2>
+            <a className={styles.mail} href={`mailto:${CONTACT_EMAIL}`}>
+              <Mail aria-hidden="true" />
+              {CONTACT_EMAIL}
+            </a>
+          </div>
         </div>
-        <p className={styles.legal}>
-          © {new Date().getFullYear()} RENTACARR.AZ · {t("Elanların məzmununa və kirayə şərtlərinə elan sahibləri cavabdehdir.")}
-        </p>
+        <div className={styles.bottom}>
+          <p className={styles.legal}>© {new Date().getFullYear()} RENTACARR.AZ</p>
+          <p className={styles.legal}>{t("Elanların məzmununa və kirayə şərtlərinə elan sahibləri cavabdehdir.")}</p>
+        </div>
       </Container>
     </footer>
   );

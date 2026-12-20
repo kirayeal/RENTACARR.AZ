@@ -2,7 +2,7 @@
   display: none;
 }
 
-@media (max-width: 899px) {
+@media (max-width: 1023px) {
   .bar {
     position: fixed;
     z-index: 50;
@@ -52,5 +52,5 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   font-size: var(--rc-size-2xs);
-  font-weight: var(--rc-weight-medium);
+  font-weight: var(--rc-weight-regular);
 }

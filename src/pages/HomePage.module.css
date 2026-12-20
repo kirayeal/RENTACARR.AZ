@@ -8,7 +8,7 @@
 }
 
 .search {
-  background: var(--rc-soft-2);
+  background: var(--rc-search);
 }
 
 .notice {
@@ -39,9 +39,9 @@
   scroll-margin-top: var(--rc-header);
 }
 
+/* Section title bar: page grey on computers, soft grey on phones (measured from Turbo.az). */
 .band {
-  background: var(--rc-soft);
-  border-bottom: 1px solid var(--rc-line);
+  background: var(--rc-page);
 }
 
 .list {
@@ -55,9 +55,18 @@
   margin-top: var(--rc-space-8);
 }
 
-@media (max-width: 559px) {
+@media (max-width: 1023px) {
+  .search {
+    background: var(--rc-bg);
+  }
+
+  .band {
+    margin: 15px 0;
+    background: var(--rc-soft);
+  }
+
   .list {
-    padding-top: var(--rc-space-4);
-    padding-bottom: var(--rc-space-6);
+    padding-top: 0;
+    padding-bottom: var(--rc-space-4);
   }
 }

@@ -1,0 +1,119 @@
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.amounts {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.caption {
+  width: 100%;
+  padding: 0;
+  color: var(--rc-muted);
+  font-size: var(--rc-size-xs);
+  line-height: 34px;
+  text-align: center;
+}
+
+/* Turbo.az amount chips: 40px tall, fully round, grey border; the chosen one is blue. */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chip {
+  position: relative;
+  cursor: pointer;
+}
+
+.chipInput {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.chipText {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 15px;
+  border: 1px solid var(--rc-line-strong);
+  border-radius: 20px;
+  background: var(--rc-bg);
+  color: var(--rc-text);
+  font-size: var(--rc-size-base);
+}
+
+.chipInput:checked + .chipText {
+  border-color: var(--rc-blue);
+  background: var(--rc-blue);
+  color: var(--rc-on-dark);
+}
+
+.chipInput:focus-visible + .chipText {
+  outline: 2px solid var(--rc-blue);
+  outline-offset: 2px;
+}
+
+.own {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 15px;
+  color: var(--rc-text);
+  font-size: var(--rc-size-base);
+}
+
+.ownLabel {
+  flex: 1;
+}
+
+.ownField {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 15px;
+  border: 1px solid var(--rc-line-strong);
+  border-radius: 20px;
+  background: var(--rc-bg);
+}
+
+.ownField:focus-within {
+  border-color: var(--rc-blue);
+}
+
+.ownInput {
+  width: 56px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--rc-text);
+  font: inherit;
+  font-size: var(--rc-size-lg);
+  text-align: right;
+}
+
+.ownUnit {
+  color: var(--rc-muted);
+}
+
+.error {
+  margin-top: 8px;
+  color: var(--rc-danger);
+  font-size: var(--rc-size-md);
+}
+
+.foot {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}

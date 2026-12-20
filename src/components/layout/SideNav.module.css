@@ -61,7 +61,7 @@
   background: var(--rc-soft-2);
   color: var(--rc-ink);
   font-size: var(--rc-size-xs);
-  font-weight: var(--rc-weight-bold);
+  font-weight: var(--rc-weight-medium);
   text-align: center;
 }
 
@@ -69,7 +69,7 @@
   display: none;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 1024px) {
   .list {
     flex-direction: column;
     gap: 2px;

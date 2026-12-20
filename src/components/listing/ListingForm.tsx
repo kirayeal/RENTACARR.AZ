@@ -2,7 +2,10 @@
 import { useMemo, useState, type FormEvent } from "react";
 import { ImagePlus, Trash2 } from "lucide-react";
 import { BRANDS, CATEGORIES, CITIES, FUELS, PROMOTIONS, TRANSMISSIONS } from "../../../shared/catalog.js";
+import { modelsOf } from "../../../shared/models.js";
 import { normalizePhone } from "../../../shared/phone.js";
+import { shownPrice, type PricePeriod } from "../../../shared/price.js";
+import { PHONE_EXAMPLE } from "../../../shared/site.js";
 import type { Listing, Owner, OwnerKind, Profile, Promotion } from "../../lib/types";
 import { useT } from "../../i18n/i18n";
 import { Button } from "../ui/Button";
@@ -16,7 +19,7 @@ const MAX_PHOTOS = 8;
 
 export interface ListingFormValues {
   brand: string; model: string; year: string; type: string; fuel: string; transmission: string; seats: string;
-  city: string; price: string; weeklyPrice: string; monthlyPrice: string; deposit: string; mileage: string;
+  city: string; period: PricePeriod; amount: string; deposit: string; mileage: string;
   minAge: string; experience: string; terms: string; description: string; images: string[];
   ownerId: string; owner: string; phone: string; ownerKind: OwnerKind; ownerEmail: string; promotion: Promotion;
 }
@@ -34,9 +37,8 @@ export function initialValues(listing: Listing | null, profile: Profile | null, 
     transmission: listing?.transmission ?? "Avtomat",
     seats: text(listing?.seats ?? 5),
     city: listing?.city ?? "Bakı",
-    price: text(listing?.price),
-    weeklyPrice: text(listing?.weeklyPrice),
-    monthlyPrice: text(listing?.monthlyPrice),
+    period: listing ? shownPrice(listing).period : "day",
+    amount: listing ? text(shownPrice(listing).amount) : "",
     deposit: text(listing?.deposit ?? 0),
     mileage: text(listing?.mileage ?? 250),
     minAge: text(listing?.minAge ?? 21),
@@ -97,9 +99,8 @@ export function ListingForm({ initial, isAdmin, owners, editing, busy, serverErr
     if (!values.year) e.year = need;
     if (!values.type) e.type = need;
     if (!values.city) e.city = need;
-    range("price", 1, 10000);
-    range("weeklyPrice", 1, 70000, true);
-    range("monthlyPrice", 1, 300000, true);
+    if (values.period === "month") range("amount", 1, 300000);
+    else range("amount", 1, 10000);
     range("deposit", 0, 100000);
     range("mileage", 1, 10000);
     range("minAge", 18, 80);
@@ -110,7 +111,7 @@ export function ListingForm({ initial, isAdmin, owners, editing, busy, serverErr
       try {
         normalizePhone(values.phone);
       } catch {
-        e.phone = t("Mobil nömrəni düzgün daxil edin: +994 50 123 45 67");
+        e.phone = t("Mobil nömrəni düzgün daxil edin: {example}", { example: PHONE_EXAMPLE });
       }
       if (isAdmin && values.ownerEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.ownerEmail.trim())) e.ownerEmail = t("E-poçt ünvanını düzgün daxil edin.");
     }
@@ -148,7 +149,10 @@ export function ListingForm({ initial, isAdmin, owners, editing, busy, serverErr
             <Combobox label={t("Marka")} value={values.brand} options={BRANDS} onChange={(v) => set("brand", v)} placeholder={t("Seçin")} noMatch={t("Heç nə tapılmadı")} error={errors.brand} required />
           </div>
           <div {...field("model")}>
-            <TextField label={t("Model")} value={values.model} onChange={(e) => set("model", e.target.value)} maxLength={60} placeholder={t("Məsələn, Camry")} error={errors.model} required />
+            <TextField label={t("Model")} value={values.model} onChange={(e) => set("model", e.target.value)} maxLength={60} placeholder={t("Məsələn, Camry")} list="form-models" autoComplete="off" error={errors.model} required />
+            <datalist id="form-models">
+              {modelsOf(values.brand).map((model) => <option key={model} value={model} />)}
+            </datalist>
           </div>
           <div {...field("year")}>
             <SelectField label={t("Buraxılış ili")} value={values.year} onChange={(e) => set("year", e.target.value)} error={errors.year} required>
@@ -184,14 +188,17 @@ export function ListingForm({ initial, isAdmin, owners, editing, busy, serverErr
       <section className={styles.section} aria-labelledby="price-title">
         <h2 className={styles.sectionTitle} id="price-title">{t("Qiymət")}</h2>
         <div className={styles.grid}>
-          <div {...field("price")}>
-            <TextField label={t("Günlük qiymət")} inputMode="numeric" suffix="₼" value={values.price} onChange={digits("price")} error={errors.price} required />
+          <div className={styles.full}>
+            <Segmented
+              name="period"
+              label={t("Qiymət növü")}
+              value={values.period}
+              onChange={(v) => set("period", v)}
+              options={[{ value: "day", label: t("Günlük") }, { value: "month", label: t("Aylıq") }]}
+            />
           </div>
-          <div {...field("weeklyPrice")}>
-            <TextField label={t("Həftəlik qiymət")} hint={t("İstəyə bağlı")} inputMode="numeric" suffix="₼" value={values.weeklyPrice} onChange={digits("weeklyPrice")} error={errors.weeklyPrice} />
-          </div>
-          <div {...field("monthlyPrice")}>
-            <TextField label={t("Aylıq qiymət")} hint={t("İstəyə bağlı")} inputMode="numeric" suffix="₼" value={values.monthlyPrice} onChange={digits("monthlyPrice")} error={errors.monthlyPrice} />
+          <div {...field("amount")}>
+            <TextField label={values.period === "month" ? t("Aylıq qiymət") : t("Günlük qiymət")} inputMode="numeric" suffix="₼" value={values.amount} onChange={digits("amount")} error={errors.amount} required />
           </div>
           <div {...field("deposit")}>
             <TextField label={t("Depozit")} hint={t("Depozit yoxdursa 0 yazın.")} inputMode="numeric" suffix="₼" value={values.deposit} onChange={digits("deposit")} error={errors.deposit} />
@@ -285,7 +292,7 @@ export function ListingForm({ initial, isAdmin, owners, editing, busy, serverErr
                 <TextField label={values.ownerKind === "company" ? t("Şirkətin adı") : t("Ad")} value={values.owner} onChange={(e) => set("owner", e.target.value)} maxLength={80} error={errors.owner} required />
               </div>
               <div {...field("phone")}>
-                <TextField label={t("Mobil nömrə")} type="tel" inputMode="tel" placeholder="+994 50 123 45 67" value={values.phone} onChange={(e) => set("phone", e.target.value)} error={errors.phone} required />
+                <TextField label={t("Mobil nömrə")} type="tel" inputMode="tel" placeholder={PHONE_EXAMPLE} value={values.phone} onChange={(e) => set("phone", e.target.value)} error={errors.phone} required />
               </div>
               {isAdmin && (
                 <div {...field("ownerEmail")}>

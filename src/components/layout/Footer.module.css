@@ -1,123 +1,104 @@
+/* Footer, Turbo.az structure: white, link columns in one row on a computer, two columns on a phone. */
 .footer {
   margin-top: var(--rc-space-10);
-  padding: var(--rc-space-8) 0 var(--rc-space-6);
+  padding: var(--rc-space-8) 0 var(--rc-space-5);
   background: var(--rc-bg);
   border-top: 1px solid var(--rc-line);
 }
 
-.brands {
-  padding-bottom: var(--rc-space-6);
-  margin-bottom: var(--rc-space-6);
-  border-bottom: 1px solid var(--rc-line);
-}
-
-.heading {
-  margin-bottom: var(--rc-space-3);
-  color: var(--rc-ink);
-  font-size: var(--rc-size-md);
-  font-weight: var(--rc-weight-bold);
-}
-
-.brandList {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-  gap: var(--rc-space-1) var(--rc-space-6);
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--rc-space-2);
-  min-height: 32px;
-  color: var(--rc-text);
-  font-size: var(--rc-size-md);
-}
-
-.brand:hover {
-  color: var(--rc-red);
-}
-
-.brandCount {
-  color: var(--rc-hint);
-  font-size: var(--rc-size-sm);
-}
-
 .grid {
   display: grid;
-  grid-template-columns: 1.6fr repeat(3, 1fr);
-  gap: var(--rc-space-8);
+  grid-template-columns: 1.4fr repeat(4, 1fr);
+  gap: var(--rc-space-6);
 }
 
 .about {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--rc-space-3);
+  gap: var(--rc-space-2);
 }
 
 .text {
-  max-width: 340px;
+  max-width: 260px;
   color: var(--rc-muted);
-  font-size: var(--rc-size-md);
+  font-size: var(--rc-size-sm);
 }
 
-.mail {
+.column {
+  min-width: 0;
+}
+
+.heading {
+  margin-bottom: var(--rc-space-2);
   color: var(--rc-ink);
   font-size: var(--rc-size-md);
-  font-weight: var(--rc-weight-medium);
-}
-
-.mail:hover {
-  color: var(--rc-red);
+  font-weight: var(--rc-weight-regular);
 }
 
 .links {
   display: flex;
   flex-direction: column;
+  padding: 0;
+  list-style: none;
 }
 
 .link {
   display: inline-flex;
   align-items: center;
-  min-height: 32px;
+  min-height: 30px;
   color: var(--rc-text);
   font-size: var(--rc-size-md);
 }
 
-.link:hover {
+.link:hover,
+.mail:hover {
   color: var(--rc-red);
 }
 
-.legal {
+.mail {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--rc-space-2);
+  min-height: 30px;
+  color: var(--rc-text);
+  font-size: var(--rc-size-md);
+  word-break: break-all;
+}
+
+.mail svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--rc-muted);
+}
+
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--rc-space-2) var(--rc-space-6);
   margin-top: var(--rc-space-8);
   padding-top: var(--rc-space-4);
   border-top: 1px solid var(--rc-line);
-  color: var(--rc-hint);
+}
+
+.legal {
+  color: var(--rc-muted);
   font-size: var(--rc-size-xs);
 }
 
-@media (max-width: 899px) {
+@media (max-width: 1023px) {
   .footer {
-    padding-bottom: calc(var(--rc-tabbar) + var(--rc-space-6) + env(safe-area-inset-bottom));
+    padding-bottom: calc(var(--rc-tabbar) + var(--rc-space-5) + env(safe-area-inset-bottom));
   }
 
   .grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--rc-space-6);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--rc-space-6) var(--rc-space-4);
   }
 
   .about {
     grid-column: 1 / -1;
-  }
-}
-
-@media (max-width: 559px) {
-  .grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .brandList {
-    grid-template-columns: 1fr 1fr;
   }
 }
