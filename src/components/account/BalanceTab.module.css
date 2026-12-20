@@ -10,29 +10,31 @@
   font-weight: var(--rc-weight-medium);
 }
 
-/* Turbo.az balance tiles: 230 × 176, thin border, 24px figure, blue top-up button. */
+/* Turbo.az balance tiles: 230 × 176, padding 15, thin border, 24px bold figure, 12px note, blue top-up button. */
 .tiles {
   display: flex;
   flex-wrap: wrap;
-  gap: 15px;
+  gap: 16px;
 }
 
 .tile {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 10px;
   width: 230px;
   min-height: 176px;
-  padding: 20px;
+  padding: 15px;
   border: 1px solid var(--rc-line);
   border-radius: var(--rc-radius);
   background: var(--rc-bg);
 }
 
 .label {
-  color: var(--rc-muted);
-  font-size: var(--rc-size-base);
+  margin-bottom: 15px;
+  color: var(--rc-ink);
+  font-size: var(--rc-size-lg);
+  font-weight: var(--rc-weight-medium);
+  line-height: 20px;
 }
 
 .value {
@@ -43,8 +45,14 @@
 }
 
 .hint {
+  margin-top: 10px;
   color: var(--rc-muted);
-  font-size: var(--rc-size-md);
+  font-size: var(--rc-size-xs);
+  line-height: 15px;
+}
+
+.topUp {
+  margin-top: 21px;
 }
 
 .subtitle {
@@ -54,8 +62,12 @@
   font-weight: var(--rc-weight-medium);
 }
 
+/* Turbo.az transactions table: framed card, blue uppercase 12px headings on a pale header row. */
 .tableWrap {
   overflow-x: auto;
+  border: 1px solid var(--rc-table-frame);
+  border-radius: var(--rc-radius);
+  box-shadow: var(--rc-shadow-table);
 }
 
 .table {
@@ -64,32 +76,63 @@
 }
 
 .th {
-  padding: 10px 15px 10px 0;
-  border-bottom: 1px solid var(--rc-line);
+  padding: 20px;
+  border-bottom: 1px solid var(--rc-table-head-line);
+  background: var(--rc-table-head);
   color: var(--rc-th);
   font-size: var(--rc-size-xs);
   font-weight: var(--rc-weight-medium);
+  text-align: left;
   text-transform: uppercase;
   white-space: nowrap;
 }
 
 .td {
-  padding: 15px 15px 15px 0;
-  border-bottom: 1px solid var(--rc-line);
-  color: var(--rc-text);
+  padding: 20px;
+  border-bottom: 1px solid var(--rc-table-line);
+  color: var(--rc-ink);
   font-size: var(--rc-size-base);
+  line-height: 1.2;
 }
 
 .failed {
   color: var(--rc-red);
 }
 
-/* Phones: tiles stack on a grey background, full width. */
+/* Phones: tiles stack full width on the soft background; 15px caption, 18px figures, full-width button. */
 @media (max-width: 767px) {
   .tile {
     width: 100%;
     min-height: 0;
     border: 0;
     background: var(--rc-soft);
+  }
+
+  .label {
+    margin-bottom: 0;
+    font-size: var(--rc-size-base);
+    font-weight: var(--rc-weight-regular);
+    line-height: 18px;
+  }
+
+  .value {
+    margin-top: 15px;
+    font-size: var(--rc-size-xl);
+    font-weight: var(--rc-weight-medium);
+    line-height: 22px;
+  }
+
+  .hint {
+    margin-top: 5px;
+  }
+
+  .topUp {
+    align-self: stretch;
+    margin-top: 15px;
+  }
+
+  .th,
+  .td {
+    padding: 15px 10px;
   }
 }

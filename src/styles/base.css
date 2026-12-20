@@ -25,6 +25,12 @@
   --rc-bg: #ffffff;
   --rc-page: #f1f3f7; /* desktop page, section bars and footer */
   --rc-footer-line: #eceff6; /* mobile footer dividers */
+  --rc-bar-line: #e1ecf9; /* cabinet menu bar border */
+  --rc-bar-ink: #868686; /* cabinet menu items */
+  --rc-table-head: #fbfcfd; /* cabinet table header */
+  --rc-table-head-line: #c6dcf5;
+  --rc-table-line: #f3f5f6;
+  --rc-table-frame: #f4f6f7;
   --rc-search: #ebedf3; /* desktop search panel */
   --rc-soft: #f6f7fa; /* hover rows, chips, mobile sections and footer */
   --rc-soft-2: #f8f9fd; /* mobile pickers and phone list boxes */
@@ -73,6 +79,8 @@
   --rc-shadow: 0 17px 34px rgba(44, 39, 56, 0.04), 0 8px 17px rgba(44, 39, 56, 0.02); /* cards */
   --rc-shadow-strong: 0 4px 14px rgba(0, 0, 0, 0.1);
   --rc-shadow-pill: 0 4px 21px 2px rgba(0, 0, 0, 0.04);
+  --rc-shadow-bar: 0 2px 9px rgba(0, 0, 0, 0.03); /* cabinet menu bar */
+  --rc-shadow-table: 0 2px 4px rgba(0, 0, 0, 0.03); /* cabinet tables */
   --rc-focus: 0 0 0 3px rgba(76, 136, 249, 0.3);
 
   /*

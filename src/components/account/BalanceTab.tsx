@@ -26,9 +26,11 @@ export function BalanceTab() {
         <div className={styles.tile}>
           <p className={styles.label}>{t("Əsas balans")}</p>
           <p className={styles.value}>0 AZN</p>
-          <Button variant="pay" onClick={() => setToppingUp(true)}>
-            {t("Balansı artır")}
-          </Button>
+          <div className={styles.topUp}>
+            <Button variant="pay" wide onClick={() => setToppingUp(true)}>
+              {t("Balansı artır")}
+            </Button>
+          </div>
         </div>
         <div className={styles.tile}>
           <p className={styles.label}>{t("Bonus balans")}</p>

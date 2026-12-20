@@ -14,7 +14,7 @@ import { Dialog } from "../ui/Dialog";
 import { Segmented } from "../ui/Field";
 import { CardMarks } from "./CardMarks";
 import { PayChoice, PayGroup } from "./PayChoice";
-import { PayFailed } from "./PayFailed";
+import { PayFailed, toFailure, type Failure } from "./PayFailed";
 import { PayRules } from "./PayRules";
 import { useServiceText } from "./serviceText";
 import styles from "./ServiceDialog.module.css";
@@ -34,7 +34,7 @@ export function ServiceDialog({ listing, service: first, onClose }: Props) {
   const [option, setOption] = useState(0);
   const [method, setMethod] = useState<PaymentMethod>("card");
   const [busy, setBusy] = useState(false);
-  const [failed, setFailed] = useState("");
+  const [failed, setFailed] = useState<Failure | null>(null);
   const service = serviceById(serviceId) ?? SERVICES[0];
   const chosen = service.options[option] ?? service.options[0];
   const shown = price(listing);
@@ -44,8 +44,10 @@ export function ServiceDialog({ listing, service: first, onClose }: Props) {
     try {
       await api.pay({ kind: "service", serviceId, option, listingId: listing.id, method });
     } catch (error) {
-      if (user) recordPayment(user.id, { kind: "service", serviceId, listingName: listing.name, amount: chosen.price, method });
-      setFailed((error as Error).message);
+      const failure = toFailure(error);
+      // Only a real attempt (no provider) goes into the history; a form mistake does not.
+      if (user && failure.unavailable) recordPayment(user.id, { kind: "service", serviceId, listingName: listing.name, amount: chosen.price, method });
+      setFailed(failure);
     } finally {
       setBusy(false);
     }
@@ -67,7 +69,7 @@ export function ServiceDialog({ listing, service: first, onClose }: Props) {
   return (
     <Dialog variant="payment" title={text.title(serviceId)} onClose={onClose} closeLabel={t("Bağla")} footer={footer}>
       {failed ? (
-        <PayFailed message={failed} />
+        <PayFailed failure={failed} />
       ) : (
         <div className={styles.body}>
           <Segmented

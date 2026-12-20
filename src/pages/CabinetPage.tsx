@@ -50,35 +50,40 @@ export function CabinetPage({ tab }: { tab: CabinetTab }) {
   return (
     <Container className={styles.page}>
       <div className={styles.head}>
-        <h1 className={styles.title}>{t("Kabinet")}</h1>
-        {user && <p className={styles.email}>{user.email}</p>}
+        <span className={styles.avatar} aria-hidden="true">
+          <UserRound />
+        </span>
+        <div className={styles.who}>
+          <h1 className={styles.title}>{user?.name || t("Kabinet")}</h1>
+          {user && <p className={styles.email}>{user.email}</p>}
+        </div>
+        {user && (
+          <div className={styles.actions}>
+            {user.isAdmin && (
+              <ButtonLink to="/admin" variant="ghost" size="sm" aria-label={t("İdarəetmə paneli")} icon={<LayoutDashboard size={18} aria-hidden="true" />}>
+                <span className={styles.actionText}>{t("İdarəetmə paneli")}</span>
+              </ButtonLink>
+            )}
+            <Button
+              variant="ghost"
+              size="sm"
+              aria-label={t("Çıxış")}
+              icon={<LogOut size={18} aria-hidden="true" />}
+              onClick={async () => {
+                await logout();
+                navigate("/");
+              }}
+            >
+              <span className={styles.actionText}>{t("Çıxış")}</span>
+            </Button>
+          </div>
+        )}
       </div>
       <div className={styles.layout}>
         <SideNav
           label={t("Kabinet bölmələri")}
+          layout="bar"
           items={items.map((item) => ({ to: `/kabinet/${item.tab}`, label: item.label, icon: item.icon, count: item.count, active: item.tab === tab }))}
-          footer={
-            user && (
-              <div className={styles.navFooter}>
-                {user.isAdmin && (
-                  <ButtonLink to="/admin" wide icon={<LayoutDashboard size={18} aria-hidden="true" />}>
-                    {t("İdarəetmə paneli")}
-                  </ButtonLink>
-                )}
-                <Button
-                  wide
-                  variant="ghost"
-                  icon={<LogOut size={18} aria-hidden="true" />}
-                  onClick={async () => {
-                    await logout();
-                    navigate("/");
-                  }}
-                >
-                  {t("Çıxış")}
-                </Button>
-              </div>
-            )
-          }
         />
         <section className={styles.content}>
           {tab === "elanlar" && user && <MyListings />}

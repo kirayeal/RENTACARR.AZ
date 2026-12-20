@@ -10,7 +10,7 @@ import { Button } from "../ui/Button";
 import { Dialog } from "../ui/Dialog";
 import { CardMarks } from "./CardMarks";
 import { PayChoice, PayGroup } from "./PayChoice";
-import { PayFailed } from "./PayFailed";
+import { PayFailed, toFailure, type Failure } from "./PayFailed";
 import { PayRules } from "./PayRules";
 import styles from "./TopUpDialog.module.css";
 
@@ -19,7 +19,7 @@ export function TopUpDialog({ onClose }: { onClose: () => void }) {
   const { user } = useSession();
   const [amount, setAmount] = useState(String(TOP_UP_AMOUNTS[1]));
   const [busy, setBusy] = useState(false);
-  const [failed, setFailed] = useState("");
+  const [failed, setFailed] = useState<Failure | null>(null);
   const value = Number(amount);
   const valid = Number.isInteger(value) && value >= TOP_UP_MIN && value <= TOP_UP_MAX;
 
@@ -28,8 +28,10 @@ export function TopUpDialog({ onClose }: { onClose: () => void }) {
     try {
       await api.pay({ kind: "topUp", amount: value, method: "card" });
     } catch (error) {
-      if (user) recordPayment(user.id, { kind: "topUp", amount: value, method: "card" });
-      setFailed((error as Error).message);
+      const failure = toFailure(error);
+      // Only a real attempt (no provider) goes into the history; a form mistake does not.
+      if (user && failure.unavailable) recordPayment(user.id, { kind: "topUp", amount: value, method: "card" });
+      setFailed(failure);
     } finally {
       setBusy(false);
     }
@@ -51,7 +53,7 @@ export function TopUpDialog({ onClose }: { onClose: () => void }) {
   return (
     <Dialog variant="payment" title={t("Balansı artır")} onClose={onClose} closeLabel={t("Bağla")} footer={footer}>
       {failed ? (
-        <PayFailed message={failed} />
+        <PayFailed failure={failed} />
       ) : (
         <div className={styles.body}>
           <fieldset className={styles.amounts}>

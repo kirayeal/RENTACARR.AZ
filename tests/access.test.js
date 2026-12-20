@@ -55,6 +55,7 @@ async function call(
     input = {},
     cookie,
     origin = "http://local.test",
+    fetchSite,
   } = {},
 ) {
   const req = Readable.from(
@@ -64,7 +65,8 @@ async function call(
   req.url = url;
   req.headers = {
     host: "local.test",
-    origin,
+    ...(origin ? { origin } : {}),
+    ...(fetchSite ? { "sec-fetch-site": fetchSite } : {}),
     cookie: cookie ?? cookieFor(user),
   };
   const headers = {};
@@ -235,6 +237,11 @@ test("private workspaces are isolated and public catalog excludes private emails
     input: { id: a.data.id },
   });
   assert.equal(crossOrigin.status, 403);
+  // Without an Origin header only a same-origin Sec-Fetch-Site passes.
+  for (const [fetchSite, status] of [[undefined, 403], ["cross-site", 403], ["same-site", 403]]) {
+    const call2 = await call(listings, { method: "DELETE", user: admin, origin: "", fetchSite, input: { id: a.data.id } });
+    assert.equal(call2.status, status);
+  }
   const edit = await call(listings, {
     method: "PATCH",
     user: alice,
@@ -601,6 +608,7 @@ test("payments need a session, check the order and always fail without moving mo
   const topUp = { kind: "topUp", amount: 10, method: "card" };
   assert.equal((await call(payments, { method: "POST", input: topUp })).status, 401);
   assert.equal((await call(payments, { method: "POST", user: alice, input: topUp, origin: "https://evil.test" })).status, 403);
+  assert.notEqual((await call(payments, { method: "POST", user: alice, input: topUp, origin: "", fetchSite: "same-origin" })).status, 403);
   assert.equal((await call(payments, { method: "POST", user: alice, input: { ...topUp, amount: 0 } })).status, 400);
   assert.equal((await call(payments, { method: "POST", user: alice, input: { ...topUp, method: "balance" } })).status, 400);
   const service = { kind: "service", serviceId: "vip", option: 1, listingId: "missing", method: "card" };

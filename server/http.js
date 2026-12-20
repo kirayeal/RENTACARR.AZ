@@ -27,6 +27,8 @@ export function json(res, status, data) {
 
 /**
  * Writes to the API only come from this site's own pages.
+ * The Origin header must name this site. Browsers that leave Origin out of a same-site request still send
+ * Sec-Fetch-Site, so "same-origin" there is accepted too; a request with neither is refused.
  * @param {import("node:http").IncomingMessage} req
  */
 export function assertOrigin(req) {
@@ -34,8 +36,8 @@ export function assertOrigin(req) {
   const protocol = process.env.VERCEL
     ? "https"
     : String(req.headers["x-forwarded-proto"] || "http").split(",")[0];
-  if (!origin || origin !== `${protocol}://${req.headers.host}`)
-    throw httpError(403, "Sorğu mənbəyi təsdiqlənmədi.");
+  const sameSite = origin ? origin === `${protocol}://${req.headers.host}` : req.headers["sec-fetch-site"] === "same-origin";
+  if (!sameSite) throw httpError(403, "Sorğu mənbəyi təsdiqlənmədi.");
 }
 
 /**

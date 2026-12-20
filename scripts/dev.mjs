@@ -5,6 +5,7 @@
 //   npm run dev -- --port 4000
 import { createServer } from "node:http";
 import { randomBytes } from "node:crypto";
+import { readdir } from "node:fs/promises";
 import { createServer as createVite, loadEnv } from "vite";
 
 Object.assign(process.env, loadEnv("development", process.cwd(), ""));
@@ -26,7 +27,8 @@ if (flag("--local-db")) {
   console.log("Local database: .local-db/ (the live database is not used)");
 }
 
-const names = ["auth", "account", "listings", "owners", "profile", "workspace"];
+// Every file in api/ is one endpoint, as on Vercel: api/payments.js answers /api/payments.
+const names = (await readdir(new URL("../api/", import.meta.url))).filter((file) => file.endsWith(".js")).map((file) => file.slice(0, -3));
 /** @type {Record<string, (req: any, res: any) => Promise<void>>} */
 const handlers = {};
 for (const name of names) {

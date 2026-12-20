@@ -101,7 +101,7 @@ export function AdminPage({ section }: { section: AdminSection }) {
         </ButtonLink>
       </div>
       <div className={styles.layout}>
-        <SideNav label={t("Panel bölmələri")} items={nav.map((item) => ({ to: `/admin/${item.section}`, label: item.label, icon: item.icon, count: item.count, active: item.section === section }))} />
+        <SideNav label={t("Panel bölmələri")} items={nav.map((item) => ({ to: `/admin/${item.section}`, label: item.label, icon: item.icon, count: item.count, active: item.section === section }))} layout="column" />
         <section className={styles.content}>
           {error ? (
             <Empty title={t("Məlumatı yükləmək olmadı")} text={error} action={<Button onClick={load}>{t("Yenidən yoxla")}</Button>} />
