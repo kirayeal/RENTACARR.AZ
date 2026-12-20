@@ -1,0 +1,125 @@
+/*
+  Banner places (Turbo.az): the listing sidebar banner is 310px wide and at most 423px tall,
+  20px under the blocks above it; on phones the catalogue banners run the width of the page.
+*/
+.place {
+  min-width: 0;
+}
+
+.listingSide {
+  margin-top: 10px;
+}
+
+.banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  border-radius: var(--rc-radius);
+  color: var(--rc-on-dark);
+}
+
+.red {
+  background: var(--rc-red);
+}
+
+.blue {
+  background: var(--rc-blue);
+}
+
+.icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--rc-bg);
+}
+
+.red .icon {
+  color: var(--rc-red);
+}
+
+.blue .icon {
+  color: var(--rc-blue);
+}
+
+.words {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.title {
+  font-size: var(--rc-size-base);
+  font-weight: var(--rc-weight-medium);
+  line-height: 18px;
+}
+
+.text {
+  font-size: var(--rc-size-sm);
+  line-height: 16px;
+  opacity: 0.9;
+}
+
+.action {
+  display: none;
+}
+
+/* The sidebar banner stands upright: icon, words, then a white button. */
+.listingSide .banner {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 15px;
+  max-height: 423px;
+  padding: 20px;
+}
+
+.listingSide .title {
+  font-size: var(--rc-size-xl);
+  line-height: 22px;
+}
+
+.listingSide .text {
+  font-size: var(--rc-size-md);
+  line-height: 18px;
+}
+
+.listingSide .action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  height: 44px;
+  border-radius: var(--rc-radius);
+  background: var(--rc-bg);
+  color: var(--rc-red);
+  font-size: var(--rc-size-base);
+  font-weight: var(--rc-weight-medium);
+}
+
+.banner:hover .action {
+  background: var(--rc-soft);
+}
+
+.homeTop,
+.homeBottom {
+  padding: 0 15px 15px;
+}
+
+@media (max-width: 1023px) {
+  .listingSide {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .homeTop,
+  .homeBottom {
+    display: none;
+  }
+}

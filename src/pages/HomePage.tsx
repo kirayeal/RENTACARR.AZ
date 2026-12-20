@@ -12,6 +12,7 @@ import { useToast } from "../state/toast";
 import { Container } from "../components/layout/Container";
 import { SearchPanel } from "../components/search/SearchPanel";
 import { SortSelect } from "../components/search/SortSelect";
+import { Banner } from "../components/layout/Banner";
 import { ListingGrid } from "../components/listing/ListingGrid";
 import { SectionHeader } from "../components/listing/SectionHeader";
 import { Button, ButtonLink } from "../components/ui/Button";
@@ -118,6 +119,7 @@ export function HomePage() {
         <>
           {!searching && promoted.length > 0 &&
             band("promoted-title", t("Premium elanlar"), undefined, null, <ListingGrid listings={promoted} eager={4} />)}
+          {!searching && <Banner place="homeTop" />}
 
           {band(
             "results-title",
@@ -152,6 +154,7 @@ export function HomePage() {
             ),
             results,
           )}
+          <Banner place="homeBottom" />
 
           {!searching && recent.length > 0 &&
             band(

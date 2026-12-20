@@ -156,6 +156,8 @@ export const SPEC = [
   // Top-up dialog
   { page: "/kabinet/balans", auth: true, at: ALL, click: "BalanceTab.topUp", el: "TopUpDialog.chipInput:not(:checked) + TopUpDialog.chipText", css: { borderTopLeftRadius: "2px", borderTopColor: "#eceff1", paddingTop: "12px", paddingLeft: "10px", fontSize: "16px", color: "#4a4a4a", backgroundColor: "#ffffff" }, from: "Balans artırma: məbləğ düymələri" },
   { page: "/kabinet/balans", auth: true, at: D, click: "BalanceTab.topUp", el: "TopUpDialog.chips", css: { columnGap: "8px" }, from: "Balans artırma: düymələr arası 8px" },
+  { page: "/kabinet/balans", auth: true, at: D, click: "BalanceTab.topUp", el: "Dialog.title", css: { fontSize: "18px", color: "#4a4a4a" }, own: "Bütün ödəniş pəncərələrinin başlığı eynidir (16px, #212c3a, xidmət pəncərəsindəki kimi)", from: "Balans artırma: başlıq" },
+  { page: "/kabinet/balans", auth: true, at: D, click: "BalanceTab.topUp", el: "Button.pay", css: { borderTopLeftRadius: "2px", backgroundColor: "#2289f8" }, own: "Bütün ödəniş pəncərələrində bir «Ödə» düyməsi (radius 7, #4c88f9, xidmət pəncərəsindəki kimi)", from: "Balans artırma: «Ödə» düyməsi" },
   { page: "/kabinet/balans", auth: true, at: ALL, click: "BalanceTab.topUp", el: "TopUpDialog.ownField", box: { width: 155 }, css: { borderTopLeftRadius: "2px", borderTopColor: "#eceff1" }, from: "Balans artırma: öz məbləğ qutusu 155px" },
   { page: "/kabinet/balans", auth: true, at: D, click: "BalanceTab.topUp", el: "TopUpDialog.chipInput:checked + TopUpDialog.chipText", css: { borderTopColor: "#4886ff", color: "#4886ff", backgroundColor: "#eff5ff" }, from: "Balans artırma: seçilmiş məbləğ" },
   { page: "/kabinet/balans", auth: true, at: ALL, click: "BalanceTab.topUp", el: "PayChoice.row", css: { fontSize: "15px", color: "#212c3a" }, from: "Ödəniş üsulu sətri" },
@@ -175,6 +177,12 @@ export const SPEC = [
   { page: "/elan/sample-1", auth: true, at: ALL, click: "PromoRows.row:nth-child(2)", el: "PayChoice.caption", css: { fontSize: "12px", lineHeight: "34px", color: "#8d94ad" }, from: "Xidmət pəncərəsi: bölmə başlıqları" },
   { page: "/elan/sample-1", auth: true, at: ALL, click: "PromoRows.row:nth-child(2)", el: "PayChoice.row", box: { height: 50 }, css: { fontSize: "15px", color: "#212c3a", paddingLeft: "15px" }, from: "Xidmət pəncərəsi: seçim sətirləri 50px" },
   { page: "/elan/sample-1", auth: true, at: ALL, click: "PromoRows.row:nth-child(2)", el: "PayChoice.radio", box: { width: 20, height: 20 }, from: "Xidmət pəncərəsi: dairəvi seçim 20px" },
+
+  // Banner places
+  { page: "/elan/sample-1", at: D, el: "Banner.listingSide", box: { width: 310 }, from: "Elan: sağdakı banner yeri 310px" },
+  { page: "/elan/sample-1", at: D, el: "Banner.banner", css: { maxHeight: "423px" }, from: "Elan: banner ən çox 423px" },
+  { page: "/", at: M, el: "Banner.homeTop", css: { display: "block" }, from: "Telefon: siyahı arasında banner yeri" },
+  { page: "/", at: D, el: "Banner.homeTop", css: { display: "none" }, from: "Kompüter: siyahı arasında banner yoxdur" },
 
   // "Ödəniş alınmadı" after pressing pay
   { page: "/kabinet/balans", auth: true, at: [390, 1024], click: "BalanceTab.topUp → Button.pay", el: "PayFailed.title", css: { color: "#ca1016" }, from: "Ödəniş alınmadı: qırmızı başlıq" },

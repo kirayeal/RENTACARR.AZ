@@ -127,8 +127,8 @@ await browser.close();
 
 const failed = results.filter((row) => !row.ok && !row.own);
 const own = results.filter((row) => !row.ok && row.own);
-for (const row of failed) console.log(`✗ ${row.width}px ${row.page}  ${row.el}  ${row.prop}: gözlənilən ${row.expected}, var ${row.actual}   (${row.from})`);
-for (const row of own) console.log(`• ${row.width}px ${row.page}  ${row.el}  ${row.prop}: ${row.actual} — öz qərarımız: ${row.own}`);
+for (const row of failed) console.log(`✗ ${row.width}px ${row.page}  ${row.el}  ${row.prop}: gözlənilən ${row.expected}, var ${normalColour(row.actual)}   (${row.from})`);
+for (const row of own) console.log(`• ${row.width}px ${row.page}  ${row.el}  ${row.prop}: Turbo ${row.expected}, bizdə ${normalColour(row.actual)} — öz qərarımız: ${row.own}`);
 console.log(`\n${results.length} dəyər yoxlandı: ${results.length - failed.length - own.length} uyğun, ${failed.length} uyğun deyil, ${own.length} öz qərarımız.`);
 await writeFile("design-report.json", JSON.stringify({ base: BASE, checked: results.length, passed: results.length - failed.length - own.length, failed: failed.length, own: own.length, results }, null, 2));
 process.exit(failed.length ? 1 : 0);

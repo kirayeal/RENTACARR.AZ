@@ -20,6 +20,7 @@ import { SpecTable } from "../components/listing/SpecTable";
 import { RentalCalculator, defaultDates } from "../components/listing/RentalCalculator";
 import { ListingActionBar } from "../components/listing/ListingActionBar";
 import { ListingGrid } from "../components/listing/ListingGrid";
+import { Banner } from "../components/layout/Banner";
 import { PromoRows } from "../components/listing/PromoRows";
 import { SectionHeader } from "../components/listing/SectionHeader";
 import { useContact } from "../components/listing/useContact";
@@ -196,6 +197,7 @@ function ListingView({ listing, all }: { listing: Listing; all: Listing[] }) {
               {listing.createdAt && <> · {t("Yerləşdirilib")}: {fullDate(listing.createdAt)}</>}
             </span>
           </div>
+          <Banner place="listingSide" />
         </aside>
 
         <div className={styles.main}>

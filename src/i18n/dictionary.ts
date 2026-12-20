@@ -412,4 +412,13 @@ export const DICTIONARY: ReadonlyArray<readonly [string, string, string]> = [
   ["Əvvəlcə əlaqə məlumatlarınızı yazın", "Add your contact details first", "Сначала укажите контактные данные"],
   ["Əvvəlki foto", "Previous photo", "Предыдущее фото"],
   ["₼/gün, min.", "₼/day, min.", "₼/день, мин."],
+  ["Avtomobiliniz boş dayanır?", "Is your car standing idle?", "Ваш автомобиль простаивает?"],
+  ["Kirayəyə verin: elan pulsuzdur, müştəri sizə birbaşa zəng edir.", "Rent it out: the listing is free and renters call you directly.", "Сдайте в аренду: объявление бесплатно, клиенты звонят вам напрямую."],
+  ["Elan yerləşdir", "Post a listing", "Разместить объявление"],
+  ["Elanınızı hamıdan əvvəl göstərin", "Show your listing before all others", "Покажите объявление раньше всех"],
+  ["VIP və Premium elanlar ana səhifədə yuxarıda durur.", "VIP and Premium listings stay at the top of the home page.", "VIP и Premium объявления стоят вверху главной страницы."],
+  ["Xidmətlər", "Services", "Услуги"],
+  ["Şirkətlərin bütün avtomobilləri və əlaqə nömrələri bir yerdə.", "All companies' cars and phone numbers in one place.", "Все автомобили и телефоны компаний в одном месте."],
+  ["Şirkətlərə bax", "View companies", "Смотреть компании"],
+  ["Reklam", "Advertisement", "Реклама"],
 ];
