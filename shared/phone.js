@@ -1,5 +1,6 @@
 // Azerbaijani mobile numbers. The phone is contact information only (it is never a way to sign in).
-// Stored form: "+994501234567". Shown form: "+994 50 123 45 67".
+// Stored form: "+994501234567". Shown form: PHONE_EXAMPLE in shared/site.js.
+import { PHONE_EXAMPLE } from "./site.js";
 
 const OPERATORS = ["10", "50", "51", "55", "60", "70", "77", "99"];
 
@@ -14,7 +15,7 @@ export function normalizePhone(value) {
     digits.length === 10 && digits.startsWith("0") ? "994" + digits.slice(1) : digits.length === 9 ? "994" + digits : digits;
   const operator = full.slice(3, 5);
   if (full.length !== 12 || !full.startsWith("994") || !OPERATORS.includes(operator)) {
-    throw new Error("Azərbaycan mobil nömrəsini düzgün daxil edin: +994 50 123 45 67");
+    throw new Error(`Azərbaycan mobil nömrəsini düzgün daxil edin: ${PHONE_EXAMPLE}`);
   }
   return "+" + full;
 }

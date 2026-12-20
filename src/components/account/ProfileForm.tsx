@@ -1,6 +1,7 @@
 // Contact details every listing needs: a name (or company name), a mobile number and the kind of owner.
 import { useState, type FormEvent } from "react";
 import { normalizePhone } from "../../../shared/phone.js";
+import { PHONE_PREFIX, PHONE_EXAMPLE } from "../../../shared/site.js";
 import { api } from "../../lib/api";
 import type { OwnerKind, Profile } from "../../lib/types";
 import { useT } from "../../i18n/i18n";
@@ -14,7 +15,7 @@ export function ProfileForm({ onSaved, submitLabel }: { onSaved?: (profile: Prof
   const { profile, setProfile } = useSession();
   const [kind, setKind] = useState<OwnerKind>(profile?.kind ?? "person");
   const [name, setName] = useState(profile?.name ?? "");
-  const [phone, setPhone] = useState(profile?.phone ?? "+994 ");
+  const [phone, setPhone] = useState(profile?.phone ?? PHONE_PREFIX);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -24,7 +25,7 @@ export function ProfileForm({ onSaved, submitLabel }: { onSaved?: (profile: Prof
     try {
       normalizePhone(phone);
     } catch {
-      return setError(t("Mobil nömrəni düzgün daxil edin: +994 50 123 45 67"));
+      return setError(t("Mobil nömrəni düzgün daxil edin: {example}", { example: PHONE_EXAMPLE }));
     }
     setBusy(true);
     try {

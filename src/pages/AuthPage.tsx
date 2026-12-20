@@ -6,7 +6,9 @@ import type { OwnerKind, User } from "../lib/types";
 import { useT } from "../i18n/i18n";
 import { useSession } from "../state/session";
 import { normalizePhone } from "../../shared/phone.js";
+import { PHONE_PREFIX, PHONE_EXAMPLE } from "../../shared/site.js";
 import { Container } from "../components/layout/Container";
+import { Logo } from "../components/layout/Logo";
 import { GoogleButton } from "../components/account/GoogleButton";
 import { Button } from "../components/ui/Button";
 import { Segmented, TextField } from "../components/ui/Field";
@@ -29,7 +31,7 @@ export function AuthPage() {
   const [kind, setKind] = useState<OwnerKind>("person");
   const [name, setName] = useState("");
   const [company, setCompany] = useState("");
-  const [phone, setPhone] = useState("+994 ");
+  const [phone, setPhone] = useState(PHONE_PREFIX);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [code, setCode] = useState("");
@@ -68,7 +70,7 @@ export function AuthPage() {
       try {
         normalizePhone(phone);
       } catch {
-        return setError(t("Mobil nömrəni düzgün daxil edin: +994 50 123 45 67"));
+        return setError(t("Mobil nömrəni düzgün daxil edin: {example}", { example: PHONE_EXAMPLE }));
       }
     }
     setBusy(true);
@@ -114,6 +116,10 @@ export function AuthPage() {
   return (
     <Container className={styles.page}>
       <div className={styles.card}>
+        <div className={styles.brand}>
+          <Logo />
+          <p className={styles.promo}>{t("Rentakar şirkətləri və şəxsi sahiblərdən günlük və aylıq avtomobil kirayəsi.")}</p>
+        </div>
         {(mode === "login" || mode === "signup") && (
           <div className={styles.tabs} role="tablist" aria-label={t("Giriş üsulu")}>
             <button type="button" role="tab" aria-selected={mode === "login"} className={mode === "login" ? styles.tabActive : styles.tab} onClick={() => switchTo("login")}>
@@ -179,7 +185,7 @@ export function AuthPage() {
                 {error}
               </p>
             )}
-            <Button type="submit" variant="primary" wide disabled={busy}>
+            <Button type="submit" variant="session" wide disabled={busy}>
               {busy ? t("Gözləyin…") : action[mode]}
             </Button>
           </form>

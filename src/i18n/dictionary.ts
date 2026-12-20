@@ -215,7 +215,6 @@ export const DICTIONARY: ReadonlyArray<readonly [string, string, string]> = [
   ["Minimum yaş", "Minimum age", "Минимальный возраст"],
   ["Miniven", "Minivan", "Минивэн"],
   ["Mobil nömrə", "Mobile number", "Мобильный номер"],
-  ["Mobil nömrəni düzgün daxil edin: +994 50 123 45 67", "Enter a valid mobile number: +994 50 123 45 67", "Введите правильный мобильный номер: +994 50 123 45 67"],
   ["Mobil nömrəni düzgün daxil edin: {example}", "Enter a valid mobile number: {example}", "Введите правильный мобильный номер: {example}"],
   ["Model", "Model", "Модель"],
   ["Müddət", "Duration", "Срок"],

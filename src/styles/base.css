@@ -51,6 +51,8 @@
   --rc-link: #4c88f9;
   --rc-link-mobile: #1e6e9d; /* mobile header tabs */
   --rc-blue-soft: #eff5ff;
+  --rc-session: #2289f8; /* sign-in and register button */
+  --rc-auth-hint: #a6abb4; /* line under the logo on the sign-in page */
   --rc-radio: #007eff; /* checked radio ring */
   --rc-th: #4886ff; /* table column titles in the cabinet */
   --rc-label: #4264fd; /* "Şirkət" label on cards */
@@ -81,6 +83,7 @@
   --rc-shadow-pill: 0 4px 21px 2px rgba(0, 0, 0, 0.04);
   --rc-shadow-bar: 0 2px 9px rgba(0, 0, 0, 0.03); /* cabinet menu bar */
   --rc-shadow-table: 0 2px 4px rgba(0, 0, 0, 0.03); /* cabinet tables */
+  --rc-shadow-auth: 0 2px 8px var(--rc-line); /* sign-in box */
   --rc-focus: 0 0 0 3px rgba(76, 136, 249, 0.3);
 
   /*

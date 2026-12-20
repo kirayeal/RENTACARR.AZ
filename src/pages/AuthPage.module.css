@@ -1,18 +1,36 @@
+/* Sign-in, measured on Turbo.az: a 405px white box (line, radius 3, soft shadow) with the logo and a grey line on top.
+   Phone: the box fills the screen width without a frame. */
 .page {
-  padding-top: var(--rc-space-8);
-  padding-bottom: var(--rc-space-10);
+  padding-top: 40px;
+  padding-bottom: 40px;
 }
 
 .card {
   display: flex;
   flex-direction: column;
-  gap: var(--rc-space-4);
-  max-width: 440px;
+  gap: 16px;
+  max-width: 405px;
   margin: 0 auto;
-  padding: var(--rc-space-6) var(--rc-space-5);
+  padding: 30px;
   border: 1px solid var(--rc-line);
-  border-radius: var(--rc-radius);
+  border-radius: 3px;
   background: var(--rc-bg);
+  box-shadow: var(--rc-shadow-auth);
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 1px auto 4px;
+  text-align: center;
+}
+
+.promo {
+  margin-top: 20px;
+  color: var(--rc-auth-hint);
+  font-size: var(--rc-size-md);
+  line-height: 1.25;
 }
 
 .tabs {
@@ -40,7 +58,10 @@
 }
 
 .title {
-  font-size: var(--rc-size-2xl);
+  color: var(--rc-ink);
+  font-size: var(--rc-size-xl);
+  font-weight: var(--rc-weight-medium);
+  line-height: 22px;
 }
 
 .lead {
@@ -95,4 +116,17 @@
   color: var(--rc-hint);
   font-size: var(--rc-size-xs);
   text-align: center;
+}
+
+@media (max-width: 767px) {
+  .page {
+    padding-top: 24px;
+    background: var(--rc-bg);
+  }
+
+  .card {
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+  }
 }

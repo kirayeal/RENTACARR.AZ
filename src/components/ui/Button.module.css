@@ -104,3 +104,28 @@
   background: var(--rc-blue-disabled);
   opacity: 1;
 }
+
+/* Sign-in / register button (Turbo.az: full width, 16px bold white on blue, radius 2, 38px; on phones the height and radius follow the screen width). */
+.session {
+  min-height: 38px;
+  border-radius: 2px;
+  background: var(--rc-session);
+  color: var(--rc-on-dark);
+  font-size: var(--rc-size-lg);
+  font-weight: var(--rc-weight-bold);
+}
+
+.session:hover:not(:disabled) {
+  background: var(--rc-blue-dark);
+}
+
+.session:disabled {
+  opacity: 0.3;
+}
+
+@media (max-width: 767px) {
+  .session {
+    min-height: 11.875vw;
+    border-radius: 0.625vw;
+  }
+}

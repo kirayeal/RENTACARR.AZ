@@ -1,6 +1,7 @@
 // Edits one owner profile (the name and number shown on its listings).
 import { useState, type FormEvent } from "react";
 import { normalizePhone } from "../../../shared/phone.js";
+import { PHONE_EXAMPLE } from "../../../shared/site.js";
 import { api } from "../../lib/api";
 import type { Owner, OwnerKind } from "../../lib/types";
 import { useT } from "../../i18n/i18n";
@@ -23,7 +24,7 @@ export function OwnerForm({ owner, isAdmin, onSaved }: { owner: Owner; isAdmin: 
     try {
       normalizePhone(phone);
     } catch {
-      return setError(t("Mobil nömrəni düzgün daxil edin: +994 50 123 45 67"));
+      return setError(t("Mobil nömrəni düzgün daxil edin: {example}", { example: PHONE_EXAMPLE }));
     }
     setBusy(true);
     try {
