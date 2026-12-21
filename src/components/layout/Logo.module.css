@@ -16,29 +16,19 @@
   fill: var(--rc-red);
 }
 
-.car {
+.letter {
   fill: var(--rc-on-dark);
-}
-
-.lamp {
-  fill: var(--rc-red);
 }
 
 .word {
   font-size: var(--rc-size-lg);
-  font-weight: var(--rc-weight-heavy);
-  letter-spacing: 0.01em;
+  font-weight: var(--rc-weight-bold);
+  letter-spacing: -0.01em;
   line-height: 1;
 }
 
 .tld {
   color: var(--rc-red);
-}
-
-@media (max-width: 374px) {
-  .word {
-    font-size: var(--rc-size-base);
-  }
 }
 
 .onRed {
@@ -49,14 +39,30 @@
   fill: var(--rc-on-dark);
 }
 
-.onRed .car {
+.onRed .letter {
   fill: var(--rc-red);
-}
-
-.onRed .lamp {
-  fill: var(--rc-on-dark);
 }
 
 .onRed .tld {
   color: var(--rc-on-dark);
+}
+
+/* Logo text on the red menu bar: 18px bold (Turbo.az). */
+.onRed .word {
+  font-size: var(--rc-size-xl);
+}
+
+.compact {
+  gap: 6px;
+  min-height: 44px;
+  color: var(--rc-red);
+}
+
+.compact .mark {
+  width: 24px;
+  height: 24px;
+}
+
+.compact .word {
+  font-size: var(--rc-size-logo-mobile);
 }

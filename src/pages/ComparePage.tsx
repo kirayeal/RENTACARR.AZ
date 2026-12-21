@@ -1,5 +1,4 @@
 // Up to three cars side by side: price, terms and every property in one table.
-import { useEffect } from "react";
 import { Scale, X } from "lucide-react";
 import { manat, number } from "../lib/format";
 import { Link } from "../lib/router";
@@ -11,22 +10,20 @@ import { useListingText } from "../components/listing/useListingText";
 import { Button, ButtonLink } from "../components/ui/Button";
 import { Empty } from "../components/ui/Empty";
 import styles from "./ComparePage.module.css";
+import { usePageMeta } from "../lib/meta";
+import { PAGES } from "../../shared/seo.js";
 
 export function ComparePage() {
-  const { t } = useListingText();
+  const { t, price } = useListingText();
   const { find, loading } = useCatalog();
   const prefs = usePrefs();
   const cars = prefs.compare.map(find).filter((item): item is Listing => Boolean(item));
 
-  useEffect(() => {
-    document.title = `${t("Müqayisə")} | RENTACARR.AZ`;
-  }, [t]);
+  usePageMeta({ title: t("Müqayisə"), description: PAGES["/muqayise"].description });
 
   const km = (value: number | null) => (value ? `${number(value)} ${t("km")}` : t("Limitsiz"));
   const rows: [string, (car: Listing) => string | number][] = [
-    [t("Gündəlik qiymət"), (car) => manat(car.price)],
-    [t("Həftəlik"), (car) => (car.weeklyPrice ? manat(car.weeklyPrice) : t("Razılaşma ilə"))],
-    [t("Aylıq"), (car) => (car.monthlyPrice ? manat(car.monthlyPrice) : t("Razılaşma ilə"))],
+    [t("Qiymət"), (car) => `${manat(price(car).amount)} / ${price(car).per}`],
     [t("Depozit"), (car) => (car.deposit ? manat(car.deposit) : t("Depozitsiz"))],
     [t("Buraxılış ili"), (car) => car.year],
     [t("Kateqoriya"), (car) => t(car.type)],

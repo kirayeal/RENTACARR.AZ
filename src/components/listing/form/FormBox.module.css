@@ -1,0 +1,44 @@
+/* Turbo.az form section: 600px box, 1px line, radius 20, 40px padding; 18px title 20px above the content;
+   fields inside 20px apart. Phone: 20px padding. */
+.box {
+  padding: 40px;
+  border: 1px solid var(--rc-line);
+  border-radius: var(--rc-radius-xl);
+  background: var(--rc-bg);
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--rc-space-4);
+  margin-bottom: 20px;
+}
+
+.title {
+  color: var(--rc-ink);
+  font-size: var(--rc-size-xl);
+  font-weight: var(--rc-weight-medium);
+  line-height: 22px;
+}
+
+.star {
+  margin-left: 7px;
+}
+
+.aside {
+  color: var(--rc-muted);
+  font-size: var(--rc-size-md);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+@media (max-width: 767px) {
+  .box {
+    padding: 20px;
+  }
+}

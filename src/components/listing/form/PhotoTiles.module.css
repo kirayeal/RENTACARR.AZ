@@ -1,0 +1,167 @@
+/* Turbo.az "Şəkillər", measured at 1440px: grey note (radius 12, 15px padding, pink 15px title, bold 14px line),
+   15px to the tiles; tiles 4 a row, 15px apart, 105px tall, grey-blue with a 1px line, radius 12; the add tile
+   has a dashed blue line; the limit line (14px medium) 19px under the tiles. */
+.photos {
+  display: flex;
+  flex-direction: column;
+}
+
+.warning {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 15px;
+  border-radius: var(--rc-radius-lg);
+  background: var(--rc-soft);
+}
+
+.warningTitle {
+  color: var(--rc-danger);
+  font-size: var(--rc-size-base);
+  line-height: 18px;
+}
+
+.warningText {
+  color: var(--rc-ink);
+  font-size: var(--rc-size-md);
+  font-weight: var(--rc-weight-medium);
+  line-height: 17px;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+  margin-top: 15px;
+  padding: 0;
+  list-style: none;
+}
+
+.tile,
+.slot {
+  position: relative;
+  height: 105px;
+}
+
+.tile {
+  overflow: hidden;
+  border: 1px solid var(--rc-line);
+  border-radius: var(--rc-radius-lg);
+  background: var(--rc-field-fill);
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cover {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  padding: 2px 6px;
+  border-radius: var(--rc-radius-sm);
+  background: var(--rc-photo-shade);
+  color: var(--rc-on-dark);
+  font-size: var(--rc-size-2xs);
+}
+
+.remove {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--rc-radius-round);
+  background: var(--rc-photo-shade);
+  color: var(--rc-on-dark);
+  cursor: pointer;
+}
+
+/* Larger touch area without a larger circle. */
+.remove::after {
+  content: "";
+  position: absolute;
+  inset: -9px;
+}
+
+.remove svg {
+  width: 14px;
+  height: 14px;
+}
+
+.example {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.exampleIcon {
+  display: grid;
+  color: var(--rc-hint);
+}
+
+.exampleIcon svg {
+  width: 40px;
+  height: 40px;
+  stroke-width: 1.2;
+}
+
+.caption {
+  color: var(--rc-muted);
+  font-size: var(--rc-size-xs);
+}
+
+.add {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+  padding: 0 10px;
+  border: 1px dashed var(--rc-blue);
+  border-radius: var(--rc-radius-lg);
+  background: var(--rc-field-fill);
+  color: var(--rc-blue);
+  font-size: var(--rc-size-sm);
+  line-height: 15px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.add:hover {
+  background: var(--rc-blue-soft);
+}
+
+.addIcon {
+  width: 26px;
+  height: 26px;
+}
+
+.addRow {
+  margin-top: 15px;
+}
+
+.limit {
+  margin-top: 19px;
+  color: var(--rc-ink);
+  font-size: var(--rc-size-md);
+  font-weight: var(--rc-weight-medium);
+  line-height: 17px;
+}
+
+@media (max-width: 479px) {
+  .tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+}

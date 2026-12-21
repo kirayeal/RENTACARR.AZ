@@ -9,8 +9,11 @@ export interface ListingDetails {
   model: string;
   name: string;
   year: number;
+  /** Daily price; for a monthly listing, its daily share (monthly ÷ 30) used for sorting. */
   price: number;
-  weeklyPrice: number | null;
+  /** "month": the listing is priced per month (monthlyPrice). Old listings have no period: per day. */
+  period?: "day" | "month";
+  /** Not offered any more; old listings may still carry it. */
   monthlyPrice: number | null;
   city: string;
   type: string;
@@ -23,6 +26,10 @@ export interface ListingDetails {
   experience: number | null;
   description: string;
   terms: string;
+  /** Body colour, one of COLORS (shared/catalog.js); empty or missing when not given. */
+  color?: string;
+  /** Items from EQUIPMENT (shared/catalog.js). */
+  equipment?: string[];
   image: string;
   images: string[];
 }

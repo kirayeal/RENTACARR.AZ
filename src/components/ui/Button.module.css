@@ -8,7 +8,7 @@
   border: 1px solid transparent;
   border-radius: var(--rc-radius);
   font-size: var(--rc-size-base);
-  font-weight: var(--rc-weight-medium);
+  font-weight: var(--rc-weight-regular);
   line-height: 1.2;
   white-space: nowrap;
   text-align: center;
@@ -87,38 +87,107 @@
   background: var(--rc-red-soft);
 }
 
-.whatsapp {
-  background: var(--rc-whatsapp);
+/* Pay button of the payment windows (Turbo.az: 50px, 16px 500, blue). */
+.pay {
+  min-height: 50px;
+  background: var(--rc-blue);
   color: var(--rc-on-dark);
+  font-size: var(--rc-size-lg);
+  font-weight: var(--rc-weight-medium);
 }
 
-.whatsapp:hover:not(:disabled) {
-  filter: brightness(0.94);
+.pay:hover:not(:disabled) {
+  background: var(--rc-blue-dark);
 }
 
-.dark {
-  background: var(--rc-ink);
+.pay:disabled {
+  background: var(--rc-blue-disabled);
+  opacity: 1;
+}
+
+/* On phones and tablets Turbo.az sets the pay button 1px smaller. */
+@media (max-width: 1023px) {
+  .pay {
+    font-size: var(--rc-size-base);
+  }
+}
+
+/* Balance top-up button of the cabinet (Turbo.az: blue, 15px, padding 16px 36px, radius 7). */
+.topUp {
+  padding: 16px 36px;
+  background: var(--rc-blue);
   color: var(--rc-on-dark);
+  font-size: var(--rc-size-base);
 }
 
-.dark:hover:not(:disabled) {
-  background: var(--rc-text);
+.topUp:hover:not(:disabled) {
+  background: var(--rc-blue-dark);
 }
 
-.call {
-  background: var(--rc-green);
+/* Sign-in / register button (Turbo.az: full width, 16px bold white on blue, radius 2, 38px; on phones the height and radius follow the screen width). */
+.session {
+  min-height: 38px;
+  border-radius: 2px;
+  background: var(--rc-session);
   color: var(--rc-on-dark);
+  font-size: var(--rc-size-lg);
+  font-weight: var(--rc-weight-bold);
 }
 
-.call:hover:not(:disabled) {
-  background: var(--rc-green-dark);
+.session:hover:not(:disabled) {
+  background: var(--rc-blue-dark);
 }
 
-.message {
+.session:disabled {
+  opacity: 0.3;
+}
+
+@media (max-width: 767px) {
+  .session {
+    min-height: 11.875vw;
+    border-radius: 0.625vw;
+  }
+}
+
+/* The two choices of the sign-in window (Turbo.az: 60px tall, radius 3, 15px bold).
+   "auth" is filled blue; "authAlt" is a blue outline. */
+.auth,
+.authAlt {
+  min-height: 60px;
+  border-radius: 3px;
+  font-size: var(--rc-size-base);
+  font-weight: var(--rc-weight-bold);
+}
+
+.auth {
   background: var(--rc-blue);
   color: var(--rc-on-dark);
 }
 
-.message:hover:not(:disabled) {
+.auth:hover:not(:disabled) {
+  background: var(--rc-blue-dark);
+}
+
+.authAlt {
+  border-color: var(--rc-auth-alt);
+  background: var(--rc-bg);
+  color: var(--rc-auth-alt);
+}
+
+.authAlt:hover:not(:disabled) {
+  background: var(--rc-blue-soft);
+}
+
+/* Main button of the listing form (Turbo.az "Davam et"): 54px, radius 12, blue, 16px bold white. */
+.form {
+  min-height: 54px;
+  border-radius: var(--rc-radius-lg);
+  background: var(--rc-blue);
+  color: var(--rc-on-dark);
+  font-size: var(--rc-size-lg);
+  font-weight: var(--rc-weight-bold);
+}
+
+.form:hover:not(:disabled) {
   background: var(--rc-blue-dark);
 }

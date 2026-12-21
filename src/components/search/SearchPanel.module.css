@@ -3,17 +3,24 @@
   min/max pairs joined into one box, on/off chips, and a footer row with the red button.
 */
 .panel {
-  padding: var(--rc-space-8) 0 var(--rc-space-5);
+  padding: 30px 0 21px;
 }
 
 .grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--rc-space-3) var(--rc-space-5);
+  gap: 10px;
 }
 
-.cell {
+.cell,
+.wide {
   min-width: 0;
+}
+
+/* Desktop: these wrappers add no box; their fields sit straight in the 4-column grid. */
+.duo,
+.extra {
+  display: contents;
 }
 
 .hidden {
@@ -32,7 +39,7 @@
   height: var(--rc-control);
   padding: 0 var(--rc-space-3);
   background: var(--rc-bg);
-  border: 1px solid var(--rc-line);
+  border: 1px solid var(--rc-field-border);
   border-radius: var(--rc-radius);
   color: var(--rc-text);
   font-size: var(--rc-size-base);
@@ -45,7 +52,7 @@
 
 .input:hover,
 .select:hover {
-  border-color: var(--rc-line-strong);
+  border-color: var(--rc-field-border-hover);
 }
 
 .input:focus,
@@ -58,7 +65,7 @@
 .select {
   appearance: none;
   padding-right: 36px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%238d93a5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%238d94ad' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   background-position: calc(100% - 10px) 50%;
   background-size: 20px 20px;
   background-repeat: no-repeat;
@@ -99,7 +106,7 @@
   height: var(--rc-control);
   padding: 0 var(--rc-space-3);
   background: var(--rc-bg);
-  border: 1px solid var(--rc-line);
+  border: 1px solid var(--rc-field-border);
   border-radius: var(--rc-radius);
   color: var(--rc-text);
   font-size: var(--rc-size-base);
@@ -108,7 +115,7 @@
 }
 
 .toggle:hover {
-  border-color: var(--rc-line-strong);
+  border-color: var(--rc-field-border-hover);
 }
 
 .toggleOn,
@@ -124,7 +131,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--rc-space-3) var(--rc-space-5);
-  margin-top: var(--rc-space-4);
+  margin-top: 15px;
 }
 
 .today {
@@ -149,35 +156,35 @@
 .tools {
   display: flex;
   align-items: center;
-  gap: var(--rc-space-8);
+  gap: 15px;
   margin-left: auto;
 }
 
 .reset {
+  padding: 15px 10px;
+  border-radius: var(--rc-radius);
   color: var(--rc-muted);
   font-size: var(--rc-size-base);
+  line-height: 18px;
 }
 
-.reset:hover:not(:disabled) {
+.reset:hover {
   color: var(--rc-text);
-}
-
-.reset:disabled {
-  opacity: 0.5;
-  cursor: default;
 }
 
 .more {
   display: inline-flex;
   align-items: center;
-  gap: var(--rc-space-2);
+  gap: 5px;
+  padding: 0 16px 0 10px;
   color: var(--rc-red);
   font-size: var(--rc-size-base);
 }
 
+/* Turbo.az's chevron: 15 × 8 visible, about 2px thick. */
 .more svg {
-  width: 20px;
-  height: 20px;
+  width: 26px;
+  height: 26px;
 }
 
 .count {
@@ -196,9 +203,8 @@
   align-items: center;
   justify-content: center;
   gap: var(--rc-space-2);
-  min-width: 176px;
   height: var(--rc-control);
-  padding: 0 var(--rc-space-5);
+  padding: 0 40px;
   background: var(--rc-red);
   border-radius: var(--rc-radius);
   color: var(--rc-on-dark);
@@ -210,53 +216,94 @@
   background: var(--rc-red-dark);
 }
 
-.total {
-  min-width: 24px;
-  padding: 0 6px;
-  border-radius: var(--rc-radius-round);
-  background: var(--rc-on-red-muted);
-  color: var(--rc-red);
-  font-size: var(--rc-size-sm);
-  line-height: 20px;
-}
-
-@media (max-width: 899px) {
+/*
+  Phones and tablets: Turbo.az's short search. Brand and model share the first row, then city and price,
+  as one white list of 54px rows with 1px dividers (the grid's background shows through 1px gaps).
+  The other fields open with "Daha çox filtr".
+*/
+@media (max-width: 1023px) {
   .panel {
-    padding: var(--rc-space-5) 0 var(--rc-space-4);
+    padding: 8px 0 15px;
   }
 
   .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--rc-space-3);
-  }
-
-  .tools {
-    gap: var(--rc-space-5);
-  }
-}
-
-@media (max-width: 559px) {
-  .grid {
+    --rc-control: 54px;
+    --rc-radius: 0;
+    --rc-field-border: transparent;
+    --rc-field-border-hover: transparent;
     grid-template-columns: minmax(0, 1fr);
+    gap: 1px;
+    overflow: hidden;
+    background: var(--rc-line);
+    border: 1px solid var(--rc-line);
+    border-radius: 7px;
+  }
+
+  .duo {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+  }
+
+  .extra {
+    display: none;
+  }
+
+  .extraOpen {
+    display: contents;
+  }
+
+  .input,
+  .select,
+  .toggle {
+    padding-left: 15px;
+    font-size: var(--rc-size-lg);
+  }
+
+  .toggles {
+    gap: 1px;
+  }
+
+  .joinEnd {
+    margin-left: 1px;
   }
 
   .footer {
     flex-direction: column;
     align-items: stretch;
+    margin-top: 15px;
   }
 
   .today {
+    order: 1;
     flex-direction: row;
     gap: var(--rc-space-1);
+    font-size: var(--rc-size-md);
+  }
+
+  .todayLink {
+    font-size: var(--rc-size-md);
   }
 
   .tools {
     flex-wrap: wrap;
     justify-content: space-between;
+    gap: 15px 10px;
     margin-left: 0;
   }
 
   .submit {
+    order: -1;
     width: 100%;
+    height: 50px;
+  }
+
+  /* Turbo.az's round "full search" pill. */
+  .more {
+    padding: 13px 15px;
+    border-radius: 21px;
+    background: var(--rc-bg);
+    box-shadow: var(--rc-shadow-pill);
+    color: var(--rc-text);
   }
 }

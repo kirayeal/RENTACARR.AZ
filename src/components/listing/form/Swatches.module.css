@@ -1,0 +1,31 @@
+/* Turbo.az "Rəng": 48px circles, 10px apart; light colours get a thin line so they show on white. */
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.swatch {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--rc-radius-round);
+  background: var(--swatch);
+  box-shadow: inset 0 0 0 1px var(--rc-line);
+  cursor: pointer;
+}
+
+.swatch:has(.input:checked) {
+  box-shadow: 0 0 0 2px var(--rc-bg), 0 0 0 4px var(--rc-blue);
+}
+
+.swatch:has(.input:focus-visible) {
+  outline: 2px solid var(--rc-blue);
+  outline-offset: 3px;
+}
+
+.input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}

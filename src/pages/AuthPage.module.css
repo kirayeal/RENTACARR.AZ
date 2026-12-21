@@ -1,46 +1,84 @@
-.page {
-  padding-top: var(--rc-space-8);
-  padding-bottom: var(--rc-space-10);
-}
-
-.card {
+/* Sign-in window, measured on Turbo.az (1440×813): the whole screen in the page grey, a 405px white box
+   in the middle (line, radius 3, soft shadow, padding 40) with the logo, a grey line and two 60px buttons,
+   a 35px close circle top right, and the terms line at the bottom.
+   Phone: the box loses its frame and fills the width. */
+.screen {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: var(--rc-space-4);
-  max-width: 440px;
-  margin: 0 auto;
-  padding: var(--rc-space-6) var(--rc-space-5);
-  border: 1px solid var(--rc-line);
-  border-radius: var(--rc-radius);
-  background: var(--rc-bg);
+  align-items: center;
+  justify-content: center;
+  min-height: 100dvh;
+  padding: 100px var(--rc-space-4);
+  background: var(--rc-page);
 }
 
-.tabs {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  border-bottom: 1px solid var(--rc-line);
+.close {
+  position: absolute;
+  top: 60px;
+  right: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 35px;
+  height: 35px;
+  border: 1px solid var(--rc-auth-close);
+  border-radius: 50%;
+  color: var(--rc-auth-close);
 }
 
-.tab,
-.tabActive {
-  min-height: var(--rc-control);
-  border: 0;
-  border-bottom: 2px solid transparent;
-  background: none;
-  color: var(--rc-muted);
-  font: inherit;
-  font-size: var(--rc-size-base);
-  font-weight: var(--rc-weight-medium);
-  cursor: pointer;
-}
-
-.tabActive {
-  border-bottom-color: var(--rc-red);
+.close:hover {
+  border-color: var(--rc-ink);
   color: var(--rc-ink);
 }
 
+.closeIcon {
+  width: 18px;
+  height: 18px;
+}
+
+.card {
+  width: 100%;
+  max-width: 405px;
+  padding: 40px;
+  border: 1px solid var(--rc-line);
+  border-radius: 3px;
+  background: var(--rc-bg);
+  box-shadow: var(--rc-shadow-auth);
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 23px;
+  text-align: center;
+}
+
+/* No top margin: the logo link's own 48px touch box already leaves Turbo's gap above the line. */
+.promo {
+  color: var(--rc-auth-hint);
+  font-size: var(--rc-size-lg);
+  line-height: 20px;
+}
+
+.choices,
+.body,
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rc-space-4);
+}
+
+.choices {
+  gap: 15px;
+}
+
 .title {
-  font-size: var(--rc-size-2xl);
+  color: var(--rc-ink);
+  font-size: var(--rc-size-xl);
+  font-weight: var(--rc-weight-bold);
+  line-height: 22px;
 }
 
 .lead {
@@ -55,12 +93,6 @@
   font-size: var(--rc-size-md);
 }
 
-.form {
-  display: flex;
-  flex-direction: column;
-  gap: var(--rc-space-4);
-}
-
 .error {
   padding: var(--rc-space-3);
   border-radius: var(--rc-radius-sm);
@@ -71,7 +103,9 @@
 
 .links {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
+  gap: var(--rc-space-2);
 }
 
 .links:empty {
@@ -91,8 +125,44 @@
   text-decoration: underline;
 }
 
-.small {
-  color: var(--rc-hint);
-  font-size: var(--rc-size-xs);
+.terms {
+  position: absolute;
+  right: var(--rc-space-4);
+  bottom: 42px;
+  left: var(--rc-space-4);
+  color: var(--rc-auth-hint);
+  font-size: var(--rc-size-md);
   text-align: center;
+}
+
+.termsLink {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.termsLink:hover {
+  color: var(--rc-ink);
+}
+
+@media (max-width: 767px) {
+  .screen {
+    justify-content: flex-start;
+    padding: 70px var(--rc-space-4) 110px;
+    background: var(--rc-bg);
+  }
+
+  .close {
+    top: 15px;
+    right: 15px;
+  }
+
+  .card {
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .terms {
+    bottom: 30px;
+  }
 }

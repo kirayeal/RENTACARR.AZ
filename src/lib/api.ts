@@ -45,4 +45,8 @@ export const api = {
   saveProfile: (input: { name: string; phone: string; kind: string }) =>
     request<{ profile: Profile }>("POST", "/api/profile", input),
   workspace: () => request<Workspace>("GET", "/api/workspace"),
+
+  /** Always fails while no payment provider is connected (402 "Ödəniş alınmadı"). */
+  pay: (order: { kind: "service"; serviceId: string; option: number; listingId: string; method: string } | { kind: "topUp"; amount: number; method: string }) =>
+    request<{ redirectUrl: string }>("POST", "/api/payments", order),
 };

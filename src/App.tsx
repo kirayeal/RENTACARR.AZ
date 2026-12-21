@@ -1,6 +1,5 @@
 // The whole site: shared state, the frame (top bar, header, footer, phone tab bar) and the page for the current address.
-import { useEffect } from "react";
-import { RouterProvider, useLocation, useRoute, type Route } from "./lib/router";
+import { RouterProvider, useRoute, type Route } from "./lib/router";
 import { SessionProvider } from "./state/session";
 import { PrefsProvider } from "./state/prefs";
 import { CatalogProvider } from "./state/catalog";
@@ -19,9 +18,9 @@ import { ComparePage } from "./pages/ComparePage";
 import { CompaniesPage } from "./pages/CompaniesPage";
 import { CompanyPage } from "./pages/CompanyPage";
 import { InfoPage } from "./pages/InfoPage";
+import { ServicesPage } from "./pages/ServicesPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 
-const DEFAULT_TITLE = "RENTACARR.AZ — Avtomobil kirayəsi";
 
 function Page({ route }: { route: Route }) {
   switch (route.page) {
@@ -45,6 +44,8 @@ function Page({ route }: { route: Route }) {
       return <CompaniesPage />;
     case "company":
       return <CompanyPage key={route.id} id={route.id} />;
+    case "services":
+      return <ServicesPage />;
     case "info":
       return <InfoPage topic={route.topic} />;
     default:
@@ -52,27 +53,24 @@ function Page({ route }: { route: Route }) {
   }
 }
 
+/** Every page sits between the site header and footer, except the sign-in window,
+    which (like Turbo.az) fills the whole screen on its own. */
 function Frame() {
   const route = useRoute();
-  const { pathname } = useLocation();
-
-  // Pages that set their own title do so after this; every other page gets the default.
-  useEffect(() => {
-    document.title = DEFAULT_TITLE;
-  }, [pathname]);
+  const bare = route.page === "login";
 
   return (
     <>
       <a href="#main" className="skip-link">
         Əsas məzmuna keç
       </a>
-      <TopBar />
-      <Header />
+      {!bare && <TopBar />}
+      {!bare && <Header />}
       <main id="main">
         <Page route={route} />
       </main>
-      <Footer />
-      <TabBar />
+      {!bare && <Footer />}
+      {!bare && <TabBar />}
     </>
   );
 }

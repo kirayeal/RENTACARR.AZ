@@ -2,9 +2,11 @@
 //
 //   npm run dev                       uses DATABASE_URL from .env.local (careful: that may be the live database)
 //   npm run dev -- --local-db         a local database in .local-db/ (nothing touches the live data)
+//   npm run dev -- --local-db --sample  … plus one sample listing with 6 photos (for scripts/check-design.mjs)
 //   npm run dev -- --port 4000
 import { createServer } from "node:http";
 import { randomBytes } from "node:crypto";
+import { readdir } from "node:fs/promises";
 import { createServer as createVite, loadEnv } from "vite";
 
 Object.assign(process.env, loadEnv("development", process.cwd(), ""));
@@ -17,8 +19,9 @@ const option = (name, fallback) => {
 /** @type {(() => Promise<any>) | undefined} */
 let getDb;
 if (flag("--local-db")) {
-  const { createLocalDb } = await import("./local-db.mjs");
+  const { createLocalDb, addSampleListing } = await import("./local-db.mjs");
   const sql = await createLocalDb(option("--db-dir", ".local-db"));
+  if (flag("--sample")) await addSampleListing(sql);
   getDb = async () => sql;
   process.env.DATABASE_URL = "local-pglite";
   // A throwaway secret for this run only; sessions end when the server restarts.
@@ -26,7 +29,8 @@ if (flag("--local-db")) {
   console.log("Local database: .local-db/ (the live database is not used)");
 }
 
-const names = ["auth", "account", "listings", "owners", "profile", "workspace"];
+// Every file in api/ is one endpoint, as on Vercel: api/payments.js answers /api/payments.
+const names = (await readdir(new URL("../api/", import.meta.url))).filter((file) => file.endsWith(".js")).map((file) => file.slice(0, -3));
 /** @type {Record<string, (req: any, res: any) => Promise<void>>} */
 const handlers = {};
 for (const name of names) {

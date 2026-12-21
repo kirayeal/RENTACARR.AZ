@@ -20,6 +20,7 @@ import { Dialog } from "../components/ui/Dialog";
 import { Empty } from "../components/ui/Empty";
 import { SelectField, TextField } from "../components/ui/Field";
 import styles from "./AdminPage.module.css";
+import { usePageMeta } from "../lib/meta";
 
 export function AdminPage({ section }: { section: AdminSection }) {
   const t = useT();
@@ -31,9 +32,7 @@ export function AdminPage({ section }: { section: AdminSection }) {
   const [busy, setBusy] = useState("");
   const [deleting, setDeleting] = useState<Listing | null>(null);
 
-  useEffect(() => {
-    document.title = `${t("İdarəetmə paneli")} | RENTACARR.AZ`;
-  }, [t]);
+  usePageMeta({ title: t("İdarəetmə paneli"), noindex: true });
 
   useEffect(() => {
     if (ready && !user) navigate(`/giris?next=${encodeURIComponent(`/admin/${section}`)}`, { replace: true });
@@ -101,7 +100,7 @@ export function AdminPage({ section }: { section: AdminSection }) {
         </ButtonLink>
       </div>
       <div className={styles.layout}>
-        <SideNav label={t("Panel bölmələri")} items={nav.map((item) => ({ to: `/admin/${item.section}`, label: item.label, icon: item.icon, count: item.count, active: item.section === section }))} />
+        <SideNav label={t("Panel bölmələri")} items={nav.map((item) => ({ to: `/admin/${item.section}`, label: item.label, icon: item.icon, count: item.count, active: item.section === section }))} layout="column" />
         <section className={styles.content}>
           {error ? (
             <Empty title={t("Məlumatı yükləmək olmadı")} text={error} action={<Button onClick={load}>{t("Yenidən yoxla")}</Button>} />

@@ -1,4 +1,9 @@
-/* Turbo.az-style card: white, rounded, photo on top, then bold price, name, specs and grey place. */
+/*
+  Listing card, sizes measured from Turbo.az.
+  Computers: 229 × 268.75, photo 170.75 tall, 10px text block: price 18/17 bold, name 16/19, specs 15/23, place 14/17
+  (text lines start 12, 32, 54 and 74px below the photo, as on Turbo.az).
+  Phones and tablets: name and specs 14px, place 12px.
+*/
 .card {
   position: relative;
   display: flex;
@@ -8,16 +13,11 @@
   background: var(--rc-bg);
   border-radius: var(--rc-radius);
   box-shadow: var(--rc-shadow);
-  transition: box-shadow var(--rc-ease);
-}
-
-.card:hover {
-  box-shadow: var(--rc-shadow-strong);
 }
 
 .photo {
   position: relative;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 229 / 170.75;
   overflow: hidden;
   background: var(--rc-soft-2);
 }
@@ -30,43 +30,28 @@
 
 .flags {
   position: absolute;
-  bottom: var(--rc-space-2);
-  left: var(--rc-space-2);
+  bottom: 10px;
+  left: 10px;
   display: flex;
   flex-wrap: wrap;
-  gap: var(--rc-space-1);
+  gap: 5px;
   pointer-events: none;
 }
 
 .marks {
   position: absolute;
-  right: var(--rc-space-2);
-  bottom: var(--rc-space-2);
+  right: 10px;
+  bottom: 10px;
   display: flex;
-  gap: 2px;
-  padding: 3px 4px;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 45px;
+  height: 23px;
+  padding: 0 5px;
   background: var(--rc-bg);
   border-radius: var(--rc-radius-sm);
   pointer-events: none;
-}
-
-.crown,
-.gem {
-  display: flex;
-}
-
-.crown svg,
-.gem svg {
-  width: 16px;
-  height: 16px;
-}
-
-.crown {
-  color: var(--rc-gold);
-}
-
-.gem {
-  color: var(--rc-red);
 }
 
 .favorite {
@@ -75,22 +60,22 @@
   top: 0;
   right: 0;
   display: flex;
-  align-items: center;
-  justify-content: center;
+  align-items: flex-start;
+  justify-content: flex-end;
   width: var(--rc-control);
   height: var(--rc-control);
+  padding: 10px 10px 0 0;
   color: var(--rc-on-dark);
-  filter: drop-shadow(0 1px 2px var(--rc-photo-shade));
 }
 
 .favorite svg {
-  width: 26px;
-  height: 26px;
-  stroke-width: 1.6;
+  width: 25px;
+  height: 22px;
+  fill: var(--rc-heart-fill);
+  stroke-width: 2;
 }
 
-.favoriteOn,
-.favoriteOn:hover {
+.favoriteOn {
   color: var(--rc-red);
 }
 
@@ -101,14 +86,16 @@
 .body {
   display: flex;
   flex-direction: column;
-  padding: var(--rc-space-2) var(--rc-space-3) var(--rc-space-3);
+  min-height: 98px;
+  padding: 10px;
 }
 
 .price {
+  margin-bottom: 1px;
   color: var(--rc-ink);
   font-size: var(--rc-size-xl);
   font-weight: var(--rc-weight-bold);
-  line-height: 1.3;
+  line-height: 17px;
 }
 
 .per {
@@ -120,7 +107,7 @@
 .title {
   font-size: var(--rc-size-lg);
   font-weight: var(--rc-weight-medium);
-  line-height: 1.3;
+  line-height: 19px;
 }
 
 .link {
@@ -156,32 +143,45 @@
 }
 
 .specs {
-  margin-top: 2px;
   color: var(--rc-text);
   font-size: var(--rc-size-base);
+  line-height: 23px;
 }
 
 .place {
-  margin-top: 2px;
   color: var(--rc-muted);
   font-size: var(--rc-size-md);
+  line-height: 17px;
 }
 
-@media (max-width: 559px) {
+@media (max-width: 1023px) {
   .body {
-    padding: var(--rc-space-2);
+    min-height: 0;
   }
 
-  .price {
-    font-size: var(--rc-size-lg);
-  }
-
+  .price,
   .title,
+  .specs {
+    margin-bottom: 2px;
+  }
+
+  .title {
+    font-size: var(--rc-size-md);
+    line-height: 17px;
+  }
+
   .specs {
     font-size: var(--rc-size-md);
   }
 
   .place {
-    font-size: var(--rc-size-sm);
+    font-size: var(--rc-size-xs);
+    line-height: 14px;
+  }
+
+  .marks {
+    min-width: 0;
+    height: auto;
+    padding: 4px 5px;
   }
 }

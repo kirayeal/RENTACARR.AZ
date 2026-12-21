@@ -1,0 +1,124 @@
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.amounts {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.caption {
+  width: 100%;
+  padding: 0;
+  color: var(--rc-muted);
+  font-size: var(--rc-size-xs);
+  line-height: 34px;
+  text-align: center;
+}
+
+/* Turbo.az's top-up amounts: square-cornered white boxes in a row; the chosen one gets a blue border, text and tint. */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  position: relative;
+  cursor: pointer;
+}
+
+.chipInput {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.chipText {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 10px;
+  border: 1px solid var(--rc-chip-line);
+  border-radius: 2px;
+  background: var(--rc-bg);
+  color: var(--rc-chip-ink);
+  font-size: var(--rc-size-lg);
+  line-height: 1;
+}
+
+.chip:hover .chipText,
+.chipInput:checked + .chipText {
+  border-color: var(--rc-th);
+  background: var(--rc-blue-soft);
+  color: var(--rc-th);
+}
+
+.chipInput:focus-visible + .chipText {
+  outline: 2px solid var(--rc-th);
+  outline-offset: 2px;
+}
+
+.own {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 15px;
+  color: var(--rc-text);
+  font-size: var(--rc-size-base);
+}
+
+.ownLabel {
+  flex: 1;
+}
+
+/* Own amount: a 155px box drawn like the amount buttons (Turbo.az). */
+.ownField {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: 155px;
+  height: 42px;
+  padding: 0 10px;
+  border: 1px solid var(--rc-chip-line);
+  border-radius: 2px;
+  background: var(--rc-bg);
+}
+
+.ownField:focus-within {
+  border-color: var(--rc-th);
+}
+
+.ownInput {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--rc-text);
+  font: inherit;
+  font-size: var(--rc-size-lg);
+  text-align: right;
+}
+
+.ownUnit {
+  color: var(--rc-muted);
+}
+
+.error {
+  margin-top: 8px;
+  color: var(--rc-danger);
+  font-size: var(--rc-size-md);
+}
+
+.foot {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}

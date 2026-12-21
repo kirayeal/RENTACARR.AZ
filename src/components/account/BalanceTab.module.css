@@ -1,0 +1,143 @@
+.balance {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.title {
+  color: var(--rc-ink);
+  font-size: var(--rc-size-xl);
+  font-weight: var(--rc-weight-medium);
+}
+
+/* Turbo.az balance tiles: 230 × 176, padding 15, thin border, 24px bold figure, 12px note, blue top-up button. */
+.tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 230px;
+  min-height: 176px;
+  padding: 15px;
+  border: 1px solid var(--rc-line);
+  border-radius: var(--rc-radius);
+  background: var(--rc-bg);
+}
+
+.label {
+  margin-bottom: 15px;
+  color: var(--rc-ink);
+  font-size: var(--rc-size-lg);
+  font-weight: var(--rc-weight-medium);
+  line-height: 20px;
+}
+
+.value {
+  color: var(--rc-ink);
+  font-size: var(--rc-size-title);
+  font-weight: var(--rc-weight-bold);
+  line-height: 29px;
+}
+
+.hint {
+  margin-top: 10px;
+  color: var(--rc-muted);
+  font-size: var(--rc-size-xs);
+  line-height: 15px;
+}
+
+.topUp {
+  margin-top: 21px;
+}
+
+.subtitle {
+  margin-top: 10px;
+  color: var(--rc-ink);
+  font-size: var(--rc-size-lg);
+  font-weight: var(--rc-weight-medium);
+}
+
+/* Turbo.az transactions table: framed card, blue uppercase 12px headings on a pale header row. */
+.tableWrap {
+  overflow-x: auto;
+  border: 1px solid var(--rc-table-frame);
+  border-radius: var(--rc-radius);
+  box-shadow: var(--rc-shadow-table);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.th {
+  padding: 20px;
+  border-bottom: 1px solid var(--rc-table-head-line);
+  background: var(--rc-table-head);
+  color: var(--rc-th);
+  font-size: var(--rc-size-xs);
+  font-weight: var(--rc-weight-medium);
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.td {
+  padding: 20px;
+  border-bottom: 1px solid var(--rc-table-line);
+  color: var(--rc-ink);
+  font-size: var(--rc-size-base);
+  line-height: 1.2;
+}
+
+.failed {
+  color: var(--rc-red);
+}
+
+/* Phones and tablets: tiles stack full width on the soft background; 15px caption, 18px figures, full-width button. */
+@media (max-width: 1023px) {
+  .tiles {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .tile {
+    width: 100%;
+    min-height: 0;
+    border: 0;
+    background: var(--rc-soft);
+  }
+
+  .label {
+    margin-bottom: 0;
+    font-size: var(--rc-size-base);
+    font-weight: var(--rc-weight-regular);
+    line-height: 18px;
+  }
+
+  .value {
+    margin-top: 15px;
+    font-size: var(--rc-size-xl);
+    font-weight: var(--rc-weight-medium);
+    line-height: 22px;
+  }
+
+  .hint {
+    margin-top: 5px;
+  }
+
+  .topUp {
+    align-self: stretch;
+    margin-top: 15px;
+  }
+
+  .th,
+  .td {
+    padding: 15px 10px;
+  }
+}

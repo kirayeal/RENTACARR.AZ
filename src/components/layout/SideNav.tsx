@@ -1,4 +1,6 @@
-// The section menu of the cabinet and the admin panel: a column on computers, a scrolling row on phones.
+// The section menu of the cabinet and the admin panel, measured on Turbo.az's cabinet.
+// Phone and tablet: a scrolling row of round icons with a caption under each.
+// Computer: "bar" is Turbo's white menu bar above the content (cabinet); "column" is a menu beside it (admin).
 import type { ReactNode } from "react";
 import { Link } from "../../lib/router";
 import styles from "./SideNav.module.css";
@@ -11,9 +13,9 @@ export interface SideNavItem {
   active: boolean;
 }
 
-export function SideNav({ label, items, footer }: { label: string; items: SideNavItem[]; footer?: ReactNode }) {
+export function SideNav({ label, items, layout }: { label: string; items: SideNavItem[]; layout: "bar" | "column" }) {
   return (
-    <nav className={styles.nav} aria-label={label}>
+    <nav className={layout === "bar" ? styles.bar : styles.column} aria-label={label}>
       <ul className={styles.list}>
         {items.map((item) => (
           <li key={item.to}>
@@ -25,7 +27,6 @@ export function SideNav({ label, items, footer }: { label: string; items: SideNa
           </li>
         ))}
       </ul>
-      {footer && <div className={styles.footer}>{footer}</div>}
     </nav>
   );
 }

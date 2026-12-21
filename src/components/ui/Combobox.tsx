@@ -73,6 +73,11 @@ export function Combobox({ label, value, options, onChange, allLabel, placeholde
     <div className={styles.wrap} ref={wrap}>
       <label className={hideLabel ? styles.hiddenLabel : styles.label} htmlFor={id}>
         {label}
+        {required && (
+          <span className={styles.required} aria-hidden="true">
+            {" *"}
+          </span>
+        )}
       </label>
       <div className={styles.box}>
         <input

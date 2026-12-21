@@ -29,7 +29,7 @@
   min-height: var(--rc-control);
   padding: 0 var(--rc-space-3);
   background: var(--rc-bg);
-  border: 1px solid var(--rc-line);
+  border: 1px solid var(--rc-field-border);
   border-radius: var(--rc-radius);
   color: var(--rc-text);
   font-size: var(--rc-size-base);
@@ -41,7 +41,7 @@
 }
 
 .control:hover {
-  border-color: var(--rc-line-strong);
+  border-color: var(--rc-field-border-hover);
 }
 
 .control:focus {
@@ -54,18 +54,50 @@
   color: var(--rc-muted);
 }
 
-.withSuffix {
-  padding-right: 40px;
+/* Label inside the box (Turbo.az form style). */
+.floating,
+.floatingFixed {
+  border-radius: var(--rc-radius-lg);
 }
 
-.suffix {
+.floating {
+  padding-top: 18px;
+  padding-bottom: 4px;
+}
+
+.floating::placeholder {
+  color: transparent;
+}
+
+.floating:focus::placeholder {
+  color: var(--rc-hint);
+}
+
+.floatingFixed {
+  padding-top: 18px;
+}
+
+.floatLabel {
   position: absolute;
   top: 50%;
-  right: var(--rc-space-3);
+  left: var(--rc-space-3);
+  right: 40px;
+  overflow: hidden;
   transform: translateY(-50%);
   color: var(--rc-muted);
-  font-size: var(--rc-size-md);
+  font-size: var(--rc-size-base);
+  white-space: nowrap;
+  text-overflow: ellipsis;
   pointer-events: none;
+  transition: top var(--rc-ease), font-size var(--rc-ease), transform var(--rc-ease);
+}
+
+.floating:focus + .floatLabel,
+.floating:not(:placeholder-shown) + .floatLabel,
+.floatingFixed + .floatLabel {
+  top: 6px;
+  transform: none;
+  font-size: var(--rc-size-2xs);
 }
 
 .select {
@@ -76,13 +108,6 @@
   background-size: 20px 20px;
   background-repeat: no-repeat;
   text-overflow: ellipsis;
-}
-
-.textarea {
-  min-height: 132px;
-  padding: var(--rc-space-3);
-  resize: vertical;
-  line-height: var(--rc-leading);
 }
 
 .invalid {
@@ -99,28 +124,7 @@
   font-size: var(--rc-size-sm);
 }
 
-.check {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--rc-space-2);
-  min-height: var(--rc-control);
-  color: var(--rc-text);
-  font-size: var(--rc-size-base);
-  cursor: pointer;
-}
-
-.checkInput {
-  flex: none;
-  width: 18px;
-  height: 18px;
-  margin: 0;
-  accent-color: var(--rc-red);
-}
-
 .segmented {
-  margin: 0;
-  padding: 0;
-  border: 0;
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -130,7 +134,7 @@
 .segments {
   display: flex;
   background: var(--rc-bg);
-  border: 1px solid var(--rc-line);
+  border: 1px solid var(--rc-field-border);
   border-radius: var(--rc-radius);
   overflow: hidden;
 }
@@ -141,7 +145,7 @@
 }
 
 .segment + .segment {
-  border-left: 1px solid var(--rc-line);
+  border-left: 1px solid var(--rc-field-border);
 }
 
 .segmentInput {
@@ -171,4 +175,8 @@
 
 .segmentInput:focus-visible + .segmentText {
   box-shadow: inset var(--rc-focus);
+}
+
+.required {
+  color: var(--rc-red);
 }

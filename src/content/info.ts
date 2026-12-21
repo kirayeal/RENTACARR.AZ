@@ -19,7 +19,7 @@ export const INFO: Record<InfoTopic, Record<Lang, InfoText>> = {
           title: "Kirayə götürən üçün",
           points: [
             "Marka, şəhər, qiymət, il və digər filtrlərlə uyğun avtomobili tapın.",
-            "Elan səhifəsində günlük, həftəlik və aylıq qiyməti, depoziti və yürüş limitini görün.",
+            "Elan səhifəsində günlük və ya aylıq qiyməti, depoziti və yürüş limitini görün.",
             "«Nömrəni göstər» və ya WhatsApp ilə sahiblə birbaşa danışın. Sayt vasitəçi deyil və komissiya almır.",
             "Bəyəndiyiniz elanları seçilmişlərə əlavə edin, 3 avtomobilə qədər müqayisə edin.",
           ],
@@ -43,7 +43,7 @@ export const INFO: Record<InfoTopic, Record<Lang, InfoText>> = {
           title: "For renters",
           points: [
             "Find the right car with filters for brand, city, price, year and more.",
-            "See the daily, weekly and monthly price, the deposit and the mileage limit on the listing page.",
+            "See the daily or monthly price, the deposit and the mileage limit on the listing page.",
             "Talk to the owner directly with «Show number» or WhatsApp. The site is not a middleman and takes no commission.",
             "Save the listings you like and compare up to 3 cars.",
           ],
@@ -67,7 +67,7 @@ export const INFO: Record<InfoTopic, Record<Lang, InfoText>> = {
           title: "Для арендатора",
           points: [
             "Найдите подходящий автомобиль по марке, городу, цене, году и другим фильтрам.",
-            "На странице объявления видны цена за день, неделю и месяц, залог и лимит пробега.",
+            "На странице объявления видны цена за день или за месяц, залог и лимит пробега.",
             "Свяжитесь с владельцем напрямую через «Показать номер» или WhatsApp. Сайт не посредник и не берёт комиссию.",
             "Добавляйте понравившиеся объявления в избранное и сравнивайте до 3 автомобилей.",
           ],

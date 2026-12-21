@@ -1,15 +1,18 @@
-import type { ReactNode } from "react";
+import { Link } from "../../lib/router";
 import styles from "./SectionHeader.module.css";
 
-/** A list's title on the left ("Premium elanlar · 8"), its tools on the right. */
-export function SectionHeader({ title, count, children, id, as: Heading = "h2" }: { title: string; count?: number; children?: ReactNode; id?: string; as?: "h1" | "h2" }) {
+/** A list's title on the left ("PREMİUM ELANLAR"), and an optional "show all" link on the right. */
+export function SectionHeader({ title, id, link }: { title: string; id?: string; link?: { to: string; label: string } }) {
   return (
     <div className={styles.head}>
-      <Heading className={styles.title} id={id}>
+      <h2 className={styles.title} id={id}>
         {title}
-        {count !== undefined && <span className={styles.count}>{count}</span>}
-      </Heading>
-      {children && <div className={styles.tools}>{children}</div>}
+      </h2>
+      {link && (
+        <Link to={link.to} className={styles.link}>
+          {link.label}
+        </Link>
+      )}
     </div>
   );
 }

@@ -1,0 +1,42 @@
+/* The list under a form box (Turbo.az): 6px under the box, white, 1px line, radius 12, 44px rows with
+   16px text 15px from the left; about five rows tall before it scrolls. */
+.list {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 30;
+  max-height: 252px;
+  overflow-y: auto;
+  padding: 5px 0;
+  border: 1px solid var(--rc-line);
+  border-radius: var(--rc-radius-lg);
+  background: var(--rc-bg);
+  box-shadow: var(--rc-shadow-strong);
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 15px;
+  color: var(--rc-ink);
+  font-size: var(--rc-size-lg);
+  cursor: pointer;
+}
+
+.active {
+  background: var(--rc-soft);
+}
+
+.groupTitle {
+  padding: 10px 15px 4px;
+  color: var(--rc-muted);
+  font-size: var(--rc-size-sm);
+}
+
+.empty {
+  padding: 12px 15px;
+  color: var(--rc-muted);
+  font-size: var(--rc-size-base);
+}

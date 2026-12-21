@@ -1,126 +1,79 @@
+/* Listing form inside its card (Turbo.az at 1440px): sections 600px wide and 30px apart; inside the car section
+   the choice groups follow the boxes 35px apart; the footer sits 30px under the last section with the terms
+   text (14px grey, blue links) on the left and the 293 × 54 send button on the right. */
 .form {
   display: flex;
   flex-direction: column;
-  gap: var(--rc-space-4);
+  gap: 30px;
+  max-width: 600px;
+  margin: 0 auto;
 }
 
-.section {
+.groups {
   display: flex;
   flex-direction: column;
-  gap: var(--rc-space-4);
-  padding: var(--rc-space-5);
-  border: 1px solid var(--rc-line);
-  border-radius: var(--rc-radius);
-  background: var(--rc-bg);
+  gap: 35px;
+  padding-top: 10px;
 }
 
-.sectionTitle {
-  font-size: var(--rc-size-lg);
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--rc-space-4);
-}
-
-.full {
-  grid-column: 1 / -1;
-}
-
-.help {
-  color: var(--rc-muted);
-  font-size: var(--rc-size-sm);
-}
-
-.photoAdd {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: start;
-  gap: var(--rc-space-2);
-}
-
-.photos {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--rc-space-2);
-  padding: 0;
-  list-style: none;
-}
-
-.photo {
-  position: relative;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  border-radius: var(--rc-radius-sm);
-  background: var(--rc-soft);
-}
-
-.photoImage {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.cover {
-  position: absolute;
-  left: var(--rc-space-2);
-  bottom: var(--rc-space-2);
-  padding: 2px var(--rc-space-2);
-  border-radius: var(--rc-radius-sm);
-  background: var(--rc-photo-shade);
-  color: var(--rc-on-dark);
-  font-size: var(--rc-size-xs);
-}
-
-.remove {
-  position: absolute;
-  top: var(--rc-space-1);
-  right: var(--rc-space-1);
-  display: grid;
-  place-items: center;
-  width: var(--rc-control-sm);
-  height: var(--rc-control-sm);
+/* Text 2px under the middle of the head, as on Turbo.az. */
+.reset {
+  min-height: 44px;
+  padding: 4px 0 0;
   border: 0;
-  border-radius: var(--rc-radius-round);
-  background: var(--rc-bg);
+  background: none;
   color: var(--rc-danger);
-  box-shadow: var(--rc-shadow);
+  font-size: var(--rc-size-xl);
   cursor: pointer;
+}
+
+.reset:disabled {
+  color: var(--rc-hint);
+  cursor: default;
+}
+
+.footer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 293px;
+  align-items: center;
+  gap: 35px;
+}
+
+.terms {
+  color: var(--rc-muted);
+  font-size: var(--rc-size-md);
+  line-height: 16.5px;
+}
+
+.termsLink {
+  color: var(--rc-blue);
+}
+
+.note {
+  color: var(--rc-muted);
+  font-size: var(--rc-size-md);
+  line-height: 18px;
 }
 
 .error {
   padding: var(--rc-space-3);
-  border-radius: var(--rc-radius-sm);
+  border-radius: var(--rc-radius-lg);
   background: var(--rc-red-soft);
   color: var(--rc-danger);
   font-size: var(--rc-size-md);
 }
 
-.submit {
-  display: flex;
-  flex-direction: column;
-  gap: var(--rc-space-2);
-}
-
-@media (min-width: 640px) {
-  .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@media (max-width: 767px) {
+  .form {
+    gap: 20px;
   }
 
-  .photos {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+  .footer {
+    grid-template-columns: 1fr;
+    gap: 20px;
   }
 
-  .submit {
-    flex-direction: row;
-    align-items: center;
-    gap: var(--rc-space-4);
-  }
-}
-
-@media (min-width: 1024px) {
-  .grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .terms {
+    order: 1;
   }
 }

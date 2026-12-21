@@ -1,0 +1,110 @@
+/* Listing form card, measured on Turbo.az at 1440px: grey page, white card 720px wide 40px under the header,
+   radius 20, 60px padding; head 40px above the first section. Phone: the card fills the screen. */
+.page {
+  min-height: 60vh;
+  padding: 40px var(--rc-gutter) 60px;
+  background: var(--rc-soft);
+}
+
+.card {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 60px;
+  border-radius: var(--rc-radius-xl);
+  background: var(--rc-bg);
+}
+
+/* Keeps the head's height in the page while the head itself is pinned. */
+.place {
+  margin-bottom: 40px;
+}
+
+.head {
+  display: flex;
+  justify-content: center;
+}
+
+.headInner {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: 600px;
+}
+
+/* Scrolled past: an 82px white bar across the window with a soft shadow, same title and action. */
+.pinned {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 40;
+  height: 82px;
+  padding: 0 var(--rc-gutter);
+  background: var(--rc-bg);
+  box-shadow: var(--rc-shadow-strong);
+}
+
+.titles {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  max-width: calc(100% - 200px);
+  text-align: center;
+}
+
+.title {
+  color: var(--rc-ink);
+  font-size: var(--rc-size-title);
+  font-weight: var(--rc-weight-bold);
+  line-height: 29px;
+}
+
+.pinned .title {
+  font-size: var(--rc-size-2xl);
+  line-height: 26px;
+}
+
+.subtitle {
+  color: var(--rc-muted);
+  font-size: var(--rc-size-sm);
+  line-height: 16px;
+}
+
+.action {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+}
+
+@media (max-width: 767px) {
+  .page {
+    padding: 0;
+    background: var(--rc-bg);
+  }
+
+  .card {
+    padding: 20px var(--rc-gutter-mobile) 40px;
+    border-radius: 0;
+  }
+
+  .place {
+    margin-bottom: 20px;
+  }
+
+  .headInner {
+    justify-content: flex-start;
+  }
+
+  .titles {
+    align-items: flex-start;
+    max-width: calc(100% - 90px);
+    text-align: left;
+  }
+
+  .title {
+    font-size: var(--rc-size-2xl);
+    line-height: 26px;
+  }
+}

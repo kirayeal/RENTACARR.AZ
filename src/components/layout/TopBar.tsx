@@ -1,10 +1,11 @@
-// The thin dark strip above the header: language, favourites and the account link.
-import { Heart, User } from "lucide-react";
+// The thin light strip above the header: language, favourites and the account link.
 import { Link } from "../../lib/router";
 import { setLanguage, useLanguage, useT } from "../../i18n/i18n";
 import { LANGS } from "../../i18n/dictionary";
 import { useSession } from "../../state/session";
 import { usePrefs } from "../../state/prefs";
+import { HeartIcon } from "../ui/HeartIcon";
+import { UserIcon } from "../ui/UserIcon";
 import { Container } from "./Container";
 import styles from "./TopBar.module.css";
 
@@ -32,12 +33,12 @@ export function TopBar() {
             ))}
           </div>
           <Link to="/kabinet/secilmisler" className={styles.link}>
-            <Heart size={17} aria-hidden="true" />
+            <HeartIcon className={styles.heart} />
             <span>{t("Seçilmişlər")}</span>
             {favorites.length > 0 && <span className={styles.count}>{favorites.length}</span>}
           </Link>
           <Link to={user ? "/kabinet" : "/giris"} className={styles.link}>
-            <User size={17} aria-hidden="true" />
+            <UserIcon className={styles.user} />
             <span>{user ? t("Kabinet") : t("Giriş")}</span>
           </Link>
           {user?.isAdmin && (

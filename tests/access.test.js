@@ -10,6 +10,7 @@ import { createHandler as createWorkspace } from "../api/workspace.js";
 import { createHandler as createOwners } from "../api/owners.js";
 import { createHandler as createAccount } from "../api/account.js";
 import { createHandler as createProfile } from "../api/profile.js";
+import { createHandler as createPayments } from "../api/payments.js";
 process.env.AUTH_SECRET = "test-only-secret-for-isolated-tests-1234567890";
 process.env.GOOGLE_LOGIN_ENABLED = "true";
 process.env.GOOGLE_CLIENT_ID = "test-only-google-client";
@@ -54,6 +55,7 @@ async function call(
     input = {},
     cookie,
     origin = "http://local.test",
+    fetchSite,
   } = {},
 ) {
   const req = Readable.from(
@@ -63,7 +65,8 @@ async function call(
   req.url = url;
   req.headers = {
     host: "local.test",
-    origin,
+    ...(origin ? { origin } : {}),
+    ...(fetchSite ? { "sec-fetch-site": fetchSite } : {}),
     cookie: cookie ?? cookieFor(user),
   };
   const headers = {};
@@ -91,8 +94,7 @@ const form = (name, email) => ({
   brand: "Toyota",
   model: "Camry",
   year: 2023,
-  price: 80,
-  weeklyPrice: 500,
+  period: "month",
   monthlyPrice: 1800,
   city: "Bakı",
   type: "Sedan",
@@ -192,8 +194,9 @@ test("private workspaces are isolated and public catalog excludes private emails
   assert.equal(catalog.data.listings.length, 1);
   assert.ok(!JSON.stringify(catalog.data).includes(alice.email));
   assert.equal(catalog.data.listings[0].status, "active");
-  assert.equal(catalog.data.listings[0].weeklyPrice, 500);
+  assert.equal(catalog.data.listings[0].period, "month");
   assert.equal(catalog.data.listings[0].monthlyPrice, 1800);
+  assert.equal(catalog.data.listings[0].price, 60);
   assert.equal(catalog.data.listings[0].deposit, 200);
   assert.equal(catalog.data.listings[0].experience, 2);
   const attack = await call(listings, {
@@ -233,6 +236,11 @@ test("private workspaces are isolated and public catalog excludes private emails
     input: { id: a.data.id },
   });
   assert.equal(crossOrigin.status, 403);
+  // Without an Origin header only a same-origin Sec-Fetch-Site passes.
+  for (const [fetchSite, status] of [[undefined, 403], ["cross-site", 403], ["same-site", 403]]) {
+    const call2 = await call(listings, { method: "DELETE", user: admin, origin: "", fetchSite, input: { id: a.data.id } });
+    assert.equal(call2.status, status);
+  }
   const edit = await call(listings, {
     method: "PATCH",
     user: alice,
@@ -592,4 +600,21 @@ test('submitted listings stay private until an admin approves; pause and rejecti
   assert.equal(another.status,201);
   assert.equal((await call(listings,{method:'DELETE',user:moderator,input:{id:another.data.id}})).status,200);
   assert(!(await call(workspace,{user:member})).data.pending.some(car=>car.id===another.data.id));
+});
+
+test("payments need a session, check the order and always fail without moving money", async () => {
+  const payments = createPayments({ getDb: async () => sql });
+  const topUp = { kind: "topUp", amount: 10, method: "card" };
+  assert.equal((await call(payments, { method: "POST", input: topUp })).status, 401);
+  assert.equal((await call(payments, { method: "POST", user: alice, input: topUp, origin: "https://evil.test" })).status, 403);
+  assert.notEqual((await call(payments, { method: "POST", user: alice, input: topUp, origin: "", fetchSite: "same-origin" })).status, 403);
+  assert.equal((await call(payments, { method: "POST", user: alice, input: { ...topUp, amount: 0 } })).status, 400);
+  assert.equal((await call(payments, { method: "POST", user: alice, input: { ...topUp, method: "balance" } })).status, 400);
+  const service = { kind: "service", serviceId: "vip", option: 1, listingId: "missing", method: "card" };
+  assert.equal((await call(payments, { method: "POST", user: alice, input: { ...service, serviceId: "gold" } })).status, 400);
+  assert.equal((await call(payments, { method: "POST", user: alice, input: { ...service, option: 9 } })).status, 400);
+  assert.equal((await call(payments, { method: "POST", user: alice, input: service })).status, 404);
+  const failed = await call(payments, { method: "POST", user: alice, input: topUp });
+  assert.equal(failed.status, 402);
+  assert.equal(failed.data.code, "payment_unavailable");
 });

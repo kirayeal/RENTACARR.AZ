@@ -1,0 +1,117 @@
+/* The phone/tablet menu drawer: white panel from the left over a dark shade. Only shown below 1024px. */
+.layer {
+  position: fixed;
+  z-index: 80;
+  inset: 0;
+}
+
+@media (min-width: 1024px) {
+  .layer {
+    display: none;
+  }
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  background: var(--rc-overlay);
+}
+
+.panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--rc-space-3);
+  width: min(320px, 86vw);
+  padding: 0 0 calc(var(--rc-space-5) + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  background: var(--rc-bg);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--rc-header-mobile);
+  padding: 0 var(--rc-gutter-mobile);
+  border-bottom: 1px solid var(--rc-line);
+}
+
+.close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
+  color: var(--rc-muted);
+}
+
+.primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--rc-space-2);
+  height: 50px;
+  margin: 0 var(--rc-gutter-mobile);
+  border-radius: var(--rc-radius);
+  background: var(--rc-red);
+  color: var(--rc-on-dark);
+  font-size: var(--rc-size-base);
+}
+
+.list {
+  border-top: 1px solid var(--rc-line);
+}
+
+.item,
+.itemActive {
+  display: flex;
+  align-items: center;
+  gap: var(--rc-space-3);
+  min-height: 50px;
+  padding: 0 var(--rc-gutter-mobile);
+  border-bottom: 1px solid var(--rc-line);
+  color: var(--rc-text);
+  font-size: var(--rc-size-base);
+}
+
+.itemActive {
+  color: var(--rc-red);
+}
+
+.item svg,
+.itemActive svg {
+  width: 20px;
+  height: 20px;
+  color: var(--rc-muted);
+}
+
+.count {
+  margin-left: auto;
+  color: var(--rc-muted);
+}
+
+.langs {
+  display: flex;
+  gap: var(--rc-space-2);
+  padding: 0 var(--rc-gutter-mobile);
+}
+
+.lang,
+.langActive {
+  min-width: 44px;
+  height: 44px;
+  border: 1px solid var(--rc-line-strong);
+  border-radius: var(--rc-radius);
+  color: var(--rc-muted);
+  font-size: var(--rc-size-base);
+}
+
+.langActive {
+  border-color: var(--rc-red);
+  color: var(--rc-red);
+}

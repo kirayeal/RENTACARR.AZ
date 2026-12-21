@@ -1,33 +1,42 @@
+/*
+  Turbo.az properties, 15px/18px, rows 28px apart.
+  Computers: two columns 10px apart, filled top to bottom; the value starts 145px after the label.
+  Phones and tablets: one column, a 140px label column.
+*/
 .table {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: var(--rc-space-8);
+  columns: 2;
+  column-gap: 10px;
 }
 
 .row {
   display: grid;
-  grid-template-columns: minmax(0, 46%) minmax(0, 1fr);
-  gap: var(--rc-space-3);
-  padding: 7px 0;
+  grid-template-columns: 135px minmax(0, 1fr);
+  gap: 10px;
+  margin-bottom: 10px;
+  break-inside: avoid;
+  font-size: var(--rc-size-base);
+  line-height: 18px;
+}
+
+.row:last-child {
+  margin-bottom: 0;
 }
 
 .label {
   color: var(--rc-muted);
-  font-size: var(--rc-size-base);
 }
 
 .value {
-  color: var(--rc-text);
-  font-size: var(--rc-size-base);
+  color: var(--rc-ink);
   overflow-wrap: anywhere;
 }
 
-@media (max-width: 639px) {
+@media (max-width: 1023px) {
   .table {
-    grid-template-columns: 1fr;
+    columns: auto;
   }
 
   .row {
-    border-bottom: 1px solid var(--rc-line);
+    grid-template-columns: 140px minmax(0, 1fr);
   }
 }

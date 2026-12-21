@@ -5,7 +5,8 @@ import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { httpError } from "./http.js";
 
 /** The one account that gets the admin panel. */
-export const ADMIN_EMAIL = "rentacarr.az@gmail.com";
+/** Admin hesabının poçtu: serverdə ADMIN_EMAIL ilə dəyişilə bilər. */
+export const ADMIN_EMAIL = String(process.env.ADMIN_EMAIL || "rentacarr.az@gmail.com").trim().toLowerCase();
 const DAY = 24 * 60 * 60 * 1000;
 
 /** @param {unknown} email */

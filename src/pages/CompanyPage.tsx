@@ -1,5 +1,5 @@
 // One owner's page: name, how many cars, cities, and every active listing they have.
-import { useEffect, useMemo } from "react";
+import { useMemo } from "react";
 import { Building2, UserRound } from "lucide-react";
 import { manat } from "../lib/format";
 import { useCatalog } from "../state/catalog";
@@ -10,15 +10,14 @@ import { Skeleton } from "../components/ui/Skeleton";
 import { summarizeOwners } from "./CompaniesPage";
 import { NotFoundPage } from "./NotFoundPage";
 import styles from "./CompanyPage.module.css";
+import { usePageMeta } from "../lib/meta";
 
 export function CompanyPage({ id }: { id: string }) {
   const t = useT();
   const { listings, loading } = useCatalog();
   const owner = useMemo(() => summarizeOwners(listings).find((item) => item.id === id), [listings, id]);
 
-  useEffect(() => {
-    if (owner) document.title = `${owner.name} | RENTACARR.AZ`;
-  }, [owner]);
+  usePageMeta({ title: owner ? `${owner.name} — ${t("avtomobil kirayəsi")}` : loading ? undefined : t("Səhifə tapılmadı"), noindex: !owner });
 
   if (loading)
     return (

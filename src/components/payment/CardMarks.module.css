@@ -1,0 +1,25 @@
+.marks {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 35px;
+  height: 20px;
+  padding: 0 3px;
+  border: 1px solid var(--rc-line);
+  border-radius: 3px;
+  color: var(--rc-muted);
+  font-size: 8px;
+  font-weight: var(--rc-weight-bold);
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 374px) {
+  .mark:not(:first-child) {
+    display: none;
+  }
+}

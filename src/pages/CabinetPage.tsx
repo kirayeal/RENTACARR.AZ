@@ -1,10 +1,11 @@
 // /kabinet/…: the user's own listings, favourites, saved searches, recently viewed and profile.
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
-import { BookmarkCheck, Car, Clock, Heart, LayoutDashboard, LogOut, Plus, Search, Trash2, UserRound } from "lucide-react";
+import { BookmarkCheck, Car, Clock, Heart, LayoutDashboard, LogOut, Plus, Search, Trash2, UserRound, Wallet } from "lucide-react";
 import { api } from "../lib/api";
 import { fullDate } from "../lib/format";
 import { Link, navigate, type CabinetTab } from "../lib/router";
 import type { Listing, Workspace } from "../lib/types";
+import type { ServiceId } from "../../shared/services.js";
 import { useT } from "../i18n/i18n";
 import { useCatalog } from "../state/catalog";
 import { usePrefs } from "../state/prefs";
@@ -15,24 +16,25 @@ import { SideNav } from "../components/layout/SideNav";
 import { MyListingRow } from "../components/account/MyListingRow";
 import { OwnerForm } from "../components/account/OwnerForm";
 import { ProfileForm } from "../components/account/ProfileForm";
+import { BalanceTab } from "../components/account/BalanceTab";
+import { ServiceDialog } from "../components/payment/ServiceDialog";
 import { ListingGrid } from "../components/listing/ListingGrid";
 import { Button, ButtonLink } from "../components/ui/Button";
 import { Confirm } from "../components/ui/Confirm";
 import { Empty } from "../components/ui/Empty";
 import styles from "./CabinetPage.module.css";
+import { usePageMeta } from "../lib/meta";
 
 export function CabinetPage({ tab }: { tab: CabinetTab }) {
   const t = useT();
   const { user, ready, logout } = useSession();
   const prefs = usePrefs();
 
-  useEffect(() => {
-    document.title = `${t("Kabinet")} | RENTACARR.AZ`;
-  }, [t]);
+  usePageMeta({ title: t("Kabinet"), noindex: true });
 
   useEffect(() => {
     // Favourites, searches and recently viewed work without an account; listings and profile need one.
-    if (ready && !user && (tab === "elanlar" || tab === "profil")) navigate(`/giris?next=${encodeURIComponent(`/kabinet/${tab}`)}`, { replace: true });
+    if (ready && !user && (tab === "elanlar" || tab === "balans" || tab === "profil")) navigate(`/giris?next=${encodeURIComponent(`/kabinet/${tab}`)}`, { replace: true });
   }, [ready, user, tab]);
 
   const items = [
@@ -40,47 +42,54 @@ export function CabinetPage({ tab }: { tab: CabinetTab }) {
     { tab: "secilmisler" as const, label: t("Seçilmişlər"), icon: <Heart aria-hidden="true" />, count: prefs.favorites.length },
     { tab: "axtarislar" as const, label: t("Yadda saxlanmış axtarışlar"), icon: <BookmarkCheck aria-hidden="true" />, count: prefs.searches.length },
     { tab: "baxilanlar" as const, label: t("Baxdıqlarım"), icon: <Clock aria-hidden="true" /> },
+    { tab: "balans" as const, label: t("Balans"), icon: <Wallet aria-hidden="true" /> },
     { tab: "profil" as const, label: t("Profil"), icon: <UserRound aria-hidden="true" /> },
-  ].filter((item) => user || (item.tab !== "elanlar" && item.tab !== "profil"));
+  ].filter((item) => user || (item.tab !== "elanlar" && item.tab !== "balans" && item.tab !== "profil"));
 
   return (
     <Container className={styles.page}>
       <div className={styles.head}>
-        <h1 className={styles.title}>{t("Kabinet")}</h1>
-        {user && <p className={styles.email}>{user.email}</p>}
+        <span className={styles.avatar} aria-hidden="true">
+          <UserRound />
+        </span>
+        <div className={styles.who}>
+          <h1 className={styles.title}>{user?.name || t("Kabinet")}</h1>
+          {user && <p className={styles.email}>{user.email}</p>}
+        </div>
+        {user && (
+          <div className={styles.actions}>
+            {user.isAdmin && (
+              <ButtonLink to="/admin" variant="ghost" size="sm" aria-label={t("İdarəetmə paneli")} icon={<LayoutDashboard size={18} aria-hidden="true" />}>
+                <span className={styles.actionText}>{t("İdarəetmə paneli")}</span>
+              </ButtonLink>
+            )}
+            <Button
+              variant="ghost"
+              size="sm"
+              aria-label={t("Çıxış")}
+              icon={<LogOut size={18} aria-hidden="true" />}
+              onClick={async () => {
+                await logout();
+                navigate("/");
+              }}
+            >
+              <span className={styles.actionText}>{t("Çıxış")}</span>
+            </Button>
+          </div>
+        )}
       </div>
       <div className={styles.layout}>
         <SideNav
           label={t("Kabinet bölmələri")}
+          layout="bar"
           items={items.map((item) => ({ to: `/kabinet/${item.tab}`, label: item.label, icon: item.icon, count: item.count, active: item.tab === tab }))}
-          footer={
-            user && (
-              <div className={styles.navFooter}>
-                {user.isAdmin && (
-                  <ButtonLink to="/admin" wide icon={<LayoutDashboard size={18} aria-hidden="true" />}>
-                    {t("İdarəetmə paneli")}
-                  </ButtonLink>
-                )}
-                <Button
-                  wide
-                  variant="ghost"
-                  icon={<LogOut size={18} aria-hidden="true" />}
-                  onClick={async () => {
-                    await logout();
-                    navigate("/");
-                  }}
-                >
-                  {t("Çıxış")}
-                </Button>
-              </div>
-            )
-          }
         />
         <section className={styles.content}>
           {tab === "elanlar" && user && <MyListings />}
           {tab === "secilmisler" && <Favorites />}
           {tab === "axtarislar" && <SavedSearches />}
           {tab === "baxilanlar" && <Recent />}
+          {tab === "balans" && user && <BalanceTab />}
           {tab === "profil" && user && <ProfileTab />}
         </section>
       </div>
@@ -122,6 +131,7 @@ function MyListings() {
   const { workspace, error, load } = useWorkspace();
   const [busy, setBusy] = useState("");
   const [deleting, setDeleting] = useState<Listing | null>(null);
+  const [buying, setBuying] = useState<{ listing: Listing; service: ServiceId } | null>(null);
 
   // An admin sees every listing in the admin panel; here only the ones tied to their own account.
   const mine = useMemo(() => {
@@ -182,10 +192,12 @@ function MyListings() {
               onPause={() => change(listing, "paused")}
               onResubmit={() => change(listing, "pending")}
               onDelete={() => setDeleting(listing)}
+              onService={(service) => setBuying({ listing, service })}
             />
           ))}
         </div>
       )}
+      {buying && <ServiceDialog listing={buying.listing} service={buying.service} onClose={() => setBuying(null)} />}
       {deleting && (
         <Confirm
           title={t("Elan silinsin?")}

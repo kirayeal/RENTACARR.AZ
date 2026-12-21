@@ -1,0 +1,142 @@
+/*
+  Turbo.az paid services under the listing card.
+  Computers (measured at 1440px): three 100px tiles 5px apart, 56px tall, soft grey with a 1px border,
+  radius 7, padding 10; 13px/16px bold name with its icon 8px after it, then 5px below the price,
+  11px/13px blue. Blue border on hover.
+  Phones and tablets: full-width rows, padding 10, title 15px bold, one line of 12px text, the price in a
+  40px blue pill, a coloured corner tag on VIP and Premium.
+*/
+.rows {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.row {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  overflow: hidden;
+  padding: 10px;
+  border: 1px solid var(--rc-line);
+  border-radius: var(--rc-radius);
+  background: var(--rc-soft);
+  text-align: left;
+}
+
+.row:hover {
+  border-color: var(--rc-blue);
+}
+
+.name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--rc-ink);
+  font-size: var(--rc-size-sm);
+  font-weight: var(--rc-weight-bold);
+  line-height: 16px;
+}
+
+.icon {
+  display: flex;
+}
+
+.icon svg {
+  height: 13px;
+}
+
+.bump {
+  width: 13px;
+  color: var(--rc-lime);
+}
+
+.from {
+  color: var(--rc-blue);
+  font-size: var(--rc-size-2xs);
+  line-height: 13px;
+}
+
+.words,
+.price,
+.tag {
+  display: none;
+}
+
+.title {
+  color: var(--rc-ink);
+  font-size: var(--rc-size-base);
+  font-weight: var(--rc-weight-bold);
+  line-height: 18px;
+}
+
+.text {
+  color: var(--rc-text);
+  font-size: var(--rc-size-xs);
+  line-height: 14px;
+}
+
+.vip {
+  background: var(--rc-vip);
+}
+
+.premium {
+  background: var(--rc-gold);
+}
+
+@media (max-width: 1023px) {
+  .rows {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .row {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    min-height: 70px;
+  }
+
+  .name,
+  .from {
+    display: none;
+  }
+
+  .words {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    flex: 1;
+    min-width: 0;
+    padding-bottom: 18px; /* room for the corner tag under a two-line text */
+  }
+
+  .price {
+    display: flex;
+    align-items: center;
+    flex: none;
+    height: 40px;
+    padding: 0 15px;
+    border-radius: 20px;
+    background: var(--rc-blue);
+    color: var(--rc-on-dark);
+    font-size: var(--rc-size-base);
+    white-space: nowrap;
+  }
+
+  /* Corner tag at the bottom left of VIP and Premium rows. */
+  .tag {
+    display: block;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    padding: 5px 10px;
+    border-radius: 0 var(--rc-radius);
+    color: var(--rc-on-dark);
+    font-size: var(--rc-size-2xs);
+    font-weight: var(--rc-weight-medium);
+    letter-spacing: 0.55px;
+    text-transform: uppercase;
+  }
+}

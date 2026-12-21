@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import styles from "./SpecTable.module.css";
 
-/** Label and value rows (Şəhər — Bakı, Buraxılış ili — 2021 …), two columns on wide screens. */
+/** Label and value rows (Şəhər — Bakı, Buraxılış ili — 2021 …). */
 export function SpecTable({ rows }: { rows: [string, ReactNode][] }) {
   return (
     <dl className={styles.table}>

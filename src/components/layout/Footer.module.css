@@ -1,123 +1,197 @@
+/*
+  Footer, measured on Turbo.az (screenshots at 1440px and the stylesheet).
+  Computer: page-grey band; a 60px contact bar between 2px lines; every brand in 7 columns
+  (13px muted, rows 27px apart, listed top to bottom); a 60px row of 13px links 40px apart; the red strip
+  with 13px white text.
+  Phone and tablet: soft band, 25px blocks split by thin lines, 14px titles and links, 12px legal line.
+*/
 .footer {
-  margin-top: var(--rc-space-10);
-  padding: var(--rc-space-8) 0 var(--rc-space-6);
-  background: var(--rc-bg);
-  border-top: 1px solid var(--rc-line);
+  background: var(--rc-page);
+  border-top: 2px solid var(--rc-line);
+}
+
+/* ── Computer ── */
+.bar {
+  border-bottom: 2px solid var(--rc-line);
+}
+
+.barInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--rc-space-5);
+  min-height: 60px;
+  padding-top: 2px; /* Turbo.az sits the text 1px below the middle */
+}
+
+.barLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--rc-ink);
+  font-size: var(--rc-size-base);
+  line-height: 18px;
+  transition: color var(--rc-ease);
+}
+
+.mailIcon {
+  --rc-flap: var(--rc-page);
+  width: 18px;
+  height: 13px;
+  color: var(--rc-muted);
 }
 
 .brands {
-  padding-bottom: var(--rc-space-6);
-  margin-bottom: var(--rc-space-6);
-  border-bottom: 1px solid var(--rc-line);
-}
-
-.heading {
-  margin-bottom: var(--rc-space-3);
-  color: var(--rc-ink);
-  font-size: var(--rc-size-md);
-  font-weight: var(--rc-weight-bold);
+  padding-top: 14px;
+  padding-bottom: 18px;
 }
 
 .brandList {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-  gap: var(--rc-space-1) var(--rc-space-6);
+  columns: 7;
+  column-gap: 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.brandItem {
+  break-inside: avoid;
 }
 
 .brand {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--rc-space-2);
-  min-height: 32px;
-  color: var(--rc-text);
-  font-size: var(--rc-size-md);
+  gap: 4px;
+  padding: 6px 0;
+  color: var(--rc-muted);
+  font-size: var(--rc-size-sm);
+  line-height: 15px;
+  transition: color var(--rc-ease);
 }
 
-.brand:hover {
-  color: var(--rc-red);
+.brandName {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .brandCount {
-  color: var(--rc-hint);
-  font-size: var(--rc-size-sm);
+  flex: none;
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: 1.6fr repeat(3, 1fr);
-  gap: var(--rc-space-8);
+.row {
+  border-top: 2px solid var(--rc-line);
 }
 
-.about {
+.rowLinks {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--rc-space-3);
-}
-
-.text {
-  max-width: 340px;
-  color: var(--rc-muted);
-  font-size: var(--rc-size-md);
-}
-
-.mail {
-  color: var(--rc-ink);
-  font-size: var(--rc-size-md);
-  font-weight: var(--rc-weight-medium);
-}
-
-.mail:hover {
-  color: var(--rc-red);
-}
-
-.links {
-  display: flex;
-  flex-direction: column;
-}
-
-.link {
-  display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
-  min-height: 32px;
-  color: var(--rc-text);
-  font-size: var(--rc-size-md);
+  gap: 0 40px;
+  min-height: 60px;
+  padding: 0;
+  list-style: none;
 }
 
-.link:hover {
+.rowLink {
+  color: var(--rc-ink);
+  font-size: var(--rc-size-sm);
+  line-height: 16px;
+  transition: color var(--rc-ease);
+}
+
+.barLink:hover,
+.brand:hover,
+.rowLink:hover,
+.link:hover,
+.contact:hover {
   color: var(--rc-red);
 }
 
-.legal {
-  margin-top: var(--rc-space-8);
-  padding-top: var(--rc-space-4);
-  border-top: 1px solid var(--rc-line);
-  color: var(--rc-hint);
-  font-size: var(--rc-size-xs);
+.strip {
+  background: var(--rc-red);
+  color: var(--rc-on-dark);
+  font-size: var(--rc-size-sm);
+  line-height: 15px;
 }
 
-@media (max-width: 899px) {
+.stripInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--rc-space-5);
+  min-height: 60px;
+  padding-top: 15px;
+  padding-bottom: 15px;
+}
+
+.disclaimer {
+  max-width: 360px;
+}
+
+.phone {
+  display: none;
+}
+
+/* ── Phone and tablet ── */
+@media (max-width: 1023px) {
   .footer {
-    padding-bottom: calc(var(--rc-tabbar) + var(--rc-space-6) + env(safe-area-inset-bottom));
+    padding-bottom: calc(var(--rc-bottom-bar) + env(safe-area-inset-bottom));
+    background: var(--rc-soft);
+    border-top: 1px solid var(--rc-footer-line);
   }
 
-  .grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--rc-space-6);
+  .bar,
+  .brands,
+  .row,
+  .strip {
+    display: none;
   }
 
-  .about {
-    grid-column: 1 / -1;
-  }
-}
-
-@media (max-width: 559px) {
-  .grid {
-    grid-template-columns: 1fr 1fr;
+  .phone {
+    display: block;
   }
 
-  .brandList {
-    grid-template-columns: 1fr 1fr;
+  .block {
+    padding: 25px 0;
+    border-bottom: 1px solid var(--rc-footer-line);
+  }
+
+  .title {
+    margin-bottom: 8px;
+    color: var(--rc-ink);
+    font-size: var(--rc-size-md);
+    font-weight: var(--rc-weight-regular);
+    line-height: 17px;
+  }
+
+  .links {
+    padding: 0;
+    list-style: none;
+  }
+
+  .link {
+    display: block;
+    margin-bottom: 10px;
+    padding-bottom: 5px;
+    color: var(--rc-ink);
+    font-size: var(--rc-size-md);
+    line-height: 17px;
+  }
+
+  .contact {
+    color: var(--rc-ink);
+    font-size: var(--rc-size-base);
+    font-weight: var(--rc-weight-bold);
+    word-break: break-all;
+  }
+
+  .legal {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 25px 0;
+    color: var(--rc-muted);
+    font-size: var(--rc-size-xs);
+    line-height: 16px;
   }
 }

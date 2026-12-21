@@ -10,6 +10,7 @@ Versiya 2: sayt sıfırdan yazılıb. Verilənlər bazası və API v1 ilə uyğu
 npm install
 npm run dev:local     # http://localhost:3000, yerli test bazası ilə (canlı bazaya toxunmur)
 npm run check         # tiplər + testlər + build
+npm run check:design  # Turbo.az ölçülərinin brauzerdə yoxlanması (docs/ARCHITECTURE.md)
 ```
 
 `npm run dev` (bayraqsız) `.env.local`-dakı `DATABASE_URL`-u işlədir. Orada canlı baza ola bilər, ehtiyatlı olun.
@@ -18,6 +19,7 @@ Windows-da `START-WINDOWS.cmd` faylını iki dəfə basmaq kifayətdir.
 
 ## Sənədlər
 
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): saytın quruluşu və tez-tez lazım olan dəyişikliklər (şəhər, marka, səhifə, API, ödəniş)
 - [docs/NEYI-HARADA.md](docs/NEYI-HARADA.md): hansı fayl nə edir
 - [docs/API.md](docs/API.md): API (mobil tətbiq üçün də)
 - [docs/DIZAYN.md](docs/DIZAYN.md): rənglər, şrift, ölçülər və üslub qaydaları

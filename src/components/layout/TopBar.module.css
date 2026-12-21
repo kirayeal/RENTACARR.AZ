@@ -22,7 +22,7 @@
 .links {
   display: flex;
   align-items: center;
-  gap: var(--rc-space-6);
+  gap: 18px;
 }
 
 .langs {
@@ -51,13 +51,29 @@
 .link {
   display: inline-flex;
   align-items: center;
-  gap: var(--rc-space-2);
+  gap: 7px;
   min-height: var(--rc-topbar);
   color: var(--rc-top-text);
 }
 
 .link:hover {
   color: var(--rc-text);
+}
+
+/* Turbo.az's filled marks: a 15 × 13 heart (4px further from its word) and a 22px round account mark. */
+.heart {
+  flex: none;
+  width: 17px;
+  height: 15px;
+  margin-right: 4px;
+  fill: currentColor;
+  stroke-width: 2;
+}
+
+.user {
+  flex: none;
+  width: 22px;
+  height: 22px;
 }
 
 .count {
@@ -68,23 +84,14 @@
   background: var(--rc-red);
   color: var(--rc-on-dark);
   font-size: var(--rc-size-xs);
-  font-weight: var(--rc-weight-bold);
+  font-weight: var(--rc-weight-medium);
   line-height: 18px;
   text-align: center;
 }
 
-/* Phones: the bottom tab bar has favourites and the account, so only the language stays. */
-@media (max-width: 899px) {
+/* Phones and tablets: the header's menu holds the language and account links. */
+@media (max-width: 1023px) {
   .bar {
-    font-size: var(--rc-size-sm);
-  }
-
-  .tagline {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .link {
     display: none;
   }
 }

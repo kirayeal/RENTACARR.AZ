@@ -1,32 +1,41 @@
+/* Turbo.az sort box: 35px tall, 14px radius, thin grey border, 15px text 11px in, a 16 × 9 blue chevron 11px from the right. */
 .sort {
+  position: relative;
   display: inline-flex;
-  align-items: center;
-  gap: var(--rc-space-1);
-  min-height: var(--rc-control);
-  color: var(--rc-muted);
-  font-size: var(--rc-size-sm);
-}
-
-.label {
-  white-space: nowrap;
 }
 
 .select {
-  max-width: 220px;
-  min-height: var(--rc-control);
-  padding: 0 var(--rc-space-6) 0 var(--rc-space-1);
+  height: 35px;
+  padding: 0 38px 0 10px;
   appearance: none;
-  border: 0;
-  background: transparent linear-gradient(45deg, transparent 50%, var(--rc-ink) 50%) no-repeat right 8px center / 5px 5px;
+  border: 1px solid var(--rc-sort-border);
+  border-radius: 14px;
+  background: var(--rc-bg);
   color: var(--rc-ink);
-  font-size: var(--rc-size-sm);
-  font-weight: var(--rc-weight-medium);
+  font-size: var(--rc-size-base);
+  font-weight: var(--rc-weight-regular);
   cursor: pointer;
-  text-overflow: ellipsis;
 }
 
-@media (max-width: 767px) {
+.select:focus-visible {
+  outline: none;
+  border-color: var(--rc-blue);
+}
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  right: 11px;
+  width: 16px;
+  height: 9px;
+  color: var(--rc-sort-arrow);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+/* Phones and tablets: 16px text, because iPhone zooms in on smaller text in a select. */
+@media (max-width: 1023px) {
   .select {
-    font-size: var(--rc-size-base);
+    font-size: var(--rc-size-lg);
   }
 }

@@ -1,0 +1,11 @@
+.rules {
+  color: var(--rc-pay-hint);
+  font-size: var(--rc-size-sm);
+  line-height: 1.31;
+  text-align: center;
+}
+
+.link {
+  color: inherit;
+  text-decoration: underline;
+}

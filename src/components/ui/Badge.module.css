@@ -1,13 +1,13 @@
+/* Labels measured from Turbo.az: 11px/13px medium, 3px 5px padding, 8px radius. */
 .badge {
   display: inline-flex;
   align-items: center;
   gap: var(--rc-space-1);
-  height: 22px;
-  padding: 0 var(--rc-space-2);
-  border-radius: var(--rc-radius);
-  font-size: var(--rc-size-xs);
+  padding: 3px 5px;
+  border-radius: 8px;
+  font-size: var(--rc-size-2xs);
   font-weight: var(--rc-weight-medium);
-  line-height: 1;
+  line-height: 13px;
   white-space: nowrap;
 }
 
@@ -18,16 +18,16 @@
 
 .premium {
   background: var(--rc-gold);
-  color: var(--rc-gold-ink);
+  color: var(--rc-on-dark);
 }
 
 .vip {
-  background: var(--rc-red);
+  background: var(--rc-vip);
   color: var(--rc-on-dark);
 }
 
 .company {
-  background: var(--rc-blue);
+  background: var(--rc-label);
   color: var(--rc-on-dark);
 }
 
@@ -37,8 +37,8 @@
 }
 
 .success {
-  background: var(--rc-green-soft);
-  color: var(--rc-green);
+  background: var(--rc-green);
+  color: var(--rc-on-dark);
 }
 
 .warning {
