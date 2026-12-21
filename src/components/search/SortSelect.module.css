@@ -1,35 +1,36 @@
-/* Turbo.az sort control: 16px 500 caption, then a 35px select with a 14px radius and a thin grey border. */
+/* Turbo.az sort box: 35px tall, 14px radius, thin grey border, 15px text 11px in, a 16 × 9 blue chevron 11px from the right. */
 .sort {
+  position: relative;
   display: inline-flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.label {
-  color: var(--rc-sort-label);
-  font-size: var(--rc-size-lg);
-  font-weight: var(--rc-weight-medium);
-  white-space: nowrap;
 }
 
 .select {
-  max-width: 220px;
   height: 35px;
-  padding: 0 32px 0 12px;
+  padding: 0 38px 0 10px;
   appearance: none;
   border: 1px solid var(--rc-sort-border);
   border-radius: 14px;
-  background: var(--rc-bg) linear-gradient(45deg, transparent 50%, var(--rc-ink) 50%) no-repeat right 14px center / 5px 5px;
+  background: var(--rc-bg);
   color: var(--rc-ink);
   font-size: var(--rc-size-base);
   font-weight: var(--rc-weight-regular);
   cursor: pointer;
-  text-overflow: ellipsis;
 }
 
 .select:focus-visible {
   outline: none;
   border-color: var(--rc-blue);
+}
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  right: 11px;
+  width: 16px;
+  height: 9px;
+  color: var(--rc-sort-arrow);
+  pointer-events: none;
+  transform: translateY(-50%);
 }
 
 /* Phones and tablets: 16px text, because iPhone zooms in on smaller text in a select. */

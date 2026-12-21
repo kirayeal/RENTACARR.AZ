@@ -1,5 +1,7 @@
 // The catalogue, laid out like Turbo.az's home: grey search band, then "PREMİUM ELANLAR",
 // then the newest cars (or the search results), each list under its own light title band.
+// A search adds Turbo's results layout: a heading with the count in the search band, then under
+// "ELANLAR" a line with the count, "Axtarışı saxla" and the sort box.
 import { useMemo, useRef, useState, type ReactNode, type Ref } from "react";
 import { BookmarkPlus, CarFront, Info } from "lucide-react";
 import { applyFilters, activeFilterCount, filtersToQuery, parseFilters, type Filters } from "../../shared/search.js";
@@ -71,26 +73,31 @@ export function HomePage() {
     );
   };
 
-  /** One list: a light band with the capitalised title, then the cards on the page colour. */
-  const band = (id: string, title: string, count: number | undefined, tools: ReactNode, body: ReactNode, ref?: Ref<HTMLElement>) => (
-    <section className={styles.section} ref={ref} aria-labelledby={id}>
+  /** One list: a light band with the capitalised title, an optional line of tools, then the cards on the page colour. */
+  const band = (id: string, title: string, body: ReactNode, extra: { ref?: Ref<HTMLElement>; link?: { to: string; label: string }; bar?: ReactNode } = {}) => (
+    <section className={styles.section} ref={extra.ref} aria-labelledby={id}>
       <div className={styles.band}>
         <Container>
-          <SectionHeader id={id} title={title} count={count}>
-            {tools}
-          </SectionHeader>
+          <SectionHeader id={id} title={title} link={extra.link} />
         </Container>
       </div>
+      {extra.bar && <Container className={styles.bar}>{extra.bar}</Container>}
       <Container className={styles.list}>{body}</Container>
     </section>
   );
 
   return (
     <>
-      <h1 className={styles.hidden}>{t("RENTACARR.AZ: Azərbaycanda avtomobil kirayəsi")}</h1>
+      {!searching && <h1 className={styles.hidden}>{t("RENTACARR.AZ: Azərbaycanda avtomobil kirayəsi")}</h1>}
       <div className={styles.search}>
         <Container>
           <SearchPanel filters={filters} today={demo ? 0 : today} onApply={apply} />
+          {searching && !loading && (
+            <div className={styles.found}>
+              <h1 className={styles.foundTitle}>{t("Avtomobil kirayəsi")}</h1>
+              <span className={styles.foundCount}>{t("{n} elan", { n: found.length })}</span>
+            </div>
+          )}
         </Container>
       </div>
 
@@ -114,25 +121,16 @@ export function HomePage() {
       ) : null}
 
       {loading ? (
-        band("results-title", t("Elanlar"), undefined, null, <Skeleton cards={8} />)
+        band("results-title", t("Elanlar"), <Skeleton cards={8} />)
       ) : (
         <>
           {!searching && promoted.length > 0 &&
-            band("promoted-title", t("Premium elanlar"), undefined, null, <ListingGrid listings={promoted} eager={4} />)}
+            band("promoted-title", t("Premium elanlar"), <ListingGrid listings={promoted} eager={4} />)}
           {!searching && <Banner place="homeTop" />}
 
           {band(
             "results-title",
-            searching ? t("Avtomobil kirayəsi") : t("Son elanlar"),
-            found.length,
-            <>
-              {searching && (
-                <Button size="sm" variant="secondary" icon={<BookmarkPlus aria-hidden="true" />} onClick={save}>
-                  {t("Axtarışı saxla")}
-                </Button>
-              )}
-              <SortSelect value={filters.sort} onChange={(sort) => apply({ ...filters, sort })} />
-            </>,
+            searching ? t("Elanlar") : t("Son elanlar"),
             found.length === 0 ? (
               <Empty
                 icon={<CarFront size={26} aria-hidden="true" />}
@@ -152,20 +150,30 @@ export function HomePage() {
                 )}
               </>
             ),
-            results,
+            {
+              ref: results,
+              bar: (
+                <>
+                  <p className={styles.total}>{t("{n} elan", { n: found.length })}</p>
+                  <div className={styles.tools}>
+                    {searching && (
+                      <button type="button" className={styles.save} onClick={save}>
+                        <BookmarkPlus className={styles.saveIcon} aria-hidden="true" />
+                        {t("Axtarışı saxla")}
+                      </button>
+                    )}
+                    <SortSelect value={filters.sort} onChange={(sort) => apply({ ...filters, sort })} />
+                  </div>
+                </>
+              ),
+            },
           )}
           <Banner place="homeBottom" />
 
           {!searching && recent.length > 0 &&
-            band(
-              "recent-title",
-              t("Son baxdıqlarınız"),
-              undefined,
-              <ButtonLink to="/kabinet/baxilanlar" size="sm" variant="ghost">
-                {t("Hamısı")}
-              </ButtonLink>,
-              <ListingGrid listings={recent} />,
-            )}
+            band("recent-title", t("Son baxdıqlarınız"), <ListingGrid listings={recent} />, {
+              link: { to: "/kabinet/baxilanlar", label: t("Hamısını göstər") },
+            })}
         </>
       )}
     </>

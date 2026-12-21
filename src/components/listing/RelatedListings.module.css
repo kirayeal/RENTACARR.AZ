@@ -1,0 +1,52 @@
+/*
+  Turbo.az listing page, lists under the listing (measured at 1440px): the title 16px capitals in regular weight,
+  its letters 34px below the list's top; "show all" 15px bold, underlined; the cards 30px under the title line.
+  The next list starts 36px under the cards above it.
+*/
+.related + .related {
+  margin-top: 36px;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--rc-space-4);
+  margin-bottom: 30px;
+}
+
+.title {
+  color: var(--rc-ink);
+  font-size: var(--rc-size-lg);
+  font-weight: var(--rc-weight-regular);
+  line-height: 20px;
+  text-transform: uppercase;
+}
+
+.all {
+  flex: none;
+  color: var(--rc-ink);
+  font-size: var(--rc-size-base);
+  font-weight: var(--rc-weight-bold);
+  line-height: 18px;
+  text-decoration: underline;
+}
+
+.all:hover {
+  color: var(--rc-blue);
+}
+
+/* Phones and tablets: 15px title, cards 15px under it. */
+@media (max-width: 1023px) {
+  .related + .related {
+    margin-top: 20px;
+  }
+
+  .head {
+    margin-bottom: 15px;
+  }
+
+  .title {
+    font-size: var(--rc-size-base);
+  }
+}

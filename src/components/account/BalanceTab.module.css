@@ -39,7 +39,7 @@
 
 .value {
   color: var(--rc-ink);
-  font-size: 24px;
+  font-size: var(--rc-size-title);
   font-weight: var(--rc-weight-bold);
   line-height: 29px;
 }

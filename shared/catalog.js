@@ -41,7 +41,32 @@ export const TRANSMISSIONS = ["Avtomat", "Mexaniki"];
 
 export const SEAT_STEPS = [2, 4, 5, 7, 9];
 
+/** Seat counts offered in the listing form (cars to minibuses). */
+export const SEAT_COUNTS = [2, 4, 5, 6, 7, 8, 9, 12, 15, 18];
+
 export const PROMOTIONS = ["standard", "vip", "premium"];
+
+/**
+ * Body colours as car classified sites offer them. `id` names the swatch token in src/styles/base.css
+ * (--rc-car-<id>); `name` is what a listing stores.
+ */
+export const COLORS = [
+  { id: "black", name: "Qara" }, { id: "asphalt", name: "Yaş asfalt" }, { id: "grey", name: "Boz" },
+  { id: "silver", name: "Gümüşü" }, { id: "white", name: "Ağ" }, { id: "beige", name: "Bej" },
+  { id: "cherry", name: "Tünd qırmızı" }, { id: "red", name: "Qırmızı" }, { id: "pink", name: "Çəhrayı" },
+  { id: "orange", name: "Narıncı" }, { id: "gold", name: "Qızılı" }, { id: "yellow", name: "Sarı" },
+  { id: "olive", name: "Zeytuni" }, { id: "darkgreen", name: "Tünd yaşıl" }, { id: "green", name: "Yaşıl" },
+  { id: "lightgreen", name: "Açıq yaşıl" }, { id: "lightblue", name: "Mavi" }, { id: "blue", name: "Göy" },
+  { id: "violet", name: "Bənövşəyi" }, { id: "brown", name: "Qəhvəyi" },
+];
+
+/** What a car can come with; a renter can filter by eye on the listing page. */
+export const EQUIPMENT = [
+  "Kondisioner", "Naviqasiya", "Bluetooth", "CarPlay / Android Auto", "Arxa görüntü kamerası", "360° kamera",
+  "Park radarı", "Kruiz-kontrol", "Dəri salon", "Lyuk", "Oturacaqların isidilməsi", "Oturacaqların ventilyasiyası",
+  "Mərkəzi qapanma", "Açarsız giriş", "ABS", "Yağış sensoru", "Ksenon lampalar", "Yüngül lehimli disklər",
+  "Uşaq oturacağı", "Yedək təkər",
+];
 
 export const CITIES = [
   "Bakı", "Gəncə", "Sumqayıt", "Naxçıvan", "Ağcabədi", "Ağdam", "Ağdaş", "Ağdərə", "Ağstafa", "Ağsu", "Astara",

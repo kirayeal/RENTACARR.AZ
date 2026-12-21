@@ -1,0 +1,50 @@
+/* Turbo.az form choices: 44px pills, 15px text, 15px side padding, 10px apart both ways;
+   grey-blue when off, blue with white text when on. Round: 44px circles. */
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 15px;
+  border-radius: var(--rc-radius-round);
+  background: var(--rc-field-fill);
+  color: var(--rc-ink);
+  font-size: var(--rc-size-base);
+  cursor: pointer;
+  transition: background var(--rc-ease), color var(--rc-ease);
+}
+
+.chip:hover {
+  background: var(--rc-soft);
+}
+
+.round {
+  justify-content: center;
+  width: 44px;
+  padding: 0;
+}
+
+.chip:has(.input:checked) {
+  background: var(--rc-blue);
+  color: var(--rc-on-dark);
+}
+
+.chip:has(.input:focus-visible) {
+  box-shadow: var(--rc-focus);
+}
+
+.input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.text {
+  white-space: nowrap;
+}

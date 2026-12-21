@@ -1,26 +1,33 @@
-// The listing form, in the order a renter reads a listing: the car, the price, the terms, contact; photos and
-// their rules beside it on a computer (Turbo.az two-column form). Every control takes the form-row look (FieldRows).
+// The new and edit listing form, laid out as Turbo.az's form: one white card with the car's name on top and
+// "Sıfırla" on the right, then framed sections (the car, photos, equipment, rental terms, description, price,
+// contact) and the send button. A new listing opens step by step: marka, then model, then il, then the rest.
 import { useMemo, useState, type FormEvent } from "react";
-import { ImagePlus, Trash2 } from "lucide-react";
-import { BRANDS, CATEGORIES, CITIES, FUELS, PROMOTIONS, TRANSMISSIONS } from "../../../shared/catalog.js";
+import { BRANDS, CATEGORIES, CITIES, EQUIPMENT, FUELS, POPULAR_BRANDS, PROMOTIONS, SEAT_COUNTS, TRANSMISSIONS } from "../../../shared/catalog.js";
 import { modelsOf } from "../../../shared/models.js";
 import { normalizePhone } from "../../../shared/phone.js";
 import { shownPrice, type PricePeriod } from "../../../shared/price.js";
 import { PHONE_EXAMPLE } from "../../../shared/site.js";
 import type { Listing, Owner, OwnerKind, Profile, Promotion } from "../../lib/types";
+import { Link } from "../../lib/router";
 import { useT } from "../../i18n/i18n";
 import { Button } from "../ui/Button";
-import { Combobox } from "../ui/Combobox";
-import { Segmented, SelectField, TextArea, TextField } from "../ui/Field";
-import { FieldRows } from "../ui/FieldRows";
+import { Chips, MultiChips } from "./form/Chips";
+import { FormBox } from "./form/FormBox";
+import { FormCard } from "./form/FormCard";
+import { AreaBox, InputBox, UnitSelect } from "./form/InputBox";
+import { PhotoTiles } from "./form/PhotoTiles";
+import { PickBox } from "./form/PickBox";
+import { Swatches } from "./form/Swatches";
 import styles from "./ListingForm.module.css";
 
 const THIS_YEAR = new Date().getFullYear();
-const YEARS = Array.from({ length: THIS_YEAR + 2 - 1980 }, (_, i) => THIS_YEAR + 1 - i);
+const YEARS = Array.from({ length: THIS_YEAR + 2 - 1980 }, (_, i) => String(THIS_YEAR + 1 - i));
 const MAX_PHOTOS = 8;
+const MAX_TEXT = 2000;
 
 export interface ListingFormValues {
   brand: string; model: string; year: string; type: string; fuel: string; transmission: string; seats: string;
+  color: string; equipment: string[];
   city: string; period: PricePeriod; amount: string; deposit: string; mileage: string;
   minAge: string; experience: string; terms: string; description: string; images: string[];
   ownerId: string; owner: string; phone: string; ownerKind: OwnerKind; ownerEmail: string; promotion: Promotion;
@@ -38,6 +45,8 @@ export function initialValues(listing: Listing | null, profile: Profile | null, 
     fuel: listing?.fuel ?? "Benzin",
     transmission: listing?.transmission ?? "Avtomat",
     seats: text(listing?.seats ?? 5),
+    color: listing?.color ?? "",
+    equipment: listing?.equipment ?? [],
     city: listing?.city ?? "Bakı",
     period: listing ? shownPrice(listing).period : "day",
     amount: listing ? text(shownPrice(listing).amount) : "",
@@ -57,7 +66,7 @@ export function initialValues(listing: Listing | null, profile: Profile | null, 
   };
 }
 
-type Errors = Partial<Record<keyof ListingFormValues | "form", string>>;
+type Errors = Partial<Record<keyof ListingFormValues, string>>;
 
 interface Props {
   initial: ListingFormValues;
@@ -73,36 +82,36 @@ export function ListingForm({ initial, isAdmin, owners, editing, busy, serverErr
   const t = useT();
   const [values, setValues] = useState(initial);
   const [errors, setErrors] = useState<Errors>({});
-  const [photo, setPhoto] = useState("");
   const set = <K extends keyof ListingFormValues>(key: K, value: ListingFormValues[K]) => {
     setValues((old) => ({ ...old, [key]: value }));
     setErrors((old) => ({ ...old, [key]: undefined }));
   };
   const digits = (key: keyof ListingFormValues) => (e: { target: { value: string } }) => set(key, e.target.value.replace(/\D/g, "").slice(0, 7) as never);
+  const clear = (key: keyof ListingFormValues) => () => set(key, "" as never);
+
+  // A new listing opens step by step, as on Turbo.az; editing shows everything.
+  const step = editing ? 3 : !values.brand ? 0 : !values.model.trim() ? 1 : !values.year ? 2 : 3;
+  const changed = JSON.stringify(values) !== JSON.stringify(initial);
 
   // A listing for an existing owner (admin) or the user's own owner profile needs no new contact fields.
   const ownerLocked = Boolean(values.ownerId);
-  const ownerOptions = useMemo(() => owners.map((owner) => ({ value: owner.id, label: `${owner.name} · ${owner.phone}` })), [owners]);
+  const ownerName = useMemo(() => new Map(owners.map((owner) => [owner.id, `${owner.name} · ${owner.phone}`])), [owners]);
 
   const validate = (): Errors => {
     const e: Errors = {};
     const need = t("Bu xananı doldurun.");
-    const range = (key: keyof ListingFormValues, min: number, max: number, optional = false) => {
+    const range = (key: keyof ListingFormValues, min: number, max: number) => {
       const raw = String(values[key] ?? "");
-      if (raw === "") {
-        if (!optional) e[key] = need;
-        return;
-      }
       const n = Number(raw);
-      if (!Number.isFinite(n) || n < min || n > max) e[key] = t("{min}–{max} arası rəqəm yazın.", { min, max });
+      if (raw === "") e[key] = need;
+      else if (!Number.isFinite(n) || n < min || n > max) e[key] = t("{min}–{max} arası rəqəm yazın.", { min, max });
     };
     if (!values.brand) e.brand = need;
     if (!values.model.trim()) e.model = need;
     if (!values.year) e.year = need;
     if (!values.type) e.type = need;
     if (!values.city) e.city = need;
-    if (values.period === "month") range("amount", 1, 300000);
-    else range("amount", 1, 10000);
+    range("amount", 1, values.period === "month" ? 300000 : 10000);
     range("deposit", 0, 100000);
     range("mileage", 1, 10000);
     range("minAge", 18, 80);
@@ -120,218 +129,186 @@ export function ListingForm({ initial, isAdmin, owners, editing, busy, serverErr
     return e;
   };
 
-  const addPhoto = () => {
-    const url = photo.trim();
-    if (!/^https:\/\/\S+$/i.test(url)) return setErrors((old) => ({ ...old, images: t("Foto ünvanı https:// ilə başlamalıdır.") }));
-    if (values.images.includes(url)) return setPhoto("");
-    set("images", [...values.images, url].slice(0, MAX_PHOTOS));
-    setPhoto("");
-  };
-
   const submit = (event: FormEvent) => {
     event.preventDefault();
     const found = validate();
     setErrors(found);
-    const first = Object.keys(found).find((key) => found[key as keyof Errors]);
+    const first = Object.keys(found)[0];
     if (first) {
-      document.querySelector<HTMLElement>(`[data-field="${first}"] input, [data-field="${first}"] select, [data-field="${first}"] textarea`)?.focus();
+      document.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
       return;
     }
     onSubmit(values);
   };
 
-  const field = (key: keyof ListingFormValues) => ({ "data-field": key });
-  const rules = [
-    t("Ən çox {n} foto əlavə edin.", { n: MAX_PHOTOS }),
-    t("İlk foto elanın kartında görünür."),
-    t("Yalnız avtomobilin real fotoları."),
-    t("Foto ünvanı https:// ilə başlamalıdır."),
-    t("Üzərində nömrə və ya reklam yazısı olmasın."),
-    t("Foto olmasa ümumi şəkil göstərilir."),
-  ];
+  const title = values.brand ? `${values.brand} ${values.model}`.trim() : editing ? t("Elanı redaktə et") : t("Yeni elan");
+  const subtitle = [values.year && t("{year} il", { year: values.year }), values.type && t(values.type)].filter(Boolean).join(" • ");
 
   return (
-    <FieldRows>
+    <FormCard
+      title={title}
+      subtitle={subtitle}
+      action={
+        <button type="button" className={styles.reset} disabled={!changed} onClick={() => { setValues(initial); setErrors({}); }}>
+          {t("Sıfırla")}
+        </button>
+      }
+    >
       <form className={styles.form} onSubmit={submit} noValidate>
-        <section className={styles.section} aria-labelledby="car-title">
-          <h2 className={styles.sectionTitle} id="car-title">{t("Avtomobil")}</h2>
-          <div {...field("brand")}>
-            <Combobox label={t("Marka")} value={values.brand} options={BRANDS} onChange={(v) => set("brand", v)} placeholder={t("Seçin")} noMatch={t("Heç nə tapılmadı")} error={errors.brand} required />
-          </div>
-          <div {...field("model")}>
-            <TextField label={t("Model")} value={values.model} onChange={(e) => set("model", e.target.value)} maxLength={60} placeholder={t("Məsələn, Camry")} list="form-models" autoComplete="off" error={errors.model} required />
-            <datalist id="form-models">
-              {modelsOf(values.brand).map((model) => <option key={model} value={model} />)}
-            </datalist>
-          </div>
-          <div {...field("year")}>
-            <SelectField label={t("Buraxılış ili")} value={values.year} onChange={(e) => set("year", e.target.value)} error={errors.year} required>
-              <option value="">{t("Seçin")}</option>
-              {YEARS.map((year) => <option key={year} value={year}>{year}</option>)}
-            </SelectField>
-          </div>
-          <div {...field("type")}>
-            <SelectField label={t("Kateqoriya")} value={values.type} onChange={(e) => set("type", e.target.value)} error={errors.type} required>
-              <option value="">{t("Seçin")}</option>
-              {CATEGORIES.map((item) => <option key={item} value={item}>{t(item)}</option>)}
-            </SelectField>
-          </div>
-          <div {...field("transmission")}>
-            <SelectField label={t("Sürətlər qutusu")} value={values.transmission} onChange={(e) => set("transmission", e.target.value)}>
-              {TRANSMISSIONS.map((item) => <option key={item} value={item}>{t(item)}</option>)}
-            </SelectField>
-          </div>
-          <div {...field("fuel")}>
-            <SelectField label={t("Yanacaq növü")} value={values.fuel} onChange={(e) => set("fuel", e.target.value)}>
-              {FUELS.map((item) => <option key={item} value={item}>{t(item)}</option>)}
-            </SelectField>
-          </div>
-          <div {...field("seats")}>
-            <TextField label={t("Oturacaq sayı")} inputMode="numeric" value={values.seats} onChange={digits("seats")} error={errors.seats} />
-          </div>
-          <div {...field("city")}>
-            <Combobox label={t("Şəhər")} value={values.city} options={CITIES} onChange={(v) => set("city", v)} display={t} noMatch={t("Heç nə tapılmadı")} error={errors.city} required />
-          </div>
-          <div {...field("description")}>
-            <TextArea label={t("Təsvir")} placeholder={t("Avtomobilin vəziyyəti, avadanlığı, uşaq oturacağı və s.")} value={values.description} onChange={(e) => set("description", e.target.value)} maxLength={2000} hint={`${values.description.length} / 2000`} />
-          </div>
-        </section>
-
-        <section className={styles.section} aria-labelledby="price-title">
-          <h2 className={styles.sectionTitle} id="price-title">{t("Qiymət")}</h2>
-          <Segmented
-            name="period"
-            label={t("Qiymət növü")}
-            value={values.period}
-            onChange={(v) => set("period", v)}
-            options={[{ value: "day", label: t("Günlük") }, { value: "month", label: t("Aylıq") }]}
+        <FormBox id="form-car" label={t("Avtomobil")}>
+          <PickBox
+            name="brand"
+            label={t("Marka")}
+            value={values.brand}
+            groups={[{ title: t("Populyar"), items: POPULAR_BRANDS }, { title: t("Bütün markalar"), items: BRANDS }]}
+            onChange={(v) => {
+              set("brand", v);
+              if (v !== values.brand) set("model", "");
+            }}
+            noMatch={t("Heç nə tapılmadı")}
+            error={errors.brand}
+            required
           />
-          <div {...field("amount")}>
-            <TextField label={values.period === "month" ? t("Aylıq qiymət") : t("Günlük qiymət")} inputMode="numeric" suffix="₼" value={values.amount} onChange={digits("amount")} error={errors.amount} required />
-          </div>
-          <div {...field("deposit")}>
-            <TextField label={t("Depozit")} hint={t("Depozit yoxdursa 0 yazın.")} inputMode="numeric" suffix="₼" value={values.deposit} onChange={digits("deposit")} error={errors.deposit} />
-          </div>
-        </section>
+          {step >= 1 && (
+            <PickBox name="model" label={t("Model")} value={values.model} groups={[{ items: modelsOf(values.brand) }]} onChange={(v) => set("model", v.slice(0, 60))} free noMatch={t("Siyahıda yoxdur, yazdığınız saxlanılacaq")} error={errors.model} required />
+          )}
+          {step >= 2 && <PickBox name="year" label={t("Buraxılış ili")} value={values.year} groups={[{ items: YEARS }]} onChange={(v) => set("year", v)} noMatch={t("Heç nə tapılmadı")} error={errors.year} required />}
+          {step >= 3 && (
+            <>
+              <PickBox name="type" label={t("Kateqoriya")} value={values.type} groups={[{ items: CATEGORIES }]} display={t} onChange={(v) => set("type", v)} noMatch={t("Heç nə tapılmadı")} error={errors.type} required />
+              <div className={styles.groups}>
+                <Chips label={t("Yanacaq növü")} required value={values.fuel} onChange={(v) => set("fuel", v)} options={FUELS.map((v) => ({ value: v, label: t(v) }))} />
+                <Chips label={t("Sürətlər qutusu")} required value={values.transmission} onChange={(v) => set("transmission", v)} options={TRANSMISSIONS.map((v) => ({ value: v, label: t(v) }))} />
+                <Chips
+                  label={t("Oturacaq sayı")}
+                  required
+                  round
+                  value={values.seats}
+                  onChange={(v) => set("seats", v)}
+                  error={errors.seats}
+                  options={[...new Set([...SEAT_COUNTS.map(String), values.seats].filter(Boolean))].sort((a, b) => Number(a) - Number(b)).map((v) => ({ value: v, label: v }))}
+                />
+                <Swatches label={t("Rəng")} value={values.color} onChange={(v) => set("color", v)} />
+              </div>
+            </>
+          )}
+        </FormBox>
 
-        <section className={styles.section} aria-labelledby="terms-form-title">
-          <h2 className={styles.sectionTitle} id="terms-form-title">{t("Kirayə şərtləri")}</h2>
-          <div {...field("mileage")}>
-            <TextField label={t("Günlük yürüş limiti")} inputMode="numeric" suffix={t("km")} value={values.mileage} onChange={digits("mileage")} error={errors.mileage} />
-          </div>
-          <div {...field("minAge")}>
-            <TextField label={t("Minimum yaş")} inputMode="numeric" value={values.minAge} onChange={digits("minAge")} error={errors.minAge} />
-          </div>
-          <div {...field("experience")}>
-            <TextField label={t("Sürücülük stajı, il")} inputMode="numeric" value={values.experience} onChange={digits("experience")} error={errors.experience} />
-          </div>
-          <div {...field("terms")}>
-            <TextArea label={t("Əlavə şərtlər")} placeholder={t("Sığorta, təhvil yeri, ödəniş qaydası, şəhərdən çıxış…")} value={values.terms} onChange={(e) => set("terms", e.target.value)} maxLength={2000} />
-          </div>
-        </section>
+        {step >= 3 && (
+          <>
+            <FormBox id="form-photos" title={t("Şəkillər")}>
+              <PhotoTiles images={values.images} max={MAX_PHOTOS} onChange={(v) => set("images", v)} />
+            </FormBox>
 
-        <section className={[styles.section, styles.photoSection].join(" ")} aria-labelledby="photo-title">
-          <h2 className={styles.sectionTitle} id="photo-title">{t("Fotolar")}</h2>
-          <div className={styles.photoAdd} {...field("images")}>
-            <TextField
-              label={t("Foto ünvanı")}
-              placeholder="https://…"
-              value={photo}
-              onChange={(e) => setPhoto(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter") {
-                  e.preventDefault();
-                  addPhoto();
+            <FormBox id="form-equipment" title={t("Avtomobilin təchizatı")}>
+              <MultiChips values={values.equipment} onChange={(v) => set("equipment", v)} options={EQUIPMENT.map((v) => ({ value: v, label: t(v) }))} />
+            </FormBox>
+
+            <FormBox id="form-terms" title={t("Kirayə şərtləri")}>
+              <InputBox name="mileage" label={t("Günlük yürüş limiti, km")} inputMode="numeric" value={values.mileage} onChange={digits("mileage")} onClear={clear("mileage")} error={errors.mileage} required />
+              <InputBox name="minAge" label={t("Minimum yaş")} inputMode="numeric" value={values.minAge} onChange={digits("minAge")} onClear={clear("minAge")} error={errors.minAge} required />
+              <InputBox name="experience" label={t("Sürücülük stajı, il")} inputMode="numeric" value={values.experience} onChange={digits("experience")} onClear={clear("experience")} error={errors.experience} required />
+              <InputBox name="deposit" label={t("Depozit, ₼ (yoxdursa 0)")} inputMode="numeric" value={values.deposit} onChange={digits("deposit")} onClear={clear("deposit")} error={errors.deposit} required />
+              <AreaBox
+                label={t("Əlavə şərtlər")}
+                name="terms"
+                placeholder={t("Sığorta, təhvil yeri, ödəniş qaydası, şəhərdən çıxış…")}
+                value={values.terms}
+                maxLength={MAX_TEXT}
+                onChange={(e) => set("terms", e.target.value)}
+              />
+            </FormBox>
+
+            <FormBox id="form-description" title={t("Əlavə məlumat")} aside={t("{n} simvol qalıb", { n: MAX_TEXT - values.description.length })}>
+              <AreaBox
+                label={t("Əlavə məlumat")}
+                name="description"
+                placeholder={t("Avtomobilin üstünlüklərini və vacib məqamları yazın")}
+                value={values.description}
+                maxLength={MAX_TEXT}
+                onChange={(e) => set("description", e.target.value)}
+              />
+            </FormBox>
+
+            <FormBox id="form-price" title={t("Qiymət")}>
+              <PickBox name="city" label={t("Şəhər")} value={values.city} groups={[{ items: CITIES }]} display={t} onChange={(v) => set("city", v)} noMatch={t("Heç nə tapılmadı")} error={errors.city} required />
+              <InputBox
+                name="amount"
+                label={t("Qiymət, ₼")}
+                inputMode="numeric"
+                value={values.amount}
+                onChange={digits("amount")}
+                onClear={clear("amount")}
+                error={errors.amount}
+                required
+                after={
+                  <UnitSelect aria-label={t("Qiymət növü")} value={values.period} onChange={(e) => set("period", e.target.value as PricePeriod)}>
+                    <option value="day">{t("gün")}</option>
+                    <option value="month">{t("ay")}</option>
+                  </UnitSelect>
                 }
-              }}
-              error={errors.images}
-              disabled={values.images.length >= MAX_PHOTOS}
-            />
-            <div className={styles.photoButton}>
-              <Button icon={<ImagePlus aria-hidden="true" />} onClick={addPhoto} disabled={!photo.trim() || values.images.length >= MAX_PHOTOS}>
-                {t("Əlavə et")}
+              />
+            </FormBox>
+
+            {!editing && (
+              <FormBox id="form-contact" title={t("Əlaqə məlumatları")}>
+                {isAdmin && owners.length > 0 && (
+                  <PickBox
+                    name="ownerId"
+                    label={t("Sahib (boş: yeni sahib)")}
+                    value={values.ownerId}
+                    groups={[{ items: owners.map((owner) => owner.id) }]}
+                    display={(id) => ownerName.get(id) ?? ""}
+                    onChange={(v) => set("ownerId", v)}
+                    noMatch={t("Heç nə tapılmadı")}
+                  />
+                )}
+                {ownerLocked ? (
+                  <p className={styles.note}>{t("Elan seçilmiş sahibin adı və nömrəsi ilə dərc olunacaq.")}</p>
+                ) : (
+                  <>
+                    <Chips
+                      label={t("Elan sahibi")}
+                      value={values.ownerKind}
+                      onChange={(v) => set("ownerKind", v)}
+                      options={[{ value: "person", label: t("Şəxsi sahib") }, { value: "company", label: t("Rentakar şirkəti") }]}
+                    />
+                    <InputBox name="owner" label={values.ownerKind === "company" ? t("Şirkətin adı") : t("Adınız")} value={values.owner} maxLength={80} onChange={(e) => set("owner", e.target.value)} onClear={clear("owner")} error={errors.owner} required />
+                    <InputBox name="phone" label={t("Mobil nömrə")} type="tel" inputMode="tel" value={values.phone} onChange={(e) => set("phone", e.target.value)} onClear={clear("phone")} error={errors.phone} required />
+                    {isAdmin && (
+                      <InputBox name="ownerEmail" label={t("Sahibin e-poçtu")} type="email" value={values.ownerEmail} onChange={(e) => set("ownerEmail", e.target.value)} onClear={clear("ownerEmail")} error={errors.ownerEmail} />
+                    )}
+                  </>
+                )}
+              </FormBox>
+            )}
+
+            {isAdmin && (
+              <FormBox id="form-promotion" title={t("Elanın növü")}>
+                <Chips value={values.promotion} onChange={(v) => set("promotion", v)} options={PROMOTIONS.map((p) => ({ value: p as Promotion, label: p === "standard" ? t("Adi") : p === "vip" ? "VIP" : "Premium" }))} />
+              </FormBox>
+            )}
+
+            {serverError && (
+              <p className={styles.error} role="alert">
+                {serverError}
+              </p>
+            )}
+            <div className={styles.footer}>
+              <p className={styles.terms}>
+                {t("Elanı göndərməklə saytın")}{" "}
+                <Link to="/qaydalar" className={styles.termsLink}>{t("Kirayə qaydaları")}</Link>{" "}
+                {t("və")}{" "}
+                <Link to="/mexfilik" className={styles.termsLink}>{t("Məxfilik siyasəti")}</Link>{" "}
+                {t("ilə razılaşırsınız.")}
+              </p>
+              <Button type="submit" variant="form" disabled={busy}>
+                {busy ? t("Göndərilir…") : editing ? t("Dəyişiklikləri saxla") : isAdmin ? t("Elanı dərc et") : t("Davam et")}
               </Button>
             </div>
-          </div>
-          {values.images.length > 0 && (
-            <ul className={styles.photos}>
-              {values.images.map((src, index) => (
-                <li key={src} className={styles.photo}>
-                  <img className={styles.photoImage} src={src} alt={t("Foto {n}", { n: index + 1 })} loading="lazy" />
-                  {index === 0 && <span className={styles.cover}>{t("Əsas foto")}</span>}
-                  <button type="button" className={styles.remove} aria-label={t("Fotonu sil")} onClick={() => set("images", values.images.filter((x) => x !== src))}>
-                    <Trash2 size={16} aria-hidden="true" />
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
-          <ul className={styles.rules} aria-label={t("Foto qaydaları")}>
-            {rules.map((rule) => <li key={rule} className={styles.rule}>{rule}</li>)}
-          </ul>
-        </section>
-
-        {!editing && (
-          <section className={styles.section} aria-labelledby="contact-form-title">
-            <h2 className={styles.sectionTitle} id="contact-form-title">{t("Əlaqə")}</h2>
-            {isAdmin && ownerOptions.length > 0 && (
-              <SelectField label={t("Sahib")} value={values.ownerId} onChange={(e) => set("ownerId", e.target.value)}>
-                <option value="">{t("Yeni sahib əlavə et")}</option>
-                {ownerOptions.map((owner) => <option key={owner.value} value={owner.value}>{owner.label}</option>)}
-              </SelectField>
-            )}
-            {ownerLocked ? (
-              <p className={styles.note}>{t("Elan seçilmiş sahibin adı və nömrəsi ilə dərc olunacaq.")}</p>
-            ) : (
-              <>
-                <Segmented
-                  name="ownerKind"
-                  label={t("Elan sahibi")}
-                  value={values.ownerKind}
-                  onChange={(v) => set("ownerKind", v)}
-                  options={[{ value: "person", label: t("Şəxsi sahib") }, { value: "company", label: t("Rentakar şirkəti") }]}
-                />
-                <div {...field("owner")}>
-                  <TextField label={values.ownerKind === "company" ? t("Şirkətin adı") : t("Ad")} value={values.owner} onChange={(e) => set("owner", e.target.value)} maxLength={80} error={errors.owner} required />
-                </div>
-                <div {...field("phone")}>
-                  <TextField label={t("Mobil nömrə")} type="tel" inputMode="tel" placeholder={PHONE_EXAMPLE} value={values.phone} onChange={(e) => set("phone", e.target.value)} error={errors.phone} required />
-                </div>
-                {isAdmin && (
-                  <div {...field("ownerEmail")}>
-                    <TextField label={t("Sahibin e-poçtu")} hint={t("Sahib bu ünvanla qeydiyyatdan keçəndə elanı öz kabinetində görəcək.")} type="email" value={values.ownerEmail} onChange={(e) => set("ownerEmail", e.target.value)} error={errors.ownerEmail} />
-                  </div>
-                )}
-              </>
-            )}
-          </section>
+          </>
         )}
-
-        {isAdmin && (
-          <section className={styles.section} aria-labelledby="promo-title">
-            <h2 className={styles.sectionTitle} id="promo-title">{t("Təqdimat")}</h2>
-            <Segmented
-              name="promotion"
-              label={t("Elanın növü")}
-              value={values.promotion}
-              onChange={(v) => set("promotion", v)}
-              options={PROMOTIONS.map((p) => ({ value: p as Promotion, label: p === "standard" ? t("Adi") : p === "vip" ? "VIP" : "Premium" }))}
-            />
-          </section>
-        )}
-
-        <div className={styles.submit}>
-          {serverError && (
-            <p className={styles.error} role="alert">
-              {serverError}
-            </p>
-          )}
-          <Button type="submit" variant="primary" disabled={busy}>
-            {busy ? t("Göndərilir…") : editing ? t("Dəyişiklikləri saxla") : isAdmin ? t("Elanı dərc et") : t("Elanı yoxlanışa göndər")}
-          </Button>
-          {!isAdmin && <p className={styles.note}>{t("Elan admin təsdiqləyəndən sonra kataloqda görünür.")}</p>}
-        </div>
       </form>
-    </FieldRows>
+    </FormCard>
   );
 }

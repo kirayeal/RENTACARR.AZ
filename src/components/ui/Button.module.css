@@ -148,3 +148,46 @@
     border-radius: 0.625vw;
   }
 }
+
+/* The two choices of the sign-in window (Turbo.az: 60px tall, radius 3, 15px bold).
+   "auth" is filled blue; "authAlt" is a blue outline. */
+.auth,
+.authAlt {
+  min-height: 60px;
+  border-radius: 3px;
+  font-size: var(--rc-size-base);
+  font-weight: var(--rc-weight-bold);
+}
+
+.auth {
+  background: var(--rc-blue);
+  color: var(--rc-on-dark);
+}
+
+.auth:hover:not(:disabled) {
+  background: var(--rc-blue-dark);
+}
+
+.authAlt {
+  border-color: var(--rc-auth-alt);
+  background: var(--rc-bg);
+  color: var(--rc-auth-alt);
+}
+
+.authAlt:hover:not(:disabled) {
+  background: var(--rc-blue-soft);
+}
+
+/* Main button of the listing form (Turbo.az "Davam et"): 54px, radius 12, blue, 16px bold white. */
+.form {
+  min-height: 54px;
+  border-radius: var(--rc-radius-lg);
+  background: var(--rc-blue);
+  color: var(--rc-on-dark);
+  font-size: var(--rc-size-lg);
+  font-weight: var(--rc-weight-bold);
+}
+
+.form:hover:not(:disabled) {
+  background: var(--rc-blue-dark);
+}

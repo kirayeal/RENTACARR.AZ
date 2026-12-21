@@ -1,34 +1,51 @@
-/* Turbo.az listing page: main column and a 310px sidebar of grey boxes, 20px apart; one column below 1024px. */
+/*
+  Turbo.az listing page, measured at 1440px.
+  Breadcrumbs 16px/19px, underlined, split by grey dots, 16px under the header; the title 24px/29px bold 30px
+  lower with the 15px actions on its right (20px icons, 25px apart); photos 20px under it. Under the photos the
+  15px number line 21px away, then blocks split by lines with 30px padding: properties, the description
+  (15px/24px) and rental terms. Sidebar 310px, its parts 10px apart. Scrolled past, the title bar pins to the top
+  and the sidebar follows the page; the owner's other cars and similar ones sit on a grey band below.
+  One column below 1024px.
+*/
 .page {
   min-height: 60vh;
   background: var(--rc-bg);
 }
 
 .inner {
-  padding-top: 15px;
-  padding-bottom: 40px;
+  padding-top: 16px;
 }
 
 .crumbs {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px;
-  margin-bottom: 15px;
-  color: var(--rc-hint);
-  font-size: var(--rc-size-md);
+  column-gap: 20px;
+  margin-bottom: 30px;
+  font-size: var(--rc-size-lg);
+  line-height: 19px;
 }
 
 .crumb {
-  color: var(--rc-muted);
+  position: relative;
+  color: var(--rc-ink);
+  text-decoration: underline;
+}
+
+/* The grey dot between two crumbs, in the middle of the 20px gap. */
+.crumb + .crumb::before {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: -11px;
+  width: 2px;
+  height: 2px;
+  border-radius: var(--rc-radius-round);
+  background: var(--rc-muted);
 }
 
 .crumb:hover {
   color: var(--rc-blue);
-}
-
-.crumbCurrent {
-  color: var(--rc-ink);
 }
 
 .state {
@@ -44,20 +61,102 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) 310px;
   grid-template-areas:
-    "title title"
+    "head head"
     "photos side"
     "main side";
   grid-template-rows: auto auto 1fr;
   column-gap: 20px;
-  row-gap: 20px;
+}
+
+.head {
+  grid-area: head;
+  margin-bottom: 21px;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+/* Scrolled past: the title bar pins to the top of the window, 60px white with a line under it and the mark
+   in front of the title (Turbo.az). Its content lines up with the page column. */
+.pinned {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 40;
+  height: 61px;
+  padding: 0 max(var(--rc-gutter), calc((100% - var(--rc-width)) / 2));
+  border-bottom: 1px solid var(--rc-line);
+  background: var(--rc-bg);
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.mark {
+  display: flex;
+  flex: none;
+}
+
+.markIcon {
+  width: 30px;
+  height: 30px;
 }
 
 .title {
-  grid-area: title;
+  min-width: 0;
   color: var(--rc-ink);
-  font-size: var(--rc-size-2xl);
-  font-weight: var(--rc-weight-medium);
-  line-height: 27px;
+  font-size: var(--rc-size-title);
+  font-weight: var(--rc-weight-bold);
+  line-height: 29px;
+}
+
+.actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 25px;
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 24px;
+  color: var(--rc-ink);
+  font-size: var(--rc-size-base);
+  line-height: 18px;
+}
+
+.report {
+  gap: 7px; /* the flag sits closer to its words than the heart does */
+}
+
+.action:hover {
+  color: var(--rc-blue);
+}
+
+.actionIcon {
+  width: 18px;
+  height: 18px;
+}
+
+.heart {
+  width: 20px;
+  height: 18px;
+  fill: none;
+  stroke-width: 2;
+}
+
+.saved {
+  color: var(--rc-red);
+  fill: currentColor;
 }
 
 .photos {
@@ -65,39 +164,19 @@
   min-width: 0;
 }
 
+/* The sidebar scrolls with the page until its bottom reaches the window's bottom (13px above it), then stays;
+   a short one stays under the pinned title bar. */
 .side {
+  --pinned-top: 71px;
+  --window-gap: 13px;
   grid-area: side;
+  position: sticky;
+  top: min(var(--pinned-top), calc(100vh - var(--window-gap) - var(--side-height, 0px)));
+  align-self: start;
   display: flex;
   flex-direction: column;
   gap: 10px;
   min-width: 0;
-}
-
-.priceBox {
-  padding: 20px;
-  border-radius: var(--rc-radius);
-  background: var(--rc-soft);
-}
-
-.price {
-  color: var(--rc-ink);
-  font-size: var(--rc-size-2xl);
-  font-weight: var(--rc-weight-bold);
-  line-height: 27px;
-}
-
-.per {
-  margin-top: 2px;
-  color: var(--rc-ink);
-  font-size: var(--rc-size-lg);
-  font-weight: var(--rc-weight-medium);
-  line-height: 20px;
-}
-
-.specLine {
-  margin-top: 10px;
-  color: var(--rc-muted);
-  font-size: var(--rc-size-md);
 }
 
 /* The admin's actions on someone's listing: 150px outlined buttons. */
@@ -123,56 +202,53 @@
   background: var(--rc-blue-soft);
 }
 
-.textActions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 20px;
-  padding-top: 10px;
-}
-
-.textAction {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 24px;
-  color: var(--rc-ink);
-  font-size: var(--rc-size-base);
-}
-
-.textAction:hover {
-  color: var(--rc-blue);
-}
-
-.saved {
-  color: var(--rc-red);
-  fill: var(--rc-red);
-}
-
-.number {
-  width: 100%;
-  color: var(--rc-muted);
-  font-size: var(--rc-size-md);
-}
-
 .main {
   grid-area: main;
-  display: flex;
-  flex-direction: column;
-  gap: 30px;
   min-width: 0;
 }
 
-.block {
+/* "№ … • Yerləşdirilib: …" with grey dots between the parts. */
+.meta {
   display: flex;
-  flex-direction: column;
-  gap: 20px;
+  flex-wrap: wrap;
+  column-gap: 20px;
+  margin-top: 21px;
+  padding-bottom: 20px;
+  color: var(--rc-ink);
+  font-size: var(--rc-size-base);
+  line-height: 18px;
+}
+
+.meta > span {
+  position: relative;
+}
+
+.meta > span + span::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: -11px;
+  width: 2px;
+  height: 2px;
+  border-radius: var(--rc-radius-round);
+  background: var(--rc-muted);
+}
+
+.block {
+  padding: 30px 0;
+  border-top: 1px solid var(--rc-line);
 }
 
 .blockTitle {
+  margin-bottom: 10px;
   color: var(--rc-ink);
-  font-size: var(--rc-size-lg);
-  font-weight: var(--rc-weight-medium);
-  line-height: 20px;
+  font-size: var(--rc-size-base);
+  font-weight: var(--rc-weight-bold);
+  line-height: 24px;
+}
+
+.specLink {
+  text-decoration: underline;
 }
 
 .specLink:hover {
@@ -182,16 +258,36 @@
 .text {
   color: var(--rc-ink);
   font-size: var(--rc-size-base);
-  line-height: 22px;
+  line-height: 24px;
   white-space: pre-line;
   overflow-wrap: anywhere;
 }
 
-.related {
-  margin-top: 40px;
+/* Equipment: 15px items in soft pills, 10px apart. */
+.extras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 0;
+  list-style: none;
 }
 
-/* Phones and tablets: photo edge to edge first, then title, price and owner, then the properties. */
+.extra {
+  padding: 8px 14px;
+  border-radius: var(--rc-radius-round);
+  background: var(--rc-soft);
+  color: var(--rc-ink);
+  font-size: var(--rc-size-base);
+  line-height: 20px;
+}
+
+/* Lists under the listing on a soft grey band across the window. */
+.lists {
+  padding: 30px 0 35px;
+  background: var(--rc-soft);
+}
+
+/* Phones and tablets: photo edge to edge first, then title and actions, price and owner, then the properties. */
 @media (max-width: 1023px) {
   .inner {
     padding-top: 0;
@@ -205,38 +301,54 @@
     margin-top: 15px;
   }
 
+  .side {
+    position: static;
+  }
+
   .layout {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       "photos"
-      "title"
+      "head"
       "side"
       "main";
     grid-template-rows: none;
-    row-gap: 15px;
+  }
+
+  .head {
+    margin: 15px 0;
+  }
+
+  .bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
   }
 
   .title {
     font-size: var(--rc-size-lg);
+    font-weight: var(--rc-weight-medium);
     line-height: 20px;
   }
 
-  .priceBox {
-    padding: 0;
-    background: transparent;
+  .actions {
+    flex-wrap: wrap;
+    gap: 10px 20px;
   }
 
-  .price {
-    font-size: 24px;
-    font-weight: var(--rc-weight-medium);
-    line-height: 29px;
-  }
-
-  .per {
+  .meta {
+    margin-top: 15px;
+    padding-bottom: 15px;
     color: var(--rc-muted);
-    font-size: var(--rc-size-base);
-    font-weight: var(--rc-weight-regular);
-    line-height: 18px;
+    font-size: var(--rc-size-md);
+  }
+
+  .block {
+    padding: 20px 0;
+  }
+
+  .lists {
+    padding: 20px 0;
   }
 
   .ownerActions {

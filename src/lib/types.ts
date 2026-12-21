@@ -26,6 +26,10 @@ export interface ListingDetails {
   experience: number | null;
   description: string;
   terms: string;
+  /** Body colour, one of COLORS (shared/catalog.js); empty or missing when not given. */
+  color?: string;
+  /** Items from EQUIPMENT (shared/catalog.js). */
+  equipment?: string[];
   image: string;
   images: string[];
 }

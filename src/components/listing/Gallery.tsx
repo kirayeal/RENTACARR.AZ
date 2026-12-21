@@ -1,5 +1,5 @@
 // The photos on a listing page, laid out like Turbo.az: a dark 480px frame (330px edge to edge on phones)
-// with arrows, a counter and a zoom button, thumbnails 70 × 50 under it on computers, swipe on touch screens.
+// with arrows, a counter and a zoom button, nine 70 × 50 thumbnails across under it on computers, swipe on touch screens.
 // A click on the photo opens the full-screen viewer.
 import { useState, type ReactNode } from "react";
 import { ChevronLeft, ChevronRight, Maximize2 } from "lucide-react";
@@ -8,8 +8,8 @@ import { useSwipe } from "../../lib/useSwipe";
 import { GalleryViewer, type ViewerInfo } from "./GalleryViewer";
 import styles from "./Gallery.module.css";
 
-/** Thumbnails shown under the photo; the last one says "+N" when there are more photos. */
-const THUMBS = 8;
+/** Thumbnails shown under the photo (Turbo.az shows 9); the last one says "+N şəkil" when there are more photos. */
+const THUMBS = 9;
 
 interface Props {
   images: string[];
@@ -74,7 +74,7 @@ export function Gallery({ images, name, info, marks }: Props) {
                   aria-current={i === index}
                 >
                   <img className={styles.thumbImage} src={src} alt="" loading="lazy" width={70} height={50} />
-                  {last && <span className={styles.more}>+{more + 1}</span>}
+                  {last && <span className={styles.more}>{t("+{n} şəkil", { n: more })}</span>}
                 </button>
               </li>
             );

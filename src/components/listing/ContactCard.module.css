@@ -1,17 +1,52 @@
-/* Turbo.az sidebar box: 20px padding on the soft grey, 50px avatar, green phone button. */
+/*
+  Turbo.az listing sidebar card, measured at 1440px: soft grey, 1px frame (blue for companies), radius 7,
+  padding 20. Price 22px/27px bold, 20px below it a line; then 15px gaps: 50px avatar with a 16px name,
+  the 72px green button (15px title, 18px bold number with an 18px icon), the 50px blue button, a line,
+  and 20px below it the note (14px/17px) and the 15px link.
+  Phones and tablets: the price stands alone and the owner part is a grey box of its own.
+*/
 .card {
+  padding: 20px;
+  border: 1px solid transparent;
+  border-radius: var(--rc-radius);
+  background: var(--rc-soft);
+}
+
+.company {
+  border-color: var(--rc-blue);
+}
+
+.priceBlock {
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--rc-card-line);
+}
+
+.price {
+  color: var(--rc-ink);
+  font-size: var(--rc-size-2xl);
+  font-weight: var(--rc-weight-bold);
+  line-height: 27px;
+}
+
+.per {
+  margin-top: 2px;
+  color: var(--rc-ink);
+  font-size: var(--rc-size-lg);
+  font-weight: var(--rc-weight-medium);
+  line-height: 20px;
+}
+
+.body {
   display: flex;
   flex-direction: column;
   gap: 15px;
-  padding: 20px;
-  border-radius: var(--rc-radius);
-  background: var(--rc-soft);
+  padding-top: 15px;
 }
 
 .owner {
   display: flex;
   align-items: center;
-  gap: 15px;
+  gap: 10px;
 }
 
 .avatar {
@@ -26,48 +61,37 @@
   color: var(--rc-on-dark);
 }
 
-.who {
-  min-width: 0;
-}
-
 .name {
+  min-width: 0;
   overflow: hidden;
   color: var(--rc-ink);
   font-size: var(--rc-size-lg);
-  font-weight: var(--rc-weight-regular);
+  font-weight: var(--rc-weight-medium);
   line-height: 19px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.kind {
-  margin-top: 2px;
-  color: var(--rc-muted);
-  font-size: var(--rc-size-md);
-}
-
-.more {
-  color: var(--rc-link);
-  font-size: var(--rc-size-base);
-}
-
-.more:hover {
-  text-decoration: underline;
-}
-
 .actions {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 15px;
+}
+
+.icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
 }
 
 .show {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 10px;
+  gap: 9px;
   width: 100%;
-  padding: 10px 0;
+  height: 72px;
+  padding-top: 10px;
   border-radius: var(--rc-radius);
   background: var(--rc-green);
   color: var(--rc-on-dark);
@@ -77,35 +101,26 @@
   background: var(--rc-green-dark);
 }
 
-.showIcon,
-.numberIcon {
-  flex: none;
-  width: 30px;
-  height: 30px;
-  padding: 5px;
-}
-
-.showText {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
 .showTitle {
   font-size: var(--rc-size-base);
   line-height: 18px;
 }
 
 .showNumber {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   font-size: var(--rc-size-xl);
-  font-weight: var(--rc-weight-medium);
+  font-weight: var(--rc-weight-bold);
   line-height: 22px;
 }
 
 .number {
   display: flex;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
+  gap: 12px;
+  height: 72px;
   color: var(--rc-ink);
   font-size: var(--rc-size-2xl);
   font-weight: var(--rc-weight-bold);
@@ -117,23 +132,31 @@
 }
 
 .numberIcon {
+  width: 22px;
+  height: 22px;
   color: var(--rc-green);
 }
 
-.whatsapp {
+.write {
+  --rc-chat-dots: var(--rc-blue);
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  min-height: 44px;
-  border: 1px solid var(--rc-whatsapp);
+  gap: 12px;
+  height: 50px;
   border-radius: var(--rc-radius);
-  color: var(--rc-whatsapp);
+  background: var(--rc-blue);
+  color: var(--rc-on-dark);
   font-size: var(--rc-size-base);
 }
 
-.whatsapp:hover {
-  background: var(--rc-bg);
+.writeText {
+  margin-bottom: 4px; /* Turbo.az sits the words 2px above the middle, the icon in the middle */
+}
+
+.write:hover {
+  --rc-chat-dots: var(--rc-blue-dark);
+  background: var(--rc-blue-dark);
 }
 
 .note {
@@ -144,15 +167,66 @@
   font-size: var(--rc-size-sm);
 }
 
-.safety {
-  color: var(--rc-muted);
-  font-size: var(--rc-size-xs);
-  line-height: 1.35;
+.about {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 15px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rc-card-line);
 }
 
-/* Phones and tablets: the call and message buttons live in the fixed bottom bar. */
-/* Phones and tablets: the call and message buttons are in the bar at the bottom; the name is 15px/18px. */
+.safety {
+  color: var(--rc-muted);
+  font-size: var(--rc-size-md);
+  line-height: 17px;
+}
+
+.more {
+  color: var(--rc-ink);
+  font-size: var(--rc-size-base);
+  line-height: 18px;
+  text-decoration: underline;
+}
+
+.more:hover {
+  color: var(--rc-blue);
+}
+
+/* Phones and tablets: price on the page, owner in its own grey box; calls are in the bottom bar. */
 @media (max-width: 1023px) {
+  .card {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .priceBlock {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .price {
+    font-size: var(--rc-size-title);
+    font-weight: var(--rc-weight-medium);
+    line-height: 29px;
+  }
+
+  .per {
+    color: var(--rc-muted);
+    font-size: var(--rc-size-base);
+    font-weight: var(--rc-weight-regular);
+    line-height: 18px;
+  }
+
+  .body {
+    margin-top: 10px;
+    padding: 20px;
+    border-radius: var(--rc-radius);
+    background: var(--rc-soft);
+  }
+
   .actions {
     display: none;
   }
@@ -160,5 +234,10 @@
   .name {
     font-size: var(--rc-size-base);
     line-height: 18px;
+  }
+
+  .about {
+    padding-top: 0;
+    border-top: 0;
   }
 }

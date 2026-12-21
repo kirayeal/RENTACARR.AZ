@@ -53,21 +53,24 @@ function Page({ route }: { route: Route }) {
   }
 }
 
+/** Every page sits between the site header and footer, except the sign-in window,
+    which (like Turbo.az) fills the whole screen on its own. */
 function Frame() {
   const route = useRoute();
+  const bare = route.page === "login";
 
   return (
     <>
       <a href="#main" className="skip-link">
         Əsas məzmuna keç
       </a>
-      <TopBar />
-      <Header />
+      {!bare && <TopBar />}
+      {!bare && <Header />}
       <main id="main">
         <Page route={route} />
       </main>
-      <Footer />
-      <TabBar />
+      {!bare && <Footer />}
+      {!bare && <TabBar />}
     </>
   );
 }

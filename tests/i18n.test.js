@@ -3,7 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { CATEGORIES, FUELS, TRANSMISSIONS } from "../shared/catalog.js";
+import { CATEGORIES, COLORS, EQUIPMENT, FUELS, TRANSMISSIONS } from "../shared/catalog.js";
 
 const root = path.resolve(import.meta.dirname, "..");
 const files = (dir) =>
@@ -34,7 +34,7 @@ test("the dictionary has three filled columns, no duplicates and matching placeh
 
 test("every t(\"…\") text and every catalogue value is translated", () => {
   const keys = new Set(rows.map((row) => row[0]));
-  const used = new Set([...CATEGORIES, ...FUELS, ...TRANSMISSIONS]);
+  const used = new Set([...CATEGORIES, ...FUELS, ...TRANSMISSIONS, ...COLORS.map((c) => c.name), ...EQUIPMENT]);
   for (const file of files(path.join(root, "src"))) {
     const text = fs.readFileSync(file, "utf8");
     for (const match of text.matchAll(/\bt\("((?:[^"\\]|\\.)*)"/g)) used.add(JSON.parse(`"${match[1]}"`));

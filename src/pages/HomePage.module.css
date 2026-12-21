@@ -11,12 +11,32 @@
   background: var(--rc-search);
 }
 
+/* After a search: "Avtomobil kirayəsi  4 elan" at the bottom of the grey band (the form above ends 21px under its buttons). */
+.found {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding-bottom: 20px;
+}
+
+.foundTitle {
+  color: var(--rc-ink);
+  font-size: var(--rc-size-xl);
+  font-weight: var(--rc-weight-bold);
+  line-height: 22px;
+}
+
+.foundCount {
+  color: var(--rc-muted);
+  font-size: var(--rc-size-base);
+}
+
 .notice {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--rc-space-3);
-  margin-top: var(--rc-space-4);
+  margin: var(--rc-space-4) 0;
   padding: var(--rc-space-3) var(--rc-space-4);
   background: var(--rc-amber-soft);
   border-radius: var(--rc-radius);
@@ -39,6 +59,54 @@
 .band {
   background: var(--rc-page);
   border-bottom: 1px solid var(--rc-line);
+}
+
+/* The line under a list's band: "N elan" on the left, "Axtarışı saxla" and the sort box on the right. */
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 15px;
+  min-height: 35px;
+  margin-top: 15px;
+}
+
+.total {
+  padding-top: 3px; /* Turbo sets the count 1.5px below the middle of the sort box */
+  color: var(--rc-total);
+  font-size: var(--rc-size-total);
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+/* "Axtarışı saxla": the same 35px rounded box as the sort box beside it. */
+.save {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 35px;
+  padding: 0 12px 0 10px;
+  border: 1px solid var(--rc-sort-border);
+  border-radius: 14px;
+  background: var(--rc-bg);
+  color: var(--rc-ink);
+  font-size: var(--rc-size-base);
+}
+
+.save:hover {
+  border-color: var(--rc-blue);
+}
+
+.saveIcon {
+  width: 16px;
+  height: 16px;
+  color: var(--rc-sort-arrow);
 }
 
 .list {
@@ -66,6 +134,23 @@
     margin: 15px 0;
     background: var(--rc-soft);
     border-bottom: 0;
+  }
+
+  .found {
+    padding-bottom: 15px;
+  }
+
+  .foundTitle {
+    font-size: var(--rc-size-lg);
+  }
+
+  .bar {
+    margin: 0 0 15px;
+  }
+
+  .total {
+    padding-top: 0;
+    font-size: var(--rc-size-base);
   }
 
   .list {

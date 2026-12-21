@@ -83,6 +83,15 @@ test("a listing has one price, per day or per month, and never a weekly price", 
   assert.equal(monthly.terms, "Təhvil yeri razılaşdırılır.");
 });
 
+test("colour and equipment keep known values only", () => {
+  const car = cleanListing({ ...listing, color: "Qara", equipment: ["Kondisioner", "Uçan xalça", "Lyuk", "Kondisioner"] });
+  assert.equal(car.color, "Qara");
+  assert.deepEqual(car.equipment, ["Kondisioner", "Lyuk"]);
+  const plain = cleanListing({ ...listing, color: "#000", equipment: "Lyuk" });
+  assert.equal(plain.color, "");
+  assert.deepEqual(plain.equipment, []);
+});
+
 test("invalid prices, requirements and photo addresses are rejected", () => {
   for (const invalid of [{ price: 0 }, { price: 10001 }, { period: "month", monthlyPrice: 0 }, { period: "month", monthlyPrice: "NaN" }, { period: "month", monthlyPrice: 300001 }, { deposit: -1 }, { mileage: 0 }, { minAge: 17 }, { experience: -1 }, { images: ["javascript:alert(1)"] }]) {
     assert.throws(() => cleanListing({ ...listing, ...invalid }), JSON.stringify(invalid));

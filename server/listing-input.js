@@ -2,6 +2,7 @@
 // Checks and cleans what a visitor sends for a listing. Everything else in the request is ignored.
 import { httpError } from "./http.js";
 import { dailyShare } from "../shared/price.js";
+import { COLORS, EQUIPMENT } from "../shared/catalog.js";
 
 export const DEFAULT_PHOTO = "/photos/journey.jpg";
 const MAX_PHOTOS = 8;
@@ -71,6 +72,9 @@ export function cleanListing(input) {
     experience: number("experience", 0, 60),
     description: String(input.description || "").trim().slice(0, 2000),
     terms: String(input.terms || "").trim().slice(0, 2000),
+    // Optional: an unknown colour or equipment item is dropped, not an error.
+    color: COLORS.some((c) => c.name === input.color) ? input.color : "",
+    equipment: Array.isArray(input.equipment) ? EQUIPMENT.filter((item) => input.equipment.includes(item)) : [],
     image: images[0],
     images,
   };

@@ -8,10 +8,10 @@ import { useT } from "../i18n/i18n";
 import { useCatalog } from "../state/catalog";
 import { useSession } from "../state/session";
 import { useToast } from "../state/toast";
-import { Container } from "../components/layout/Container";
 import { CONTACT_EMAIL } from "../../shared/site.js";
 import { ProfileForm } from "../components/account/ProfileForm";
 import { ListingForm, initialValues, type ListingFormValues } from "../components/listing/ListingForm";
+import { FormCard } from "../components/listing/form/FormCard";
 import { ButtonLink } from "../components/ui/Button";
 import { Empty } from "../components/ui/Empty";
 import { NotFoundPage } from "./NotFoundPage";
@@ -28,6 +28,8 @@ function details(values: ListingFormValues) {
     type: values.type,
     fuel: values.fuel,
     transmission: values.transmission,
+    color: values.color,
+    equipment: values.equipment,
     terms: values.terms,
     description: values.description,
     images: values.images,
@@ -98,7 +100,7 @@ export function ListingFormPage({ id }: { id?: string }) {
   if (!profile?.complete)
     return (
       <Shell title={title}>
-        <section className={styles.card}>
+        <section className={styles.profile}>
           <h2 className={styles.cardTitle}>{t("Əvvəlcə əlaqə məlumatlarınızı yazın")}</h2>
           <p className={styles.lead}>{t("Kirayəçilər sizinlə bu ad və nömrə ilə əlaqə saxlayacaq.")}</p>
           <ProfileForm submitLabel={t("Davam et")} />
@@ -158,28 +160,24 @@ export function ListingFormPage({ id }: { id?: string }) {
   };
 
   return (
-    <Shell title={title} wide>
-      <ListingForm
-        key={listing?.id ?? "new"}
-        initial={initial}
-        isAdmin={user.isAdmin}
-        owners={workspace?.owners ?? []}
-        editing={editing}
-        busy={busy}
-        serverError={error}
-        onSubmit={submit}
-      />
-    </Shell>
+    <ListingForm
+      key={listing?.id ?? "new"}
+      initial={initial}
+      isAdmin={user.isAdmin}
+      owners={workspace?.owners ?? []}
+      editing={editing}
+      busy={busy}
+      serverError={error}
+      onSubmit={submit}
+    />
   );
 }
 
-function Shell({ title, wide, children }: { title: string; wide?: boolean; children: ReactNode }) {
+/** Every state before the form (sign in, loading, limits, sent) shows in the same card as the form. */
+function Shell({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <Container className={styles.page}>
-      <div className={wide ? styles.wide : styles.narrow}>
-        <h1 className={styles.title}>{title}</h1>
-        {children}
-      </div>
-    </Container>
+    <FormCard title={title}>
+      <div className={styles.body}>{children}</div>
+    </FormCard>
   );
 }

@@ -21,6 +21,7 @@
   --rc-hint: #b1b8c6;
   --rc-line: #eaebf2; /* light dividers */
   --rc-line-strong: #dfe3e9; /* control borders */
+  --rc-card-line: #e1e2e8; /* lines inside the listing sidebar card */
   --rc-field-border: var(--rc-line-strong); /* every input, select and toggle box; a list can set it to transparent */
   --rc-field-border-hover: var(--rc-hint);
   --rc-bg: #ffffff;
@@ -30,7 +31,8 @@
   --rc-bar-line: #e1ecf9; /* cabinet menu bar border */
   --rc-bar-ink: #868686; /* cabinet menu items */
   --rc-sort-border: #e0dfdf; /* sort select */
-  --rc-sort-label: #323232; /* "Sırala" caption */
+  --rc-sort-arrow: #196ed1; /* chevron in the sort select */
+  --rc-total: #000000; /* "N elan" line above search results */
   --rc-table-head: #fbfcfd; /* cabinet table header */
   --rc-table-head-line: #c6dcf5;
   --rc-table-line: #f3f5f6;
@@ -54,7 +56,9 @@
   --rc-link: #4c88f9;
   --rc-blue-soft: #eff5ff;
   --rc-session: #2289f8; /* sign-in and register button */
-  --rc-auth-hint: #a6abb4; /* line under the logo on the sign-in page */
+  --rc-auth-hint: #a6abb4; /* line under the logo and the terms line of the sign-in window */
+  --rc-auth-alt: #1877f2; /* outline button of the sign-in window */
+  --rc-auth-close: #b7bdd2; /* close circle of the sign-in window */
   --rc-radio: #007eff; /* checked radio ring */
   --rc-th: #4886ff; /* table column titles in the cabinet, the chosen top-up amount */
   --rc-chip-line: #eceff1; /* top-up amount buttons */
@@ -65,9 +69,7 @@
   --rc-amber: #b26a00;
   --rc-amber-soft: #fff4e0;
   --rc-danger: #ff586d;
-  --rc-error: #c51e2b; /* computer form errors */
-  --rc-form-note: #888888; /* computer form hints */
-  --rc-photo-rule: #9b9b9b; /* photo rules beside the listing form */
+  --rc-field-fill: #fafbff; /* listing form: filled boxes, chips, photo tiles */
   --rc-whatsapp: #1fa855;
   --rc-gallery: #121212; /* phone full-screen gallery */
   --rc-gallery-desktop: #000000; /* computer full-screen gallery */
@@ -78,6 +80,27 @@
   --rc-gallery-count: rgba(0, 0, 0, 0.25); /* counter pill in the full-screen gallery */
   --rc-photo-more: rgba(0, 0, 0, 0.51); /* "+N" over the last thumbnail */
   --rc-avatar: #d8d8d8;
+  /* Body colours of a car (COLORS in shared/catalog.js), the swatches of the listing form */
+  --rc-car-black: #000000;
+  --rc-car-asphalt: #505050;
+  --rc-car-grey: #808080;
+  --rc-car-silver: #c0c0c0;
+  --rc-car-white: #f8f4f1;
+  --rc-car-beige: #f5f5dc;
+  --rc-car-cherry: #9b2d30;
+  --rc-car-red: #ff0000;
+  --rc-car-pink: #ffc0cb;
+  --rc-car-orange: #ffa500;
+  --rc-car-gold: #ffd700;
+  --rc-car-yellow: #ffff00;
+  --rc-car-olive: #4e5720;
+  --rc-car-darkgreen: #2d4936;
+  --rc-car-green: #16d114;
+  --rc-car-lightgreen: #afd3af;
+  --rc-car-lightblue: #42aaff;
+  --rc-car-blue: #0000ff;
+  --rc-car-violet: #8b00ff;
+  --rc-car-brown: #964b00;
   --rc-overlay: rgba(0, 0, 0, 0.4);
   --rc-photo-shade: rgba(0, 0, 0, 0.4);
   --rc-heart-fill: rgba(0, 0, 0, 0.2); /* the empty "save" heart on a photo */
@@ -104,6 +127,8 @@
   --rc-size-xl: 18px;
   --rc-size-2xl: 22px;
   --rc-size-3xl: 26px;
+  --rc-size-total: 17px; /* "N elan" line above search results */
+  --rc-size-title: 24px; /* listing title, phone price, balance */
   --rc-size-logo-mobile: 17px;
   --rc-size-tab: 8px; /* captions of the phone bottom bar */
   --rc-weight-regular: 400;
@@ -125,12 +150,10 @@
   --rc-radius-sm: 4px;
   --rc-radius: 7px;
   --rc-radius-lg: 12px;
+  --rc-radius-xl: 20px; /* listing form card and its sections */
   --rc-radius-round: 999px;
   --rc-control: 48px;
   --rc-control-sm: 36px;
-  --rc-form-label: 175px; /* label column of a computer form row */
-  --rc-form-field: 300px; /* box of a computer form row */
-  --rc-form-row: 54px; /* phone form row */
   --rc-width: 970px; /* desktop content width */
   --rc-gutter: 20px; /* desktop side padding */
   --rc-gutter-mobile: 15px; /* phone and tablet side padding */
