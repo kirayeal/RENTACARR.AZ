@@ -1,105 +1,326 @@
+/*
+  Company list, measured from Turbo.az's dealer page (1366 and 1600 wide): the page runs the full
+  width with 72px sides; a 24px bold title; a 42px filter row; cards three to a row, 20px apart,
+  a light fill with a 1px line and 16px corners, 20px / 24px inside.
+*/
 .page {
   min-height: 60vh;
-  padding-bottom: var(--rc-space-10);
-}
-
-.band {
-  background: var(--rc-soft);
-  border-bottom: 1px solid var(--rc-line);
-}
-
-.band > div {
-  display: flex;
-  align-items: baseline;
-  gap: var(--rc-space-3);
-  min-height: 56px;
-  padding-top: var(--rc-space-4);
-  padding-bottom: var(--rc-space-4);
+  padding: 38px var(--rc-gutter-wide) var(--rc-space-10);
 }
 
 .title {
   color: var(--rc-ink);
-  font-size: var(--rc-size-lg);
-  font-weight: var(--rc-weight-medium);
+  font-size: var(--rc-size-title);
+  font-weight: var(--rc-weight-bold);
+  line-height: 28px;
   text-transform: uppercase;
 }
 
-.count {
+.filters {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  margin: 22px 0 31px;
+}
+
+.city {
+  --rc-control: 42px;
+  --rc-radius: 12px;
+  --rc-field-border: var(--rc-dealer-line);
+  --rc-field-bg: var(--rc-field-fill);
+  width: 218px;
+}
+
+.search {
+  position: relative;
+  width: 308px;
+}
+
+.searchIcon {
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  width: 18px;
+  height: 18px;
   color: var(--rc-muted);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.searchInput {
+  width: 100%;
+  height: 42px;
+  padding: 0 15px 0 40px;
+  background: var(--rc-bg);
+  border: 1px solid var(--rc-dealer-line);
+  border-radius: 12px;
+  color: var(--rc-text);
   font-size: var(--rc-size-md);
 }
 
-.list {
-  padding-top: var(--rc-space-6);
+.searchInput::placeholder {
+  color: var(--rc-muted);
+}
+
+.searchInput:focus,
+.sortSelect:focus {
+  outline: none;
+  border-color: var(--rc-blue);
+}
+
+.sort {
+  position: relative;
+  width: 218px;
+  margin-left: auto;
+}
+
+.sortIcon {
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  width: 16px;
+  height: 16px;
+  color: var(--rc-red);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.sortChevron {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  width: 22px;
+  height: 22px;
+  color: var(--rc-muted);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+/* Turbo.az's "Yalnız rəsmi" chip; here it keeps companies that rent at least one car without a deposit. */
+.chip {
+  height: 46px;
+  padding: 0 15px;
+  border-radius: var(--rc-radius-lg);
+  background: var(--rc-soft);
+  color: var(--rc-text);
+  font-size: var(--rc-size-base);
+  white-space: nowrap;
+  transition: background var(--rc-ease), color var(--rc-ease);
+}
+
+.chip:hover {
+  background: var(--rc-line);
+}
+
+.chipOn,
+.chipOn:hover {
+  background: var(--rc-red);
+  color: var(--rc-on-dark);
+}
+
+.sortSelect {
+  width: 100%;
+  height: 42px;
+  padding: 0 36px 0 40px;
+  appearance: none;
+  background: var(--rc-field-fill);
+  border: 1px solid var(--rc-dealer-line);
+  border-radius: 12px;
+  color: var(--rc-muted);
+  font-size: var(--rc-size-lg);
+  cursor: pointer;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--rc-space-4);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
 }
 
 .card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 24px 19px;
+  background: var(--rc-field-fill);
+  border: 1px solid var(--rc-dealer-line);
+  border-radius: 16px;
+}
+
+.head {
   display: flex;
   align-items: center;
-  gap: var(--rc-space-4);
-  padding: var(--rc-space-4) var(--rc-space-5);
-  border-radius: var(--rc-radius-lg);
-  background: var(--rc-bg);
-  box-shadow: var(--rc-shadow);
-  transition: box-shadow var(--rc-ease);
+  gap: 11px;
 }
 
-.card:hover {
-  box-shadow: var(--rc-shadow-strong);
-}
-
-.avatar {
+.logo {
   display: flex;
   align-items: center;
   justify-content: center;
   flex: none;
-  width: 52px;
-  height: 52px;
+  width: 56px;
+  height: 56px;
   border-radius: var(--rc-radius-lg);
-  background: var(--rc-blue-soft);
-  color: var(--rc-blue);
+  background: var(--rc-ink);
+  color: var(--rc-on-dark);
+  font-size: var(--rc-size-2xl);
+  font-weight: var(--rc-weight-bold);
 }
 
-.body {
+.who {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  flex: 1;
   min-width: 0;
 }
 
 .name {
   overflow: hidden;
   color: var(--rc-ink);
-  font-size: var(--rc-size-lg);
-  font-weight: var(--rc-weight-medium);
+  font-size: var(--rc-size-xl);
+  font-weight: var(--rc-weight-bold);
+  line-height: 22px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.meta {
-  color: var(--rc-text);
-  font-size: var(--rc-size-base);
+/* The whole card opens the company, as on Turbo.az; the phone button sits above this layer. */
+.name::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
 }
 
-.cities {
+.count {
   color: var(--rc-muted);
   font-size: var(--rc-size-md);
+  line-height: 18px;
 }
 
-.arrow {
-  flex: none;
-  color: var(--rc-hint);
+.about {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-top: 16px;
+  color: var(--rc-text);
+  font-size: var(--rc-size-md);
+  line-height: 22px;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.place {
+  margin-top: 6px;
+  color: var(--rc-text);
+  font-size: var(--rc-size-md);
+  line-height: 20px;
+  text-decoration: underline;
+}
+
+.button {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 53px;
+  margin-top: auto;
+  background: var(--rc-bg);
+  border: 1px solid var(--rc-line);
+  border-radius: var(--rc-radius-lg);
+  color: var(--rc-text);
+  font-size: var(--rc-size-base);
+  transition: border-color var(--rc-ease);
+}
+
+.place + .button {
+  margin-top: 21px;
+}
+
+.button:hover {
+  border-color: var(--rc-hint);
+}
+
+@media (max-width: 1199px) {
+  .page {
+    padding-right: var(--rc-gutter);
+    padding-left: var(--rc-gutter);
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1023px) {
+  .page {
+    padding: var(--rc-space-5) var(--rc-gutter-mobile) var(--rc-space-8);
+  }
+
+  .filters {
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 15px 0 20px;
+  }
+
+  .city,
+  .search,
+  .sort {
+    flex: 1 1 100%;
+    margin-left: 0;
+  }
+
+  .searchInput,
+  .sortChevron {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  width: 22px;
+  height: 22px;
+  color: var(--rc-muted);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+/* Turbo.az's "Yalnız rəsmi" chip; here it keeps companies that rent at least one car without a deposit. */
+.chip {
+  height: 46px;
+  padding: 0 15px;
+  border-radius: var(--rc-radius-lg);
+  background: var(--rc-soft);
+  color: var(--rc-text);
+  font-size: var(--rc-size-base);
+  white-space: nowrap;
+  transition: background var(--rc-ease), color var(--rc-ease);
+}
+
+.chip:hover {
+  background: var(--rc-line);
+}
+
+.chipOn,
+.chipOn:hover {
+  background: var(--rc-red);
+  color: var(--rc-on-dark);
+}
+
+.sortSelect {
+    font-size: var(--rc-size-lg);
+  }
 }
 
 @media (max-width: 699px) {
   .grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
   }
 }

@@ -4,7 +4,9 @@ import { SessionProvider } from "./state/session";
 import { PrefsProvider } from "./state/prefs";
 import { CatalogProvider } from "./state/catalog";
 import { ToastProvider } from "./state/toast";
+import { Banner } from "./components/layout/Banner";
 import { TopBar } from "./components/layout/TopBar";
+import { FormHeader } from "./components/layout/FormHeader";
 import { Header } from "./components/layout/Header";
 import { Footer } from "./components/layout/Footer";
 import { TabBar } from "./components/layout/TabBar";
@@ -53,19 +55,22 @@ function Page({ route }: { route: Route }) {
   }
 }
 
-/** Every page sits between the site header and footer, except the sign-in window,
-    which (like Turbo.az) fills the whole screen on its own. */
+/** Every page sits between the site header and footer, under the top banner strip, except the sign-in window,
+    which (like Turbo.az) fills the whole screen on its own. The listing form has Turbo.az's plain white form
+    header instead of the strip, the top bar and the red header. */
 function Frame() {
   const route = useRoute();
   const bare = route.page === "login";
+  const form = route.page === "new" || route.page === "edit";
 
   return (
     <>
       <a href="#main" className="skip-link">
         Əsas məzmuna keç
       </a>
-      {!bare && <TopBar />}
-      {!bare && <Header />}
+      {!bare && !form && <Banner place="siteTop" />}
+      {!bare && !form && <TopBar />}
+      {!bare && (form ? <FormHeader /> : <Header />)}
       <main id="main">
         <Page route={route} />
       </main>

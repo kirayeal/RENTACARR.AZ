@@ -41,7 +41,7 @@ brauzer ── src/ (React)  ──fetch──▶  api/*.js (Vercel funksiyası)
 
 ## Elan formu
 
-`ListingForm` Turbo.az-ın yeni elan forması kimi qurulub: ağ kart (`listing/form/FormCard`), içində çərçivəli bölmələr (`FormBox`), 54px sahələr (`InputBox`, siyahılı sahə `PickBox`), seçim düymələri (`Chips`), rəng dairələri (`Swatches`) və şəkil kartları (`PhotoTiles`). Yeni elanda bölmələr ardıcıl açılır: marka → model → il → qalanı. Qiymət ya günlük, ya aylıqdır (`period: "day" | "month"`); həftəlik qiymət yoxdur. Aylıq elanın gündəlik payı `shared/price.js` → `dailyShare` ilə hesablanır ki, axtarış və sıralama eyni işləsin.
+`ListingForm` Turbo.az-ın yeni elan forması kimi qurulub: ağ kart (`listing/form/FormCard`), içində çərçivəli bölmələr (`FormBox`), 54px sahələr (`InputBox`, siyahılı sahə `PickBox`), seçim düymələri (`Chips`), rəng dairələri (`Swatches`) və şəkil kartları (`PhotoTiles`). Yeni elanda bölmələr ardıcıl açılır: marka → model → il → qalanı. Marka, model və il siyahısı Turbo.az-dakı kimi sahənin altında açıq durur (`PickBox` `inline`: 3–4 sütun, marka siyahısı öz qutusunda sürüşür, modeldə əvvəlcə 20-si və «Bütün modellər»); kateqoriya və şəhər açılan siyahıdır. Forma səhifəsinin başlığı ağdır (`layout/FormHeader`), digər səhifələrdə qırmızı başlıq və üstdə reklam zolağı (`Banner place="siteTop"`, yalnız kompüterdə) var. Qiymət ya günlük, ya aylıqdır (`period: "day" | "month"`); həftəlik qiymət yoxdur. Aylıq elanın gündəlik payı `shared/price.js` → `dailyShare` ilə hesablanır ki, axtarış və sıralama eyni işləsin.
 
 ## Ödənişli xidmətlər (qabıq)
 

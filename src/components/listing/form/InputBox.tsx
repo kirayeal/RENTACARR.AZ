@@ -18,10 +18,12 @@ interface BoxProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "value"> 
   after?: ReactNode;
   /** Shown right under the box, over the page (an open list). */
   below?: ReactNode;
+  /** Shown under the box and its error in the page flow (an open inline list). */
+  under?: ReactNode;
   inputRef?: Ref<HTMLInputElement>;
 }
 
-export function InputBox({ label, value, error, onClear, chevron, after, below, inputRef, id, required, className, ...rest }: BoxProps) {
+export function InputBox({ label, value, error, onClear, chevron, after, below, under, inputRef, id, required, className, ...rest }: BoxProps) {
   const t = useT();
   const auto = useId();
   const fieldId = id || auto;
@@ -62,6 +64,7 @@ export function InputBox({ label, value, error, onClear, chevron, after, below, 
           {error}
         </p>
       )}
+      {under}
     </div>
   );
 }

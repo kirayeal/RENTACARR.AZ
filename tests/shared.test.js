@@ -48,6 +48,19 @@ test("filters combine owner, fuel, gearbox, minimum seats and a confirmed zero d
   assert.ok(cheap.every((car) => car.price <= 70));
 });
 
+test("the period filter keeps daily or monthly listings and reads the price range in that period", () => {
+  const cars = [
+    { ...DEMO_LISTINGS[0], price: 60, period: "day", monthlyPrice: null },
+    { ...DEMO_LISTINGS[1], price: 40, period: "month", monthlyPrice: 1200 },
+  ];
+  assert.equal(parseFilters("period=month").period, "month");
+  assert.equal(parseFilters("period=week").period, "");
+  assert.deepEqual(applyFilters(cars, { ...EMPTY_FILTERS, period: "day" }).map((car) => car.price), [60]);
+  assert.equal(applyFilters(cars, { ...EMPTY_FILTERS, period: "month", priceMin: "1000" }).length, 1);
+  assert.equal(applyFilters(cars, { ...EMPTY_FILTERS, period: "month", priceMax: "1000" }).length, 0);
+  assert.equal(applyFilters(cars, { ...EMPTY_FILTERS, priceMax: "50" }).length, 1);
+});
+
 test("premium comes before VIP, VIP before standard; price sorts both ways", () => {
   const ranks = sortListings(DEMO_LISTINGS, "promoted").map((car) => car.promotion);
   const order = { premium: 0, vip: 1, standard: 2 };

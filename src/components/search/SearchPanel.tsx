@@ -83,16 +83,19 @@ export function SearchPanel({ filters, today, onApply }: Props) {
     <form className={styles.panel} onSubmit={submit} role="search" aria-label={t("Avtomobil axtarışı")}>
       <div className={styles.grid}>
         <div className={styles.duo}>
-          <Combobox hideLabel label={t("Marka")} placeholder={t("Marka")} value={draft.brand} options={BRANDS} allLabel={t("Bütün markalar")} onChange={(value) => set("brand", value)} noMatch={t("Heç nə tapılmadı")} display={t} />
-          <div className={styles.cell}>
-            <label htmlFor="search-model" className={styles.hidden}>
-              {t("Model")}
-            </label>
-            <input id="search-model" className={styles.input} placeholder={t("Model")} value={draft.model} maxLength={60} list="search-models" autoComplete="off" onChange={(event) => set("model", event.target.value)} />
-            <datalist id="search-models">
-              {modelsOf(draft.brand).map((model) => <option key={model} value={model} />)}
-            </datalist>
-          </div>
+          <Combobox
+            hideLabel
+            label={t("Marka")}
+            placeholder={t("Marka")}
+            value={draft.brand}
+            options={BRANDS}
+            allLabel={t("Sıfırla")}
+            onChange={(value) => setDraft((old) => ({ ...old, brand: value, model: value === old.brand ? old.model : "" }))}
+            noMatch={t("Heç nə tapılmadı")}
+            display={t}
+          />
+          {/* As on Turbo.az, the model list opens only once a brand is chosen. */}
+          <Combobox hideLabel label={t("Model")} placeholder={t("Model")} value={draft.model} options={modelsOf(draft.brand)} allLabel={t("Sıfırla")} disabled={!draft.brand} onChange={(value) => set("model", value)} noMatch={t("Heç nə tapılmadı")} />
         </div>
         {/* Phones show the short search (brand, model, city, price); these fields wait behind "Daha çox filtr". */}
         <div className={[styles.extra, more && styles.extraOpen].filter(Boolean).join(" ")}>
@@ -108,10 +111,10 @@ export function SearchPanel({ filters, today, onApply }: Props) {
           />
         </div>
         <div className={styles.wide}>
-          <Combobox hideLabel label={t("Şəhər")} placeholder={t("Şəhər")} value={draft.city} options={CITIES} allLabel={t("Bütün şəhərlər")} onChange={(value) => set("city", value)} noMatch={t("Heç nə tapılmadı")} display={t} />
+          <Combobox hideLabel label={t("Şəhər")} placeholder={t("Şəhər")} value={draft.city} options={CITIES} allLabel={t("Sıfırla")} onChange={(value) => set("city", value)} noMatch={t("Heç nə tapılmadı")} display={t} />
         </div>
         <div className={styles.pair}>
-          <NumberBox label={t("₼/gün, min.")} value={draft.priceMin} onChange={(value) => set("priceMin", value)} joined="start" />
+          <NumberBox label={t("Qiymət, min.")} value={draft.priceMin} onChange={(value) => set("priceMin", value)} joined="start" />
           <NumberBox label={t("maks.")} value={draft.priceMax} onChange={(value) => set("priceMax", value)} joined="end" />
         </div>
         <div className={[styles.extra, more && styles.extraOpen].filter(Boolean).join(" ")}>
@@ -155,6 +158,19 @@ export function SearchPanel({ filters, today, onApply }: Props) {
           </button>
         </p>
         <div className={styles.tools}>
+          {/* Turbo.az's "Hamısı | Satışdadır | Sifarişlə" place: here the price period. */}
+          <div className={styles.period}>
+            <Segmented
+              name="search-period"
+              value={draft.period || "all"}
+              onChange={(value) => set("period", value === "all" ? "" : value)}
+              options={[
+                { value: "all", label: t("Hamısı") },
+                { value: "day", label: t("Günlük") },
+                { value: "month", label: t("Aylıq") },
+              ]}
+            />
+          </div>
           <button type="button" className={styles.reset} onClick={() => onApply({ ...EMPTY_FILTERS, sort: draft.sort })}>
             {t("Sıfırla")}
           </button>

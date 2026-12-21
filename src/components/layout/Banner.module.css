@@ -1,5 +1,6 @@
 /*
-  Banner places (Turbo.az): the listing sidebar banner is 310px wide and at most 423px tall,
+  Banner places (Turbo.az): a 118px strip above the whole page on computers, its contents in the page
+  column; the listing sidebar banner is 310px wide and at most 423px tall,
   20px under the blocks above it; on phones the catalogue banners run the width of the page.
 */
 .place {
@@ -27,6 +28,10 @@
   background: var(--rc-blue);
 }
 
+.dark {
+  background: var(--rc-ink);
+}
+
 .icon {
   display: inline-flex;
   flex: none;
@@ -44,6 +49,10 @@
 
 .blue .icon {
   color: var(--rc-blue);
+}
+
+.dark .icon {
+  color: var(--rc-ink);
 }
 
 .words {
@@ -102,6 +111,42 @@
   font-weight: var(--rc-weight-medium);
 }
 
+/* The strip above the page: one row in the page column, the button at the right. */
+.siteTop .banner {
+  gap: 20px;
+  height: 118px;
+  padding: 0 calc((100% - var(--rc-width)) / 2);
+  border-radius: 0;
+}
+
+.siteTop .icon {
+  width: 56px;
+  height: 56px;
+}
+
+.siteTop .title {
+  font-size: var(--rc-size-2xl);
+  font-weight: var(--rc-weight-bold);
+  line-height: 27px;
+}
+
+.siteTop .text {
+  font-size: var(--rc-size-base);
+  line-height: 18px;
+}
+
+.siteTop .action {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 24px;
+  border-radius: var(--rc-radius);
+  background: var(--rc-bg);
+  color: var(--rc-ink);
+  font-size: var(--rc-size-base);
+  font-weight: var(--rc-weight-medium);
+}
+
 .banner:hover .action {
   background: var(--rc-soft);
 }
@@ -112,6 +157,7 @@
 }
 
 @media (max-width: 1023px) {
+  .siteTop,
   .listingSide {
     display: none;
   }

@@ -6,7 +6,8 @@ server/         API-nin ümumi hissələri: baza, sessiya, şifrə, poçt, giri�
 shared/         Həm saytın, həm API-nin işlətdiyi qaydalar: markalar, modellər, şəhərlər, filtrlər, telefon, qiymət, xidmətlər, SEO, nümunə elanlar
 src/
   main.tsx      giriş nöqtəsi: şrift, base.css, <App />
-  App.tsx       provayderlər, çərçivə (üst zolaq, başlıq, footer, telefon menyusu) və marşrutlar
+  App.tsx       provayderlər, çərçivə (reklam zolağı, üst zolaq, başlıq, footer, telefon menyusu) və marşrutlar;
+                elan formasında Turbo.az kimi sadə ağ başlıq (layout/FormHeader)
   lib/          router (ünvan → səhifə), api (fetch), format (qiymət, tarix), meta (başlıq, SEO teqləri), types (API formaları)
   state/        session (kim daxil olub), catalog (elanlar), prefs (seçilmişlər, son baxılanlar, axtarışlar, müqayisə), payments (ödəniş tarixçəsi), toast
   i18n/         AZ/EN/RU: kodda mətn azərbaycanca yazılır t("Yeni elan"), tərcümə dictionary.ts-dədir

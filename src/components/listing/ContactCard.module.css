@@ -1,8 +1,8 @@
 /*
-  Turbo.az listing sidebar card, measured at 1440px: soft grey, 1px frame (blue for companies), radius 7,
-  padding 20. Price 22px/27px bold, 20px below it a line; then 15px gaps: 50px avatar with a 16px name,
-  the 72px green button (15px title, 18px bold number with an 18px icon), the 50px blue button, a line,
-  and 20px below it the note (14px/17px) and the 15px link.
+  Turbo.az listing sidebar card, measured at 1366px: soft grey, 1px frame (blue for companies), radius 7,
+  padding 20. The price (22px bold) and the blue underlined link share a row, 20px below it a line; 17px
+  below that the owner (16px name, 14px grey city) with a 51px white avatar on the right; then 15px gaps:
+  the 72px green button (15px title, 18px bold number with an 18px icon) and the 50px blue button.
   Phones and tablets: the price stands alone and the owner part is a grey box of its own.
 */
 .card {
@@ -16,7 +16,11 @@
   border-color: var(--rc-blue);
 }
 
-.priceBlock {
+.priceRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
   padding-bottom: 20px;
   border-bottom: 1px solid var(--rc-card-line);
 }
@@ -29,24 +33,71 @@
 }
 
 .per {
-  margin-top: 2px;
-  color: var(--rc-ink);
-  font-size: var(--rc-size-lg);
-  font-weight: var(--rc-weight-medium);
-  line-height: 20px;
+  color: var(--rc-muted);
+  font-size: var(--rc-size-base);
+  font-weight: var(--rc-weight-regular);
+}
+
+.terms {
+  flex: none;
+  color: var(--rc-link);
+  font-size: var(--rc-size-base);
+  line-height: 18px;
+  text-decoration: underline;
+}
+
+.terms:hover {
+  color: var(--rc-blue-dark);
 }
 
 .body {
   display: flex;
   flex-direction: column;
   gap: 15px;
-  padding-top: 15px;
+  padding-top: 17px;
 }
 
 .owner {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 10px;
+}
+
+.who {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  min-width: 0;
+}
+
+.name {
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--rc-ink);
+  font-size: var(--rc-size-lg);
+  font-weight: var(--rc-weight-regular);
+  line-height: 19px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.city {
+  color: var(--rc-muted);
+  font-size: var(--rc-size-md);
+  line-height: 17px;
+}
+
+.more {
+  color: var(--rc-muted);
+  font-size: var(--rc-size-sm);
+  line-height: 16px;
+  text-decoration: underline;
+}
+
+.more:hover {
+  color: var(--rc-blue);
 }
 
 .avatar {
@@ -54,22 +105,17 @@
   align-items: center;
   justify-content: center;
   flex: none;
-  width: 50px;
-  height: 50px;
+  width: 51px;
+  height: 51px;
+  border: 1px solid var(--rc-card-line);
   border-radius: var(--rc-radius-round);
-  background: var(--rc-avatar);
-  color: var(--rc-on-dark);
+  background: var(--rc-bg);
+  color: var(--rc-avatar);
 }
 
-.name {
-  min-width: 0;
-  overflow: hidden;
-  color: var(--rc-ink);
-  font-size: var(--rc-size-lg);
-  font-weight: var(--rc-weight-medium);
-  line-height: 19px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+.avatarIcon {
+  width: 30px;
+  height: 30px;
 }
 
 .actions {
@@ -167,32 +213,6 @@
   font-size: var(--rc-size-sm);
 }
 
-.about {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 15px;
-  padding-top: 20px;
-  border-top: 1px solid var(--rc-card-line);
-}
-
-.safety {
-  color: var(--rc-muted);
-  font-size: var(--rc-size-md);
-  line-height: 17px;
-}
-
-.more {
-  color: var(--rc-ink);
-  font-size: var(--rc-size-base);
-  line-height: 18px;
-  text-decoration: underline;
-}
-
-.more:hover {
-  color: var(--rc-blue);
-}
-
 /* Phones and tablets: price on the page, owner in its own grey box; calls are in the bottom bar. */
 @media (max-width: 1023px) {
   .card {
@@ -202,7 +222,7 @@
     background: transparent;
   }
 
-  .priceBlock {
+  .priceRow {
     padding-bottom: 0;
     border-bottom: 0;
   }
@@ -211,13 +231,6 @@
     font-size: var(--rc-size-title);
     font-weight: var(--rc-weight-medium);
     line-height: 29px;
-  }
-
-  .per {
-    color: var(--rc-muted);
-    font-size: var(--rc-size-base);
-    font-weight: var(--rc-weight-regular);
-    line-height: 18px;
   }
 
   .body {
@@ -234,10 +247,5 @@
   .name {
     font-size: var(--rc-size-base);
     line-height: 18px;
-  }
-
-  .about {
-    padding-top: 0;
-    border-top: 0;
   }
 }

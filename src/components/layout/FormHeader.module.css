@@ -1,0 +1,116 @@
+/*
+  Header of the listing form pages, measured on Turbo.az's new-listing page at 1366px:
+  white 73px bar; content 1178px wide; red 20px menu icon, the name 20px after it, the sections 30px after
+  the name (15px, 10px either side); a 24px heart and a 44px white "Giriş" button with a 1px line at the right.
+*/
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--rc-bg);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  max-width: 1218px;
+  height: 73px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.burger {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0 8px 0 -12px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--rc-red);
+  cursor: pointer;
+}
+
+.burger svg {
+  width: 22px;
+  height: 22px;
+}
+
+.nav {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  margin-left: 20px;
+}
+
+.link {
+  padding: 10px;
+  color: var(--rc-text);
+  font-size: var(--rc-size-base);
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.link:hover,
+.link[aria-current="page"] {
+  color: var(--rc-red);
+}
+
+.favorites {
+  display: grid;
+  margin-left: auto;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: 18px;
+  color: var(--rc-text);
+}
+
+.favorites:hover {
+  color: var(--rc-red);
+}
+
+.heart {
+  width: 22px;
+  height: 22px;
+}
+
+.account {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 84px;
+  height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--rc-line);
+  border-radius: var(--rc-radius-lg);
+  background: var(--rc-bg);
+  color: var(--rc-text);
+  font-size: var(--rc-size-base);
+}
+
+.account:hover {
+  border-color: var(--rc-hint);
+}
+
+@media (max-width: 1023px) {
+  .inner {
+    height: var(--rc-header-mobile);
+    padding: 0 var(--rc-gutter-mobile);
+  }
+
+  .nav {
+    display: none;
+  }
+
+  .favorites {
+    margin-right: 4px;
+  }
+
+  .account {
+    min-width: 0;
+    height: 40px;
+    padding: 0 14px;
+  }
+}

@@ -160,6 +160,11 @@
   margin-left: auto;
 }
 
+/* Turbo.az: the three-way choice sits 20px before "Sıfırla"; the gap of .tools adds the rest. */
+.period {
+  margin-right: 5px;
+}
+
 .reset {
   padding: 15px 10px;
   border-radius: var(--rc-radius);

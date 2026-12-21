@@ -1,9 +1,24 @@
+/* The wordmark: bold capitals in one colour, like Turbo.az's name in its header (18px white on the red bar,
+   17px red in the phone header). The mark (favicon "R") keeps the red tile with a white letter. */
 .logo {
   display: inline-flex;
   align-items: center;
-  gap: var(--rc-space-2);
   min-height: var(--rc-control);
-  color: var(--rc-ink);
+  color: var(--rc-red);
+  font-size: var(--rc-size-title);
+  font-weight: var(--rc-weight-bold);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.onRed {
+  color: var(--rc-on-dark);
+  font-size: var(--rc-size-xl);
+}
+
+.compact {
+  min-height: 44px;
+  font-size: var(--rc-size-logo-mobile);
 }
 
 .mark {
@@ -18,51 +33,4 @@
 
 .letter {
   fill: var(--rc-on-dark);
-}
-
-.word {
-  font-size: var(--rc-size-lg);
-  font-weight: var(--rc-weight-bold);
-  letter-spacing: -0.01em;
-  line-height: 1;
-}
-
-.tld {
-  color: var(--rc-red);
-}
-
-.onRed {
-  color: var(--rc-on-dark);
-}
-
-.onRed .tile {
-  fill: var(--rc-on-dark);
-}
-
-.onRed .letter {
-  fill: var(--rc-red);
-}
-
-.onRed .tld {
-  color: var(--rc-on-dark);
-}
-
-/* Logo text on the red menu bar: 18px bold (Turbo.az). */
-.onRed .word {
-  font-size: var(--rc-size-xl);
-}
-
-.compact {
-  gap: 6px;
-  min-height: 44px;
-  color: var(--rc-red);
-}
-
-.compact .mark {
-  width: 24px;
-  height: 24px;
-}
-
-.compact .word {
-  font-size: var(--rc-size-logo-mobile);
 }
