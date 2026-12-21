@@ -35,17 +35,14 @@
   color: var(--rc-danger);
 }
 
-.section {
-  scroll-margin-top: var(--rc-header);
-}
-
 /* Section title bar: page grey on computers, soft grey on phones (measured from Turbo.az). */
 .band {
   background: var(--rc-page);
+  border-bottom: 1px solid var(--rc-line);
 }
 
 .list {
-  padding-top: var(--rc-space-6);
+  padding-top: 29px;
   padding-bottom: var(--rc-space-8);
 }
 
@@ -56,6 +53,11 @@
 }
 
 @media (max-width: 1023px) {
+  /* The phone header stays on top, so a jump to a list stops below it. */
+  .section {
+    scroll-margin-top: var(--rc-header-mobile);
+  }
+
   .search {
     background: var(--rc-bg);
   }
@@ -63,6 +65,7 @@
   .band {
     margin: 15px 0;
     background: var(--rc-soft);
+    border-bottom: 0;
   }
 
   .list {

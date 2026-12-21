@@ -24,7 +24,7 @@ export const SPEC = [
   { page: "/", at: M, el: "body", css: { fontSize: "16px", color: "#353535" }, from: "Telefon: ümumi mətn" },
 
   // Header, computers
-  { page: "/", at: D, el: "TopBar.bar", box: { height: 40 }, css: { backgroundColor: "#ffffff" }, from: "Kompüter: yuxarı ağ zolaq 40px" },
+  { page: "/", at: D, el: "TopBar.bar", box: { height: 40 }, css: { backgroundColor: "#f6f7fa" }, from: "Kompüter: yuxarı açıq boz zolaq 40px" },
   { page: "/", at: D, el: "TopBar.link", css: { fontSize: "15px", color: "#8d94ad" }, from: "Kompüter: ağ zolağın keçidləri" },
   { page: "/", at: D, el: "Header.desktop", box: { height: 60 }, css: { backgroundColor: "#ca1016" }, from: "Kompüter: qırmızı menyu 60px" },
   { page: "/", at: D, el: "Header.link:not([aria-current])", css: { fontSize: "15px", lineHeight: "18px", color: "#ffffff", paddingTop: "21px", paddingBottom: "21px", paddingLeft: "0px", paddingRight: "25px", fontWeight: "400" }, from: "Kompüter: menyu bəndi" },
@@ -36,7 +36,7 @@ export const SPEC = [
 
   // Search, computers
   { page: "/", at: D, el: "HomePage.search", css: { backgroundColor: "#ebedf3" }, from: "Axtarış bloku: fon" },
-  { page: "/", at: D, el: "SearchPanel.panel", css: { paddingTop: "20px", paddingBottom: "20px" }, from: "Axtarış bloku: 20px boşluq" },
+  { page: "/", at: D, el: "SearchPanel.panel", css: { paddingTop: "30px", paddingBottom: "21px" }, from: "Axtarış bloku: yuxarı 30px, aşağı 21px (Turbo.az ekran şəkli)" },
   { page: "/", at: D, el: "SearchPanel.submit", box: { height: 48 }, css: { backgroundColor: "#ca1016", color: "#ffffff", fontSize: "15px", borderTopLeftRadius: "7px", paddingLeft: "40px" }, from: "Axtarış: «Elanları göstər»" },
   { page: "/", at: D, el: "SearchPanel.reset", css: { color: "#8d94ad", fontSize: "15px", paddingTop: "15px", paddingLeft: "10px", borderTopLeftRadius: "7px" }, from: "Axtarış: «Sıfırla»" },
   { page: "/", at: D, el: "SearchPanel.tools", css: { columnGap: "15px" }, from: "Axtarış: «Sıfırla» ilə düymə arası 15px" },
@@ -46,8 +46,8 @@ export const SPEC = [
 
   // Section title
   { page: "/", at: D, el: "HomePage.band", css: { backgroundColor: "#f1f3f7" }, from: "Kompüter: bölmə başlığının fonu" },
-  { page: "/", at: D, el: "SectionHeader.head", box: { height: 60 }, from: "Kompüter: bölmə başlığı 60px" },
-  { page: "/", at: D, el: "SectionHeader.title", css: { fontSize: "16px", color: "#333333" }, from: "Kompüter: bölmə başlığı yazısı" },
+  { page: "/", at: D, el: "SectionHeader.head", box: { height: 58 }, from: "Kompüter: bölmə başlığı 58px" },
+  { page: "/", at: D, el: "SectionHeader.title", css: { fontSize: "16px", color: "#212c3a", fontWeight: "700" }, from: "Kompüter: bölmə başlığı yazısı (qalın)" },
   { page: "/", at: M, el: "HomePage.band", css: { backgroundColor: "#f6f7fa", marginTop: "15px", marginBottom: "15px" }, from: "Telefon: bölmə başlığının fonu" },
   { page: "/", at: M, el: "SectionHeader.head", box: { height: 45 }, from: "Telefon: bölmə başlığı 45px" },
   { page: "/", at: M, el: "SectionHeader.title", css: { fontSize: "15px", color: "#212c3a" }, from: "Telefon: bölmə başlığı yazısı" },
@@ -73,8 +73,12 @@ export const SPEC = [
   { page: "/", at: D, el: "SortSelect.select", box: { height: 35 }, css: { borderTopLeftRadius: "14px", borderTopColor: "#e0dfdf", fontSize: "15px", color: "#212c3a" }, from: "Sıralama" },
 
   // Footer
-  { page: "/", at: D, el: "Footer.footer", css: { backgroundColor: "#f1f3f7", borderTopColor: "#eaebf2", borderTopWidth: "1px" }, from: "Kompüter: alt hissə" },
-  { page: "/", at: D, el: "Footer.link", css: { fontSize: "15px", color: "#212c3a" }, from: "Kompüter: alt hissə keçidləri" },
+  { page: "/", at: D, el: "Footer.footer", css: { backgroundColor: "#f1f3f7", borderTopColor: "#eaebf2", borderTopWidth: "2px" }, from: "Kompüter: alt hissə" },
+  { page: "/", at: D, el: "Footer.barInner", box: { height: 60 }, from: "Kompüter: əlaqə zolağı 60px" },
+  { page: "/", at: D, el: "Footer.barLink", css: { fontSize: "15px", color: "#212c3a" }, from: "Kompüter: «Reklam yerləşdirin» və e-poçt" },
+  { page: "/", at: D, el: "Footer.brand", css: { fontSize: "13px", color: "#8d94ad" }, from: "Kompüter: markalar, 7 sütun" },
+  { page: "/", at: D, el: "Footer.rowLink", css: { fontSize: "13px", color: "#212c3a" }, from: "Kompüter: alt keçidlər" },
+  { page: "/", at: D, el: "Footer.strip", css: { backgroundColor: "#ca1016", color: "#ffffff", fontSize: "13px" }, from: "Kompüter: qırmızı zolaq" },
   { page: "/", at: M, el: "Footer.footer", css: { backgroundColor: "#f6f7fa", borderTopColor: "#eceff6" }, from: "Telefon: alt hissə" },
   { page: "/", at: M, el: "Footer.link", css: { fontSize: "14px", color: "#212c3a" }, from: "Telefon: alt hissə keçidləri" },
   { page: "/", at: M, el: "Footer.title", css: { fontSize: "14px", color: "#212c3a" }, from: "Telefon: alt hissə başlıqları" },

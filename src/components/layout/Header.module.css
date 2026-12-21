@@ -1,10 +1,10 @@
 /*
   Header, sizes measured from Turbo.az.
-  Desktop (>= 1024px): red bar, white 15px links, green button. Phone/tablet: white 57.6px bar.
+  Desktop (>= 1024px): red bar, white 15px links, green button; it scrolls away with the page, as on Turbo.az.
+  Phone/tablet: white 57.6px bar that stays on top.
 */
 .header {
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: 40;
 }
 
@@ -40,10 +40,6 @@
 }
 
 .link:hover {
-  color: var(--rc-on-red-muted);
-}
-
-.active {
   color: var(--rc-on-red-muted);
 }
 
@@ -134,6 +130,11 @@
 }
 
 @media (max-width: 1023px) {
+  .header {
+    position: sticky;
+    top: 0;
+  }
+
   .desktop {
     display: none;
   }

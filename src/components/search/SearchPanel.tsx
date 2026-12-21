@@ -1,13 +1,12 @@
 // The search band above the catalogue, laid out like Turbo.az's: two rows of fields with the label
 // inside each box, a third row with today's count, "Sıfırla", "Daha çox filtr" and the red button.
 // The search is applied with the button and kept in the address (?brand=BMW&priceMax=100).
-import { useEffect, useId, useMemo, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useId, useState, type FormEvent, type ReactNode } from "react";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { BRANDS, CATEGORIES, CITIES, FUELS, SEAT_STEPS, TRANSMISSIONS } from "../../../shared/catalog.js";
 import { modelsOf } from "../../../shared/models.js";
-import { EMPTY_FILTERS, activeFilterCount, applyFilters, type Filters } from "../../../shared/search.js";
+import { EMPTY_FILTERS, activeFilterCount, type Filters } from "../../../shared/search.js";
 import { useT } from "../../i18n/i18n";
-import type { Listing } from "../../lib/types";
 import { Combobox } from "../ui/Combobox";
 import { Segmented } from "../ui/Field";
 import styles from "./SearchPanel.module.css";
@@ -17,7 +16,6 @@ const YEARS = Array.from({ length: THIS_YEAR + 2 - 1980 }, (_, i) => THIS_YEAR +
 
 interface Props {
   filters: Filters;
-  listings: Listing[];
   /** How many listings were added today; shown as the "Bu gün" link. */
   today: number;
   onApply: (filters: Filters) => void;
@@ -67,16 +65,14 @@ function Toggle({ label, on, onChange }: { label: string; on: boolean; onChange:
   );
 }
 
-export function SearchPanel({ filters, listings, today, onApply }: Props) {
+export function SearchPanel({ filters, today, onApply }: Props) {
   const t = useT();
   const [draft, setDraft] = useState<Filters>(filters);
   const [more, setMore] = useState(false);
   useEffect(() => setDraft(filters), [filters]);
 
   const set = <K extends keyof Filters>(key: K, value: Filters[K]) => setDraft((old) => ({ ...old, [key]: value }));
-  const matches = useMemo(() => applyFilters(listings, draft).length, [listings, draft]);
   const hiddenActive = activeFilterCount({ ...EMPTY_FILTERS, fuel: draft.fuel, seats: draft.seats, transmission: draft.transmission === "Avtomat" ? "" : draft.transmission });
-  const anyActive = activeFilterCount(draft) > 0;
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
@@ -159,7 +155,7 @@ export function SearchPanel({ filters, listings, today, onApply }: Props) {
           </button>
         </p>
         <div className={styles.tools}>
-          <button type="button" className={styles.reset} disabled={!anyActive} onClick={() => onApply({ ...EMPTY_FILTERS, sort: draft.sort })}>
+          <button type="button" className={styles.reset} onClick={() => onApply({ ...EMPTY_FILTERS, sort: draft.sort })}>
             {t("Sıfırla")}
           </button>
           <button type="button" className={styles.more} aria-expanded={more} onClick={() => setMore((open) => !open)}>
@@ -169,7 +165,6 @@ export function SearchPanel({ filters, listings, today, onApply }: Props) {
           </button>
           <button type="submit" className={styles.submit}>
             {t("Elanları göstər")}
-            <span className={styles.total}>{matches}</span>
           </button>
         </div>
       </div>

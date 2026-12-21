@@ -90,7 +90,7 @@ export function HomePage() {
       <h1 className={styles.hidden}>{t("RENTACARR.AZ: Azərbaycanda avtomobil kirayəsi")}</h1>
       <div className={styles.search}>
         <Container>
-          <SearchPanel filters={filters} listings={listings} today={demo ? 0 : today} onApply={apply} />
+          <SearchPanel filters={filters} today={demo ? 0 : today} onApply={apply} />
         </Container>
       </div>
 

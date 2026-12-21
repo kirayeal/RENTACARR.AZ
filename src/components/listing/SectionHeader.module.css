@@ -5,16 +5,16 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--rc-space-2) var(--rc-space-4);
-  min-height: 60px;
+  min-height: 58px;
 }
 
 .title {
   display: flex;
   align-items: baseline;
   gap: var(--rc-space-2);
-  color: var(--rc-body);
+  color: var(--rc-ink);
   font-size: var(--rc-size-lg);
-  font-weight: var(--rc-weight-regular);
+  font-weight: var(--rc-weight-bold);
   text-transform: uppercase;
 }
 
@@ -39,7 +39,6 @@
   }
 
   .title {
-    color: var(--rc-ink);
     font-size: var(--rc-size-base);
   }
 }

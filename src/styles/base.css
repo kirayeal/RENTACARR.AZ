@@ -40,7 +40,7 @@
   --rc-soft-2: #f8f9fd; /* mobile pickers and phone list boxes */
   --rc-pay-bg: #fbfcff; /* payment windows */
   --rc-pay-hint: #b9bfc8; /* rules line under the pay button */
-  --rc-top: #ffffff; /* thin bar above the desktop header */
+  --rc-top: #f6f7fa; /* thin bar above the desktop header */
   --rc-top-text: #8d94ad;
   --rc-on-dark: #ffffff;
   --rc-on-red-muted: #f5cecd; /* header link hover */
@@ -80,6 +80,7 @@
   --rc-avatar: #d8d8d8;
   --rc-overlay: rgba(0, 0, 0, 0.4);
   --rc-photo-shade: rgba(0, 0, 0, 0.4);
+  --rc-heart-fill: rgba(0, 0, 0, 0.2); /* the empty "save" heart on a photo */
   --rc-photo-frame: rgba(0, 0, 0, 0.9);
   --rc-shadow: 0 17px 34px rgba(44, 39, 56, 0.04), 0 8px 17px rgba(44, 39, 56, 0.02); /* cards */
   --rc-shadow-strong: 0 4px 14px rgba(0, 0, 0, 0.1);

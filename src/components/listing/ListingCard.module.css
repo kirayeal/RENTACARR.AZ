@@ -1,6 +1,7 @@
 /*
   Listing card, sizes measured from Turbo.az.
-  Computers: 229 × 268.75, photo 170.75 tall, 10px text block: price 18/17 bold, name 16/19, specs 15/23, place 14/17.
+  Computers: 229 × 268.75, photo 170.75 tall, 10px text block: price 18/17 bold, name 16/19, specs 15/23, place 14/17
+  (text lines start 12, 32, 54 and 74px below the photo, as on Turbo.az).
   Phones and tablets: name and specs 14px, place 12px.
 */
 .card {
@@ -65,13 +66,13 @@
   height: var(--rc-control);
   padding: 10px 10px 0 0;
   color: var(--rc-on-dark);
-  filter: drop-shadow(0 1px 2px var(--rc-photo-shade));
 }
 
 .favorite svg {
   width: 25px;
   height: 22px;
-  stroke-width: 1.8;
+  fill: var(--rc-heart-fill);
+  stroke-width: 2;
 }
 
 .favoriteOn {
@@ -142,7 +143,6 @@
 }
 
 .specs {
-  margin-bottom: 3px;
   color: var(--rc-text);
   font-size: var(--rc-size-base);
   line-height: 23px;

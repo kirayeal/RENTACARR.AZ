@@ -3,7 +3,7 @@
   min/max pairs joined into one box, on/off chips, and a footer row with the red button.
 */
 .panel {
-  padding: 20px 0;
+  padding: 30px 0 21px;
 }
 
 .grid {
@@ -131,7 +131,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--rc-space-3) var(--rc-space-5);
-  margin-top: 10px;
+  margin-top: 15px;
 }
 
 .today {
@@ -165,28 +165,26 @@
   border-radius: var(--rc-radius);
   color: var(--rc-muted);
   font-size: var(--rc-size-base);
+  line-height: 18px;
 }
 
-.reset:hover:not(:disabled) {
+.reset:hover {
   color: var(--rc-text);
-}
-
-.reset:disabled {
-  opacity: 0.5;
-  cursor: default;
 }
 
 .more {
   display: inline-flex;
   align-items: center;
-  gap: var(--rc-space-2);
+  gap: 5px;
+  padding: 0 16px 0 10px;
   color: var(--rc-red);
   font-size: var(--rc-size-base);
 }
 
+/* Turbo.az's chevron: 15 × 8 visible, about 2px thick. */
 .more svg {
-  width: 20px;
-  height: 20px;
+  width: 26px;
+  height: 26px;
 }
 
 .count {
@@ -216,16 +214,6 @@
 
 .submit:hover {
   background: var(--rc-red-dark);
-}
-
-.total {
-  min-width: 24px;
-  padding: 0 6px;
-  border-radius: var(--rc-radius-round);
-  background: var(--rc-on-red-muted);
-  color: var(--rc-red);
-  font-size: var(--rc-size-sm);
-  line-height: 20px;
 }
 
 /*

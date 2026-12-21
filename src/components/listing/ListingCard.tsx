@@ -1,12 +1,12 @@
 // One car in a list, laid out like a Turbo.az card: photo with the heart top-right, small badges
 // bottom-left (company, sample) and Premium/VIP marks bottom-right; then price, name, specs and place.
-import { Heart } from "lucide-react";
 import { Link } from "../../lib/router";
 import { manat } from "../../lib/format";
 import type { Listing } from "../../lib/types";
 import { usePrefs } from "../../state/prefs";
 import { useToast } from "../../state/toast";
 import { Badge } from "../ui/Badge";
+import { HeartIcon } from "../ui/HeartIcon";
 import { PremiumIcon, VipIcon } from "../ui/PromoIcons";
 import { useListingText } from "./useListingText";
 import styles from "./ListingCard.module.css";
@@ -48,7 +48,7 @@ export function ListingCard({ listing, priority = false }: { listing: Listing; p
           aria-label={favorite ? t("Seçilmişlərdən çıxar") : t("Seçilmişlərə əlavə et")}
           onClick={() => toast(prefs.toggleFavorite(listing.id) ? t("Seçilmişlərə əlavə edildi.") : t("Seçilmişlərdən çıxarıldı."))}
         >
-          <Heart aria-hidden="true" />
+          <HeartIcon />
         </button>
       </div>
       <div className={styles.body}>

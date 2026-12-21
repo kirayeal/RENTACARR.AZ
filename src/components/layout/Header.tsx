@@ -26,7 +26,7 @@ export function Header() {
           <Logo tone="onRed" />
           <nav className={styles.nav} aria-label={t("Əsas bölmələr")}>
             {nav.map((item) => (
-              <Link key={item.to} to={item.to} className={[styles.link, item.active && styles.active].filter(Boolean).join(" ")} aria-current={item.active ? "page" : undefined}>
+              <Link key={item.to} to={item.to} className={styles.link} aria-current={item.active ? "page" : undefined}>
                 {item.label}
               </Link>
             ))}

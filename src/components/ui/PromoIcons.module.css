@@ -6,16 +6,25 @@
 }
 
 .vip {
-  fill: var(--rc-vip);
-}
-
-.facet {
-  fill: none;
-  stroke: var(--rc-bg);
-  stroke-width: 0.8;
-  stroke-linejoin: round;
+  color: var(--rc-vip);
 }
 
 .premium {
-  fill: var(--rc-gold);
+  color: var(--rc-gold);
+}
+
+/* The stroke in the mark's own colour rounds the corners. */
+.shape {
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+
+.letter {
+  fill: none;
+  stroke: var(--rc-bg);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
