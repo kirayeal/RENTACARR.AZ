@@ -1,5 +1,7 @@
-// RENTACARR.AZ's own mark: a rounded square with a geometric "R" monogram, and the name as a wordmark.
+// RENTACARR.AZ's own marks. The header shows the name as a bold wordmark, as Turbo.az shows its name;
+// the rounded square with the "R" monogram is the site icon (favicon) and the mark of the pinned title bar.
 import { Link } from "../../lib/router";
+import { SITE_NAME } from "../../../shared/site.js";
 import styles from "./Logo.module.css";
 
 export function LogoMark({ className }: { className?: string }) {
@@ -16,16 +18,15 @@ export function LogoMark({ className }: { className?: string }) {
 }
 
 /**
- * tone "onRed": the red desktop header (white tile, red letter, white word).
- * tone "compact": the white phone header (17px red word, smaller mark).
+ * The wordmark linking home.
+ * tone "onRed": the red desktop header (18px white).
+ * tone "compact": the white phone header and menu (17px red).
+ * no tone: the sign-in window (24px red).
  */
 export function Logo({ tone }: { tone?: "onRed" | "compact" }) {
   return (
-    <Link to="/" className={[styles.logo, tone && styles[tone]].filter(Boolean).join(" ")} aria-label="RENTACARR.AZ">
-      <LogoMark />
-      <span className={styles.word}>
-        RENTACARR<span className={styles.tld}>.AZ</span>
-      </span>
+    <Link to="/" className={[styles.logo, tone && styles[tone]].filter(Boolean).join(" ")}>
+      {SITE_NAME}
     </Link>
   );
 }

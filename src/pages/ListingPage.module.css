@@ -1,9 +1,9 @@
 /*
-  Turbo.az listing page, measured at 1440px.
+  Turbo.az listing page, measured at 1366px.
   Breadcrumbs 16px/19px, underlined, split by grey dots, 16px under the header; the title 24px/29px bold 30px
   lower with the 15px actions on its right (20px icons, 25px apart); photos 20px under it. Under the photos the
   15px number line 21px away, then blocks split by lines with 30px padding: properties, the description
-  (15px/24px) and rental terms. Sidebar 310px, its parts 10px apart. Scrolled past, the title bar pins to the top
+  (15px/24px, six lines then "Davamını oxu"), the equipment pills and rental terms. Sidebar 307px, its parts 10px apart. Scrolled past, the title bar pins to the top
   and the sidebar follows the page; the owner's other cars and similar ones sit on a grey band below.
   One column below 1024px.
 */
@@ -59,7 +59,7 @@
 
 .layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 310px;
+  grid-template-columns: minmax(0, 1fr) 307px;
   grid-template-areas:
     "head head"
     "photos side"
@@ -263,7 +263,27 @@
   overflow-wrap: anywhere;
 }
 
-/* Equipment: 15px items in soft pills, 10px apart. */
+.folded {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 6;
+  line-clamp: 6;
+}
+
+.unfold {
+  margin-top: 4px;
+  color: var(--rc-link);
+  font-size: var(--rc-size-base);
+  line-height: 24px;
+  text-decoration: underline;
+}
+
+.unfold:hover {
+  color: var(--rc-blue-dark);
+}
+
+/* Equipment: 15px items in 38px soft pills, 10px apart. */
 .extras {
   display: flex;
   flex-wrap: wrap;
@@ -273,7 +293,7 @@
 }
 
 .extra {
-  padding: 8px 14px;
+  padding: 9px 10px;
   border-radius: var(--rc-radius-round);
   background: var(--rc-soft);
   color: var(--rc-ink);

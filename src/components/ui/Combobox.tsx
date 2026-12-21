@@ -9,7 +9,7 @@ interface Props {
   value: string;
   options: readonly string[];
   onChange: (value: string) => void;
-  /** Text of the "no choice" row, e.g. "Bütün markalar". Leave out when a value is required. */
+  /** Text of the "no choice" row, e.g. "Sıfırla". Leave out when a value is required. */
   allLabel?: string;
   placeholder?: string;
   /** Shows each option in the visitor's language. */
@@ -19,9 +19,11 @@ interface Props {
   noMatch: string;
   /** Keeps the label for screen readers only; the placeholder shows it instead (search panel). */
   hideLabel?: boolean;
+  /** Greyed out and closed, e.g. the model box until a brand is chosen. */
+  disabled?: boolean;
 }
 
-export function Combobox({ label, value, options, onChange, allLabel, placeholder, display = (x) => x, error, required, noMatch, hideLabel }: Props) {
+export function Combobox({ label, value, options, onChange, allLabel, placeholder, display = (x) => x, error, required, noMatch, hideLabel, disabled }: Props) {
   const id = useId();
   const [open, setOpen] = useState(false);
   const [text, setText] = useState("");
@@ -90,6 +92,7 @@ export function Combobox({ label, value, options, onChange, allLabel, placeholde
           aria-activedescendant={open && rows.length ? `${id}-${active}` : undefined}
           autoComplete="off"
           required={required && !value}
+          disabled={disabled}
           className={[styles.input, error && styles.invalid].filter(Boolean).join(" ")}
           placeholder={open && value ? display(value) : placeholder ?? allLabel}
           value={shown}
@@ -105,8 +108,8 @@ export function Combobox({ label, value, options, onChange, allLabel, placeholde
           }}
           onKeyDown={onKeyDown}
         />
-        <ChevronDown className={styles.chevron} aria-hidden="true" />
-        {open && (
+        <ChevronDown className={disabled ? styles.chevronOff : styles.chevron} aria-hidden="true" />
+        {open && !disabled && (
           <ul className={styles.list} id={id + "-list"} role="listbox" ref={list}>
             {rows.length === 0 && <li className={styles.empty}>{noMatch}</li>}
             {rows.map((option, index) => (

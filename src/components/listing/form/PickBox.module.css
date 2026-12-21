@@ -1,4 +1,4 @@
-/* The list under a form box (Turbo.az): 6px under the box, white, 1px line, radius 12, 44px rows with
+/* The drop list under a form box (Turbo.az: kateqoriya, şəhər): 6px under the box, white, 1px line, radius 12, 44px rows with
    16px text 15px from the left; about five rows tall before it scrolls. */
 .list {
   position: absolute;
@@ -39,4 +39,78 @@
   padding: 12px 15px;
   color: var(--rc-muted);
   font-size: var(--rc-size-base);
+}
+
+/* The inline list of the new listing form (marka, model, il), measured on Turbo.az at 1366: open in the page
+   under the empty box, no frame; group titles 14px grey; items 15px in 3 or 4 equal columns that fill top
+   to bottom, about 43px apart (40px in the scrolling marka list, which is 364px tall). */
+.inline {
+  margin-top: 12px;
+}
+
+.scroll {
+  max-height: 364px;
+  margin-top: 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.cols3,
+.cols4 {
+  column-gap: 0;
+}
+
+.cols3 {
+  columns: 3;
+}
+
+.cols4 {
+  columns: 4;
+}
+
+.inline .groupTitle {
+  padding: 0 0 13px;
+  font-size: var(--rc-size-md);
+}
+
+.inline .group + .group {
+  margin-top: 21px;
+}
+
+.cell,
+.more {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 43px;
+  padding: 0 10px 0 0;
+  break-inside: avoid;
+  font-size: var(--rc-size-base);
+  text-align: left;
+}
+
+.scroll .cell {
+  min-height: 40px;
+}
+
+.cell {
+  color: var(--rc-ink);
+  cursor: pointer;
+}
+
+.cell:hover,
+.cell.active {
+  color: var(--rc-blue);
+}
+
+.more {
+  white-space: nowrap;
+  border: 0;
+  background: none;
+  color: var(--rc-link);
+  cursor: pointer;
+}
+
+.more:hover {
+  color: var(--rc-blue-dark);
 }

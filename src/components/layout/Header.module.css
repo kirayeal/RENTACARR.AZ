@@ -14,15 +14,17 @@
   color: var(--rc-on-dark);
 }
 
+/* Turbo.az at 1366 and 1440px: the name, 25px, then links 10px either side of each word, the button at the right. */
 .inner {
   display: flex;
   align-items: center;
-  gap: 25px;
+  gap: 15px;
   min-height: var(--rc-header);
 }
 
 .nav {
   display: flex;
+  margin-left: 10px;
   align-items: stretch;
   align-self: stretch;
   flex: 1;
@@ -32,7 +34,7 @@
 .link {
   display: flex;
   align-items: center;
-  padding: 21px 25px 21px 0;
+  padding: 21px 10px;
   color: var(--rc-on-dark);
   font-size: var(--rc-size-base);
   line-height: 18px;

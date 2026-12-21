@@ -2,11 +2,13 @@
 // The web site keeps the filters in the address bar, so a search can be shared or saved; a mobile app can
 // send the same keys.
 import { BRAND_ALIASES } from "./catalog.js";
+import { shownPrice } from "./price.js";
 
 /**
  * @typedef {{
  *   brand: string, model: string, city: string, category: string, transmission: string, fuel: string,
- *   owner: "" | "company" | "person", priceMin: string, priceMax: string, yearMin: string, yearMax: string,
+ *   owner: "" | "company" | "person", period: "" | "day" | "month", priceMin: string, priceMax: string,
+ *   yearMin: string, yearMax: string,
  *   seats: string, noDeposit: boolean, sort: string
  * }} Filters
  */
@@ -15,7 +17,7 @@ export const SORTS = ["promoted", "newest", "priceAsc", "priceDesc", "yearDesc"]
 
 /** @type {Filters} */
 export const EMPTY_FILTERS = Object.freeze({
-  brand: "", model: "", city: "", category: "", transmission: "", fuel: "", owner: "",
+  brand: "", model: "", city: "", category: "", transmission: "", fuel: "", owner: "", period: "",
   priceMin: "", priceMax: "", yearMin: "", yearMax: "", seats: "", noDeposit: false, sort: "promoted",
 });
 
@@ -43,6 +45,8 @@ export function parseFilters(input) {
   }
   const owner = get("owner");
   out.owner = owner === "company" || owner === "person" ? owner : "";
+  const period = get("period");
+  out.period = period === "day" || period === "month" ? period : "";
   out.noDeposit = ["1", "true"].includes(get("noDeposit"));
   const sort = get("sort");
   out.sort = SORTS.includes(sort) ? sort : "promoted";
@@ -99,8 +103,10 @@ export const promotionRank = (listing) => (listing.promotion === "premium" ? 2 :
 const time = (/** @type {{createdAt?: string}} */ l) => Date.parse(l.createdAt ?? "") || 0;
 
 /**
+ * The price range is read in the chosen period: with "Aylıq" it is compared to the monthly price,
+ * otherwise to the daily price (a monthly listing counts by its daily share).
  * @template {{brand: string, model?: string, name: string, city: string, type: string, transmission: string,
- *   fuel: string, company: boolean, price: number, year: number, seats: number, deposit: number | null,
+ *   fuel: string, company: boolean, price: number, monthlyPrice?: number | null, period?: string, year: number, seats: number, deposit: number | null,
  *   promotion?: string, paused?: boolean, createdAt?: string | null}} L
  * @param {L[]} listings
  * @param {Filters} f
@@ -110,8 +116,10 @@ export function applyFilters(listings, f) {
   const n = (/** @type {string} */ v) => (v === "" ? null : Number(v));
   const priceMin = n(f.priceMin), priceMax = n(f.priceMax), yearMin = n(f.yearMin), yearMax = n(f.yearMax), seats = n(f.seats);
   const model = foldText(f.model);
+  const priceOf = (/** @type {L} */ l) => (f.period === "month" ? shownPrice(l).amount : l.price);
   const result = listings.filter((l) =>
     !l.paused &&
+    (!f.period || shownPrice(l).period === f.period) &&
     (!f.brand || l.brand === f.brand) &&
     (!model || foldText(`${l.name} ${l.model ?? ""}`).includes(model)) &&
     (!f.city || l.city === f.city) &&
@@ -119,8 +127,8 @@ export function applyFilters(listings, f) {
     (!f.transmission || l.transmission === f.transmission) &&
     (!f.fuel || l.fuel === f.fuel) &&
     (!f.owner || (f.owner === "company") === Boolean(l.company)) &&
-    (priceMin === null || l.price >= priceMin) &&
-    (priceMax === null || l.price <= priceMax) &&
+    (priceMin === null || priceOf(l) >= priceMin) &&
+    (priceMax === null || priceOf(l) <= priceMax) &&
     (yearMin === null || l.year >= yearMin) &&
     (yearMax === null || l.year <= yearMax) &&
     (seats === null || Number(l.seats) >= seats) &&

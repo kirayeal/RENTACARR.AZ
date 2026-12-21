@@ -24,6 +24,7 @@
   --rc-card-line: #e1e2e8; /* lines inside the listing sidebar card */
   --rc-field-border: var(--rc-line-strong); /* every input, select and toggle box; a list can set it to transparent */
   --rc-field-border-hover: var(--rc-hint);
+  --rc-field-bg: var(--rc-bg); /* fill of the type-in select; a filter row can set it to --rc-field-fill */
   --rc-bg: #ffffff;
   --rc-page: #f1f3f7; /* desktop page, section bars and footer */
   --rc-footer-line: #eceff6; /* mobile footer dividers */
@@ -69,7 +70,8 @@
   --rc-amber: #b26a00;
   --rc-amber-soft: #fff4e0;
   --rc-danger: #ff586d;
-  --rc-field-fill: #fafbff; /* listing form: filled boxes, chips, photo tiles */
+  --rc-field-fill: #fafbff; /* listing form: filled boxes, chips, photo tiles; company cards */
+  --rc-dealer-line: #edeef4; /* border of the company cards */
   --rc-whatsapp: #1fa855;
   --rc-gallery: #121212; /* phone full-screen gallery */
   --rc-gallery-desktop: #000000; /* computer full-screen gallery */
@@ -114,10 +116,11 @@
   --rc-focus: 0 0 0 3px rgba(76, 136, 249, 0.3);
 
   /*
-    Type. Turbo.az uses a Helvetica-style sans. Where Helvetica Neue is on the device it is used;
-    everywhere else the bundled open font Arimo (SIL OFL, Helvetica/Arial metrics) takes its place.
+    Type. Turbo.az uses Helvetica Neue (Mac, iPhone, Android) and Arial (Windows).
+    "RC Sans" (the @font-face rules below :root) picks the same: the device's own Helvetica Neue or Arial,
+    otherwise the bundled TeX Gyre Heros (src/styles/fonts). Arimo fills in letters Heros lacks (Ə, ₼, Cyrillic).
   */
-  --rc-font: "Helvetica Neue", Helvetica, Arial, "Arimo Variable", Arimo, sans-serif;
+  --rc-font: "RC Sans", "Arimo Variable", Arimo, sans-serif;
   --rc-size-2xs: 11px;
   --rc-size-xs: 12px;
   --rc-size-sm: 13px;
@@ -154,8 +157,9 @@
   --rc-radius-round: 999px;
   --rc-control: 48px;
   --rc-control-sm: 36px;
-  --rc-width: 970px; /* desktop content width */
+  --rc-width: 970px; /* desktop content width from 1440px; 960px below (see the media rule after :root) */
   --rc-gutter: 20px; /* desktop side padding */
+  --rc-gutter-wide: 72px; /* side padding of the full-width company list (Turbo.az's dealer page) */
   --rc-gutter-mobile: 15px; /* phone and tablet side padding */
   --rc-topbar: 40px;
   --rc-header: 60px;
@@ -164,6 +168,38 @@
   --rc-action-bar: 85px; /* phone call / message bar on a listing page, in place of the tab bar */
   --rc-bottom-bar: var(--rc-tabbar); /* whatever bar is fixed to the bottom of phone screens */
   --rc-ease: 160ms ease;
+}
+
+/* Turbo.az narrows its column to 960px on screens under 1440px (measured at 1366: 1000px column, 20px sides). */
+@media (max-width: 1439px) {
+  :root {
+    --rc-width: 960px;
+  }
+}
+
+/* The site font "RC Sans": the device's Helvetica Neue or Arial first, else TeX Gyre Heros (see src/styles/fonts/README.md). */
+@font-face {
+  font-family: "RC Sans";
+  font-weight: 400;
+  font-display: swap;
+  src: local("Helvetica Neue"), local("HelveticaNeue"), local("Arial"), local("ArialMT"),
+    url("./fonts/texgyreheros-regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "RC Sans";
+  font-weight: 500;
+  font-display: swap;
+  src: local("Helvetica Neue Medium"), local("HelveticaNeue-Medium"), local("Arial"), local("ArialMT"),
+    url("./fonts/texgyreheros-regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "RC Sans";
+  font-weight: 700;
+  font-display: swap;
+  src: local("Helvetica Neue Bold"), local("HelveticaNeue-Bold"), local("Arial Bold"), local("Arial-BoldMT"),
+    url("./fonts/texgyreheros-bold.woff2") format("woff2");
 }
 
 *,
@@ -180,7 +216,7 @@ html {
 body {
   margin: 0;
   min-height: 100dvh;
-  background: var(--rc-soft);
+  background: var(--rc-bg); /* white, as Turbo.az; a page or band that is grey sets its own background */
   color: var(--rc-body);
   font-family: var(--rc-font);
   font-size: var(--rc-size-lg);

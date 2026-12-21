@@ -168,11 +168,12 @@ export function ListingForm({ initial, isAdmin, owners, editing, busy, serverErr
             noMatch={t("Heç nə tapılmadı")}
             error={errors.brand}
             required
+            inline={{ columns: 3, scroll: true }}
           />
           {step >= 1 && (
-            <PickBox name="model" label={t("Model")} value={values.model} groups={[{ items: modelsOf(values.brand) }]} onChange={(v) => set("model", v.slice(0, 60))} free noMatch={t("Siyahıda yoxdur, yazdığınız saxlanılacaq")} error={errors.model} required />
+            <PickBox name="model" label={t("Model")} value={values.model} groups={[{ items: modelsOf(values.brand) }]} onChange={(v) => set("model", v.slice(0, 60))} free noMatch={t("Siyahıda yoxdur, yazdığınız saxlanılacaq")} error={errors.model} required inline={{ columns: 3, limit: 20, more: t("Bütün modellər") }} />
           )}
-          {step >= 2 && <PickBox name="year" label={t("Buraxılış ili")} value={values.year} groups={[{ items: YEARS }]} onChange={(v) => set("year", v)} noMatch={t("Heç nə tapılmadı")} error={errors.year} required />}
+          {step >= 2 && <PickBox name="year" label={t("Buraxılış ili")} value={values.year} groups={[{ items: YEARS }]} onChange={(v) => set("year", v)} noMatch={t("Heç nə tapılmadı")} error={errors.year} required inline={{ columns: 4, limit: 8 }} />}
           {step >= 3 && (
             <>
               <PickBox name="type" label={t("Kateqoriya")} value={values.type} groups={[{ items: CATEGORIES }]} display={t} onChange={(v) => set("type", v)} noMatch={t("Heç nə tapılmadı")} error={errors.type} required />

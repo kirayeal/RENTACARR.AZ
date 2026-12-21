@@ -1,9 +1,10 @@
-// The catalogue, laid out like Turbo.az's home: grey search band, then "PREMİUM ELANLAR",
-// then the newest cars (or the search results), each list under its own light title band.
+// The catalogue, laid out like Turbo.az's home: on computers one light column in the middle of a white page
+// (grey search band, then "PREMİUM ELANLAR", then the newest cars or the search results, each list under its
+// own title band). Sample cars, shown while the site has no real listing, carry a "Nümunə" label on their card.
 // A search adds Turbo's results layout: a heading with the count in the search band, then under
 // "ELANLAR" a line with the count, "Axtarışı saxla" and the sort box.
 import { useMemo, useRef, useState, type ReactNode, type Ref } from "react";
-import { BookmarkPlus, CarFront, Info } from "lucide-react";
+import { BookmarkPlus, CarFront } from "lucide-react";
 import { applyFilters, activeFilterCount, filtersToQuery, parseFilters, type Filters } from "../../shared/search.js";
 import { manat } from "../lib/format";
 import { navigate, useLocation } from "../lib/router";
@@ -17,7 +18,7 @@ import { SortSelect } from "../components/search/SortSelect";
 import { Banner } from "../components/layout/Banner";
 import { ListingGrid } from "../components/listing/ListingGrid";
 import { SectionHeader } from "../components/listing/SectionHeader";
-import { Button, ButtonLink } from "../components/ui/Button";
+import { Button } from "../components/ui/Button";
 import { Empty } from "../components/ui/Empty";
 import { Skeleton } from "../components/ui/Skeleton";
 import styles from "./HomePage.module.css";
@@ -59,6 +60,7 @@ export function HomePage() {
   const describe = (f: Filters) =>
     [
       f.brand, f.model, f.city && t(f.city), f.category && t(f.category),
+      f.period && t(f.period === "month" ? "Aylıq" : "Günlük"),
       f.priceMin && `${t("min.")} ${manat(Number(f.priceMin))}`,
       f.priceMax && `${t("maks.")} ${manat(Number(f.priceMax))}`,
       f.yearMin && `${f.yearMin}+`, f.transmission && t(f.transmission), f.fuel && t(f.fuel),
@@ -87,7 +89,7 @@ export function HomePage() {
   );
 
   return (
-    <>
+    <div className={styles.column}>
       {!searching && <h1 className={styles.hidden}>{t("RENTACARR.AZ: Azərbaycanda avtomobil kirayəsi")}</h1>}
       <div className={styles.search}>
         <Container>
@@ -101,24 +103,13 @@ export function HomePage() {
         </Container>
       </div>
 
-      {(demo && !loading) || (error && !demo) ? (
+      {error && !demo && (
         <Container>
-          {demo && !loading && (
-            <div className={styles.notice} role="note">
-              <Info size={18} aria-hidden="true" />
-              <p>{t("Saytda hələ real elan yoxdur. Aşağıdakı avtomobillər nümunədir: qiymət və şərtlər real təklif deyil.")}</p>
-              <ButtonLink to="/yeni-elan" size="sm" variant="secondary">
-                {t("İlk elanı yerləşdir")}
-              </ButtonLink>
-            </div>
-          )}
-          {error && !demo && (
-            <p className={styles.error} role="alert">
-              {error}
-            </p>
-          )}
+          <p className={styles.error} role="alert">
+            {error}
+          </p>
         </Container>
-      ) : null}
+      )}
 
       {loading ? (
         band("results-title", t("Elanlar"), <Skeleton cards={8} />)
@@ -176,6 +167,6 @@ export function HomePage() {
             })}
         </>
       )}
-    </>
+    </div>
   );
 }

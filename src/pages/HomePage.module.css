@@ -7,6 +7,14 @@
   white-space: nowrap;
 }
 
+/* Computers: Turbo.az's light column, as wide as the content plus its 20px sides, on the white page.
+   The search band, the title bands and the lists paint only this column. */
+.column {
+  max-width: calc(var(--rc-width) + 2 * var(--rc-gutter));
+  margin: 0 auto;
+  background: var(--rc-soft);
+}
+
 .search {
   background: var(--rc-search);
 }
@@ -29,25 +37,6 @@
 .foundCount {
   color: var(--rc-muted);
   font-size: var(--rc-size-base);
-}
-
-.notice {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--rc-space-3);
-  margin: var(--rc-space-4) 0;
-  padding: var(--rc-space-3) var(--rc-space-4);
-  background: var(--rc-amber-soft);
-  border-radius: var(--rc-radius);
-  color: var(--rc-amber);
-  font-size: var(--rc-size-md);
-}
-
-.notice > p {
-  flex: 1;
-  min-width: 200px;
-  color: var(--rc-text);
 }
 
 .error {
@@ -121,6 +110,11 @@
 }
 
 @media (max-width: 1023px) {
+  .column {
+    max-width: none;
+    background: var(--rc-bg);
+  }
+
   /* The phone header stays on top, so a jump to a list stops below it. */
   .section {
     scroll-margin-top: var(--rc-header-mobile);

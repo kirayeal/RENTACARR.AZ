@@ -27,12 +27,12 @@ export const SPEC = [
   { page: "/", at: D, el: "TopBar.bar", box: { height: 40 }, css: { backgroundColor: "#f6f7fa" }, from: "Kompüter: yuxarı açıq boz zolaq 40px" },
   { page: "/", at: D, el: "TopBar.link", css: { fontSize: "15px", color: "#8d94ad" }, from: "Kompüter: ağ zolağın keçidləri" },
   { page: "/", at: D, el: "Header.desktop", box: { height: 60 }, css: { backgroundColor: "#ca1016" }, from: "Kompüter: qırmızı menyu 60px" },
-  { page: "/", at: D, el: "Header.link:not([aria-current])", css: { fontSize: "15px", lineHeight: "18px", color: "#ffffff", paddingTop: "21px", paddingBottom: "21px", paddingLeft: "0px", paddingRight: "25px", fontWeight: "400" }, from: "Kompüter: menyu bəndi" },
-  { page: "/", at: D, el: "Header.desktop Logo.word", css: { fontSize: "18px", fontWeight: "700", color: "#ffffff" }, from: "Kompüter: loqo yazısı" },
+  { page: "/", at: D, el: "Header.link:not([aria-current])", css: { fontSize: "15px", lineHeight: "18px", color: "#ffffff", paddingTop: "21px", paddingBottom: "21px", paddingLeft: "10px", paddingRight: "10px", fontWeight: "400" }, from: "Kompüter: menyu bəndi" },
+  { page: "/", at: D, el: "Header.desktop Logo.logo", css: { fontSize: "18px", fontWeight: "700", color: "#ffffff" }, from: "Kompüter: loqo yazısı" },
 
   // Header, phones
   { page: "/", at: M, el: "Header.mobile", box: { height: 57.6 }, css: { backgroundColor: "#ffffff", borderBottomColor: "#eaebf2", borderBottomWidth: "1px" }, from: "Telefon: ağ başlıq" },
-  { page: "/", at: M, el: "Header.mobile Logo.word", css: { fontSize: "17px", fontWeight: "700", color: "#ca1016" }, from: "Telefon: qırmızı loqo yazısı" },
+  { page: "/", at: M, el: "Header.mobile Logo.logo", css: { fontSize: "17px", fontWeight: "700", color: "#ca1016" }, from: "Telefon: qırmızı loqo yazısı" },
 
   // Search, computers
   { page: "/", at: D, el: "HomePage.search", css: { backgroundColor: "#ebedf3" }, from: "Axtarış bloku: fon" },
@@ -53,8 +53,10 @@ export const SPEC = [
   { page: "/", at: M, el: "SectionHeader.title", css: { fontSize: "15px", color: "#212c3a" }, from: "Telefon: bölmə başlığı yazısı" },
 
   // Listing card, computers
-  { page: "/", at: D, el: "ListingCard.card", box: { width: 229 }, css: { backgroundColor: "#ffffff", borderTopLeftRadius: "7px", boxShadow: "rgba(44, 39, 56, 0.04) 0px 17px 34px 0px, rgba(44, 39, 56, 0.02) 0px 8px 17px 0px" }, from: "Kompüter: elan kartı" },
-  { page: "/", at: D, el: "ListingCard.photo", box: { height: 170.75 }, from: "Kompüter: kart şəkli" },
+  { page: "/", at: [1024], el: "ListingCard.card", box: { width: 226.5 }, css: { backgroundColor: "#ffffff", borderTopLeftRadius: "7px", boxShadow: "rgba(44, 39, 56, 0.04) 0px 17px 34px 0px, rgba(44, 39, 56, 0.02) 0px 8px 17px 0px" }, from: "Kompüter (960px sütun): elan kartı" },
+  { page: "/", at: [1536], el: "ListingCard.card", box: { width: 229 }, css: { backgroundColor: "#ffffff", borderTopLeftRadius: "7px", boxShadow: "rgba(44, 39, 56, 0.04) 0px 17px 34px 0px, rgba(44, 39, 56, 0.02) 0px 8px 17px 0px" }, from: "Böyük ekran (970px sütun): elan kartı" },
+  { page: "/", at: [1024], el: "ListingCard.photo", box: { height: 168.88 }, from: "Kompüter: kart şəkli" },
+  { page: "/", at: [1536], el: "ListingCard.photo", box: { height: 170.75 }, from: "Kompüter: kart şəkli" },
   { page: "/", at: D, el: "ListingCard.body", css: { paddingLeft: "10px", paddingTop: "10px" }, from: "Kompüter: kartın alt hissəsi" },
   { page: "/", at: D, el: "ListingCard.price", css: { fontSize: "18px", lineHeight: "17px", fontWeight: "700", color: "#212c3a" }, from: "Kompüter: kartda qiymət" },
   { page: "/", at: D, el: "ListingCard.title", css: { fontSize: "16px", lineHeight: "19px", fontWeight: "500", color: "#212c3a" }, from: "Kompüter: kartda ad" },
@@ -98,10 +100,10 @@ export const SPEC = [
   { page: "/", at: M, el: "TabBar.active", css: { color: "#ca1016" }, from: "Telefon: aşağı menyu, seçilmiş" },
 
   // Listing page, computers
-  { page: "/elan/sample-1", at: D, el: "Gallery.stage", box: { height: 480 }, css: { borderTopLeftRadius: "7px" }, from: "Elan: böyük şəkil 480px" },
-  { page: "/elan/sample-1", at: D, el: "Gallery.thumb", box: { width: 70, height: 50 }, from: "Elan: kiçik şəkillər 70×50" },
+  { page: "/elan/sample-1", at: D, el: "Gallery.stage", box: { height: 475 }, css: { borderTopLeftRadius: "7px" }, from: "Elan: böyük şəkil 475px" },
+  { page: "/elan/sample-1", at: D, el: "Gallery.thumb", box: { height: 50 }, from: "Elan: kiçik şəkillər 50px, sırada 9 ədəd" },
   { page: "/elan/sample-1", at: D, el: "Gallery.counter", css: { fontSize: "12px", color: "#ffffff", backgroundColor: "rgba(0, 0, 0, 0.4)" }, from: "Elan: şəkil sayğacı" },
-  { page: "/elan/sample-1", at: D, el: "ListingPage.side", box: { width: 310 }, from: "Elan: sağ sütun 310px" },
+  { page: "/elan/sample-1", at: D, el: "ListingPage.side", box: { width: 307 }, from: "Elan: sağ sütun 307px" },
   { page: "/elan/sample-1", at: D, el: "ContactCard.price", css: { fontSize: "22px", lineHeight: "27px", fontWeight: "700", color: "#212c3a" }, from: "Elan: qiymət" },
   { page: "/elan/sample-1", at: D, el: "ListingPage.title", css: { fontSize: "24px", lineHeight: "29px", fontWeight: "700", color: "#212c3a" }, from: "Elan: başlıq (canlı Turbo, 1440)" },
   { page: "/elan/sample-1", at: D, el: "ListingPage.crumb", css: { fontSize: "16px", color: "#212c3a", textDecorationLine: "underline" }, from: "Elan: yol göstəricisi (canlı Turbo)" },
@@ -113,9 +115,9 @@ export const SPEC = [
   { page: "/elan/sample-1", at: D, el: "SpecTable.label", css: { fontSize: "15px", lineHeight: "18px", color: "#8d94ad" }, from: "Elan: göstərici adı" },
   { page: "/elan/sample-1", at: D, el: "SpecTable.value", css: { fontSize: "15px", lineHeight: "18px", color: "#212c3a" }, from: "Elan: göstərici dəyəri" },
   { page: "/elan/sample-1", at: D, el: "ContactCard.card", css: { backgroundColor: "#f6f7fa", borderTopLeftRadius: "7px", paddingLeft: "20px" }, from: "Elan: sağ blok" },
-  { page: "/elan/sample-1", at: D, el: "ContactCard.avatar", box: { width: 50, height: 50 }, from: "Elan: sahibin şəkli 50px" },
+  { page: "/elan/sample-1", at: D, el: "ContactCard.avatar", box: { width: 51, height: 51 }, from: "Elan: sahibin şəkli 51px" },
   { page: "/elan/sample-1", at: D, el: "ContactCard.name", css: { fontSize: "16px", lineHeight: "19px", color: "#212c3a" }, from: "Elan: sahibin adı" },
-  { page: "/elan/sample-1", at: D, el: "PromoRows.row", box: { width: 100, height: 56 }, css: { backgroundColor: "#f6f7fa", borderTopColor: "#eaebf2", borderTopLeftRadius: "7px", paddingLeft: "10px", paddingTop: "10px" }, from: "Elan: ödənişli xidmət sətri" },
+  { page: "/elan/sample-1", at: D, el: "PromoRows.row", box: { width: 99, height: 56 }, css: { backgroundColor: "#f6f7fa", borderTopColor: "#eaebf2", borderTopLeftRadius: "7px", paddingLeft: "10px", paddingTop: "10px" }, from: "Elan: ödənişli xidmət sətri" },
   { page: "/elan/sample-1", at: D, el: "PromoRows.name", css: { fontSize: "13px", lineHeight: "16px", fontWeight: "700", color: "#212c3a" }, from: "Elan: xidmət plitəsinin adı" },
   { page: "/elan/sample-1", at: D, el: "PromoRows.from", css: { fontSize: "11px", lineHeight: "13px", color: "#4c88f9" }, from: "Elan: plitədə qiymət" },
   { page: "/elan/sample-1", at: M, el: "PromoRows.title", css: { fontSize: "15px", lineHeight: "18px", fontWeight: "700", color: "#212c3a" }, from: "Telefon: xidmət adı" },
@@ -209,8 +211,8 @@ export const SPEC = [
   { page: "/elan/sample-1", auth: true, at: ALL, click: "PromoRows.row:nth-child(2)", el: "PayChoice.radio", box: { width: 20, height: 20 }, from: "Xidmət pəncərəsi: dairəvi seçim 20px" },
 
   // Banner places
-  { page: "/elan/sample-1", at: D, el: "Banner.listingSide", box: { width: 310 }, from: "Elan: sağdakı banner yeri 310px" },
-  { page: "/elan/sample-1", at: D, el: "Banner.banner", css: { maxHeight: "423px" }, from: "Elan: banner ən çox 423px" },
+  { page: "/elan/sample-1", at: D, el: "Banner.listingSide", box: { width: 307 }, from: "Elan: sağdakı banner yeri 307px" },
+  { page: "/elan/sample-1", at: D, el: "Banner.listingSide Banner.banner", css: { maxHeight: "423px" }, from: "Elan: banner ən çox 423px" },
   { page: "/", at: M, el: "Banner.homeTop", css: { display: "block" }, from: "Telefon: siyahı arasında banner yeri" },
   { page: "/", at: D, el: "Banner.homeTop", css: { display: "none" }, from: "Kompüter: siyahı arasında banner yoxdur" },
 

@@ -1,7 +1,8 @@
-// The listing sidebar card (Turbo.az layout): the price, a line, the owner with a 50px avatar, the green
-// "show number" button that turns into the number, the blue WhatsApp button, a line, the safety note and a
-// link to the owner's other listings. Rental companies get Turbo's blue frame (Turbo gives it to dealers).
-// On phones the price stands alone and the owner part is its own grey box; calls go through the bottom bar.
+// The listing sidebar card, laid out like Turbo.az's: the price with a link on the right, a line, the owner's
+// name and city with a 51px round avatar on the right, the green "show number" button that turns into the
+// number and the blue message button (WhatsApp). Rental companies get Turbo's blue frame (Turbo gives it to dealers)
+// and a link to their other cars. On phones the price stands alone and the owner part is its own grey box;
+// calls go through the bottom bar.
 import { useState } from "react";
 import { Building2, UserRound } from "lucide-react";
 import { Link } from "../../lib/router";
@@ -18,29 +19,44 @@ interface Props {
   otherCount: number;
   /** "75 ₼" */
   price: string;
-  /** "gündə", "ayda, ≈ 60 ₼ gündə" */
+  /** "gün", "ay" */
   per: string;
+  /** Id of the rental terms block the link beside the price jumps to. */
+  termsId: string;
 }
 
-export function ContactCard({ listing, message, otherCount, price, per }: Props) {
+export function ContactCard({ listing, message, otherCount, price, per, termsId }: Props) {
   const t = useT();
   const [shown, setShown] = useState(false);
   const contact = useContact(listing, message);
 
   return (
     <section className={[styles.card, listing.company && styles.company].filter(Boolean).join(" ")} aria-labelledby="contact-title">
-      <div className={styles.priceBlock}>
-        <p className={styles.price}>{price}</p>
-        <p className={styles.per}>{per}</p>
+      <div className={styles.priceRow}>
+        <p className={styles.price}>
+          {price}
+          <span className={styles.per}> / {per}</span>
+        </p>
+        <a className={styles.terms} href={`#${termsId}`}>
+          {t("Kirayə şərtləri")}
+        </a>
       </div>
       <div className={styles.body}>
         <div className={styles.owner}>
+          <div className={styles.who}>
+            <h2 className={styles.name} id="contact-title">
+              {listing.owner}
+            </h2>
+            <p className={styles.city}>{t(listing.city)}</p>
+            {otherCount > 0 && !listing.demo && (
+              <Link to={`/sirket/${encodeURIComponent(listing.ownerId)}`} className={styles.more}>
+                {t("{n} elan", { n: otherCount + 1 })}
+              </Link>
+            )}
+          </div>
           <span className={styles.avatar} aria-hidden="true">
-            {listing.company ? <Building2 size={22} /> : <UserRound size={22} />}
+            {listing.company ? <Building2 className={styles.avatarIcon} /> : <UserRound className={styles.avatarIcon} />}
           </span>
-          <h2 className={styles.name} id="contact-title">
-            {listing.owner}
-          </h2>
         </div>
         {!contact.available ? (
           <p className={styles.note}>{t("Nümunə elanda əlaqə nömrəsi yoxdur.")}</p>
@@ -62,18 +78,10 @@ export function ContactCard({ listing, message, otherCount, price, per }: Props)
             )}
             <a className={styles.write} href={contact.whatsapp ?? undefined} target="_blank" rel="noopener noreferrer">
               <ChatIcon className={styles.icon} />
-              <span className={styles.writeText}>{t("WhatsApp-da yaz")}</span>
+              <span className={styles.writeText}>{t("Mesaj yaz")}</span>
             </a>
           </div>
         )}
-        <div className={styles.about}>
-          <p className={styles.safety}>{t("Ödənişdən əvvəl avtomobili və sənədləri yerində yoxlayın. Qabaqcadan pul köçürməyin.")}</p>
-          {otherCount > 0 && !listing.demo && (
-            <Link to={`/sirket/${encodeURIComponent(listing.ownerId)}`} className={styles.more}>
-              {t("{n} elan", { n: otherCount + 1 })}
-            </Link>
-          )}
-        </div>
       </div>
     </section>
   );

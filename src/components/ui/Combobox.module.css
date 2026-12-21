@@ -28,7 +28,7 @@
   width: 100%;
   min-height: var(--rc-control);
   padding: 0 40px 0 var(--rc-space-3);
-  background: var(--rc-bg);
+  background: var(--rc-field-bg);
   border: 1px solid var(--rc-field-border);
   border-radius: var(--rc-radius);
   color: var(--rc-text);
@@ -50,7 +50,19 @@
   border-color: var(--rc-blue);
 }
 
-.chevron {
+/* Turbo.az's closed model box: soft grey, lighter frame and word. */
+.input:disabled {
+  background: var(--rc-soft);
+  border-color: var(--rc-line);
+  cursor: default;
+}
+
+.input:disabled::placeholder {
+  color: var(--rc-hint);
+}
+
+.chevron,
+.chevronOff {
   position: absolute;
   right: var(--rc-space-3);
   top: 50%;
@@ -59,6 +71,10 @@
   height: 20px;
   color: var(--rc-muted);
   pointer-events: none;
+}
+
+.chevronOff {
+  color: var(--rc-hint);
 }
 
 .invalid {

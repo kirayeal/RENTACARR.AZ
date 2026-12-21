@@ -1,11 +1,12 @@
-// Banner places, as on Turbo.az: one in a listing's sidebar on computers (310px wide), and two in the
+// Banner places, as on Turbo.az: a 118px strip above the whole page on computers, one in a listing's
+// sidebar on computers (310px wide), and two in the
 // phone catalogue (one under the Premium listings, one under the latest listings). No ad network is
 // connected, so each place shows one of the site's own messages. An ad network later replaces the
 // contents of <Banner>; the places and this list stay.
 import type { LucideIcon } from "lucide-react";
 import { Building2, CarFront, Gem } from "lucide-react";
 
-export type BannerPlace = "listingSide" | "homeTop" | "homeBottom";
+export type BannerPlace = "siteTop" | "listingSide" | "homeTop" | "homeBottom";
 
 export interface BannerText {
   /** Texts are written in Azerbaijani and translated with t() (src/i18n/dictionary.ts). */
@@ -14,10 +15,18 @@ export interface BannerText {
   action: string;
   to: string;
   icon: LucideIcon;
-  tone: "red" | "blue";
+  tone: "red" | "blue" | "dark";
 }
 
 export const BANNERS: Record<BannerPlace, BannerText> = {
+  siteTop: {
+    title: "Avtomobilinizi kirayəyə verin",
+    text: "Elan yerləşdirmək pulsuzdur, müştəri sizə birbaşa zəng edir.",
+    action: "Elan yerləşdir",
+    to: "/yeni-elan",
+    icon: CarFront,
+    tone: "dark",
+  },
   listingSide: {
     title: "Avtomobiliniz boş dayanır?",
     text: "Kirayəyə verin: elan pulsuzdur, müştəri sizə birbaşa zəng edir.",

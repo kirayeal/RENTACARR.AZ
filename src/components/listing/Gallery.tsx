@@ -1,8 +1,8 @@
-// The photos on a listing page, laid out like Turbo.az: a dark 480px frame (330px edge to edge on phones)
-// with arrows, a counter and a zoom button, nine 70 × 50 thumbnails across under it on computers, swipe on touch screens.
-// A click on the photo opens the full-screen viewer.
-import { useState, type ReactNode } from "react";
-import { ChevronLeft, ChevronRight, Maximize2 } from "lucide-react";
+// The photos on a listing page, laid out like Turbo.az: a 475px frame (330px edge to edge on phones) where the
+// photo sits whole on a blurred, darkened copy of itself, arrows on hover, nine thumbnails across under it on
+// computers, swipe and a counter on touch screens. A click on the photo opens the full-screen viewer.
+import { useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useT } from "../../i18n/i18n";
 import { useSwipe } from "../../lib/useSwipe";
 import { GalleryViewer, type ViewerInfo } from "./GalleryViewer";
@@ -16,11 +16,9 @@ interface Props {
   name: string;
   /** Name, price and call action shown in the full-screen viewer. */
   info: ViewerInfo;
-  /** VIP / Premium marks, shown in a white pill at the bottom left of the photo. */
-  marks?: ReactNode;
 }
 
-export function Gallery({ images, name, info, marks }: Props) {
+export function Gallery({ images, name, info }: Props) {
   const t = useT();
   const [index, setIndex] = useState(0);
   const [open, setOpen] = useState(false);
@@ -39,12 +37,9 @@ export function Gallery({ images, name, info, marks }: Props) {
           if (event.key === "ArrowLeft") go(-1);
         }}
       >
+        <img className={styles.backdrop} src={images[index]} alt="" aria-hidden="true" />
         <button type="button" className={styles.open} onClick={() => setOpen(true)} aria-label={t("Fotoları tam ekranda aç")}>
           <img className={styles.image} src={images[index]} alt={`${name}, ${t("Foto {n} / {total}", { n: index + 1, total: images.length })}`} width={640} height={480} />
-        </button>
-        {marks && <div className={styles.flags}>{marks}</div>}
-        <button type="button" className={styles.zoom} onClick={() => setOpen(true)} aria-label={t("Fotoları tam ekranda aç")}>
-          <Maximize2 size={18} aria-hidden="true" />
         </button>
         {many && (
           <>
